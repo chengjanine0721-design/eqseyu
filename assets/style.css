@@ -1,15 +1,20 @@
-/* eqseyu.com shared styles — Jodoo-inspired (Ant Design blue) */
+/* eqseyu.com shared styles — AccuRanker-inspired (Galano Grotesque / indigo) */
+@font-face{font-family:Galano;src:url('/assets/fonts/GalanoGrotesqueRegular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Galano;src:url('/assets/fonts/GalanoGrotesqueMedium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Galano;src:url('/assets/fonts/GalanoGrotesqueSemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Galano;src:url('/assets/fonts/GalanoGrotesqueBold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Galano;src:url('/assets/fonts/GalanoGrotesqueExtraBold.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
 :root{
-  --primary:#1677ff;--primary-hover:#0958d9;--primary-soft:#e6f4ff;--primary-border:#91caff;
+  --primary:#6060fb;--primary-hover:#4758eb;--primary-soft:#eeedff;--primary-border:#ccc6f2;
   --danger:#ff4d4f;--warn:#faad14;
-  --bg:#fff;--bg-alt:#f5f7fa;--ink:#1f2329;--muted:#646a73;--border:#e5e6eb;
+  --bg:#fff;--bg-alt:#f8f9fa;--ink:#050a27;--muted:#646a73;--border:#e5e6eb;
   --radius:10px;--radius-lg:16px;
-  --shadow:0 1px 2px rgba(31,35,41,.06),0 2px 8px rgba(31,35,41,.06);
-  --shadow-lg:0 8px 24px rgba(31,35,41,.10);
+  --shadow:0 1px 2px rgba(5,10,39,.05),0 2px 8px rgba(5,10,39,.06);
+  --shadow-lg:0 8px 24px rgba(5,10,39,.10);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+body{font-family:Galano,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--primary);text-decoration:none}
 a:hover{color:var(--primary-hover)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
@@ -19,7 +24,7 @@ a:hover{color:var(--primary-hover)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;color:var(--ink);letter-spacing:-.02em}
 .logo:hover{color:var(--ink)}
-.logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#1677ff,#4096ff);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800}
+.logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#6060fb,#4758eb);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800}
 .nav-links{display:flex;align-items:center;gap:8px;list-style:none}
 .nav-links>li{position:relative}
 .nav-links a.nav-item{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:8px;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;background:none;border:none;font-family:inherit}
@@ -33,7 +38,7 @@ a:hover{color:var(--primary-hover)}
 .caret{width:10px;height:10px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:.2s}
 .has-dropdown:hover .caret{transform:rotate(225deg) translateY(-1px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 20px;border-radius:8px;font-size:15px;font-weight:500;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:.15s}
-.btn-primary{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(22,119,255,.35)}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(96,96,251,.35)}
 .btn-primary:hover{background:var(--primary-hover);color:#fff}
 .btn-ghost{border-color:var(--border);color:var(--ink);background:#fff}
 .btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
@@ -52,8 +57,8 @@ a:hover{color:var(--primary-hover)}
 }
 
 /* ===== Hero ===== */
-.hero{background:linear-gradient(180deg,#f0f7ff 0%,#fff 100%);padding:84px 0 72px;text-align:center}
-.hero h1{font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.18}
+.hero{background:linear-gradient(180deg,#f1f0ff 0%,#fff 100%);padding:84px 0 72px;text-align:center}
+.hero h1{font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.035em;line-height:1.15}
 .hero h1 em{font-style:normal;color:var(--primary)}
 .hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:640px;margin:18px auto 32px}
 .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
@@ -79,7 +84,7 @@ section.block.alt{background:var(--bg-alt)}
 .card .badge{position:absolute;top:18px;right:18px;margin:0}
 
 /* ===== Content pages ===== */
-.page-hero{background:linear-gradient(180deg,#f0f7ff 0%,#fff 100%);padding:60px 0 44px;text-align:center}
+.page-hero{background:linear-gradient(180deg,#f1f0ff 0%,#fff 100%);padding:60px 0 44px;text-align:center}
 .page-hero h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.02em}
 .page-hero p{color:var(--muted);margin-top:12px;max-width:600px;margin-left:auto;margin-right:auto}
 .prose{max-width:760px;margin:0 auto;padding:48px 24px 80px}
@@ -111,7 +116,7 @@ textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-so
 .bar{background:var(--primary);height:6px;border-radius:3px;display:inline-block;vertical-align:middle}
 
 /* ===== Footer ===== */
-.site-footer{background:#0f1621;color:#a8b0ba;margin-top:80px}
+.site-footer{background:#050a27;color:#a8b0ba;margin-top:80px}
 .footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:32px;padding:56px 0 40px}
 .footer-tools{display:flex;flex-direction:column}
 .footer-tools li{margin:7px 0;white-space:nowrap}
@@ -134,7 +139,7 @@ textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-so
 .form-card input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
 .form-status{margin-top:14px;font-size:14px;color:#16a34a;display:none}
 
-/* ===== Tools mega dropdown (Jodoo style, two labelled columns) ===== */
+/* ===== Tools mega dropdown (two labelled columns) ===== */
 .has-dropdown > .dropdown::before{content:"";position:absolute;left:-8px;right:-8px;top:-12px;height:12px}
 .has-mega > .dropdown-mega{left:auto;right:0;width:auto;min-width:540px;max-width:calc(100vw - 40px);padding:20px 24px 16px}
 .mega-cols{display:flex;gap:46px}
