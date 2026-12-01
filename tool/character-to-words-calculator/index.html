@@ -13,6 +13,26 @@
 <link rel="stylesheet" href="/assets/style.css?v=20261130">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/tool.css?v=20261130">
+<style>
+/* 本页专用：左右两列等高、底部齐平 */
+.tl-fill{align-items:stretch}
+.tl-fill>.panel{display:flex;flex-direction:column}
+.tl-fill #pane-number{display:flex;flex-direction:column;flex:1}
+.tl-fill #pane-text{display:flex;flex:1;flex-direction:column}
+.tl-fill #pane-text .field{display:flex;flex:1;flex-direction:column}
+.tl-fill #txt{flex:1}
+.tl-fill>div:last-child{display:flex;flex-direction:column}
+.tl-fill>div:last-child>.result{flex:1;display:flex;flex-direction:column;justify-content:center}
+/* 常用字数限制模块 */
+.limits{margin-top:14px;display:grid;gap:13px}
+.limit-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.limit-row .nm{font-size:13px;font-weight:600;color:var(--ink)}
+.limit-row .ct{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.limit-bar{grid-column:1/-1;height:6px;border-radius:999px;background:#eceef2;overflow:hidden}
+.limit-bar i{display:block;height:100%;border-radius:999px;background:var(--primary);width:0;transition:width .18s ease}
+.limit-row.over .limit-bar i{background:var(--danger)}
+.limit-row.over .ct{color:var(--danger);font-weight:600}
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Characters to Words Calculator","url":"https://eqseyu.com/tool/character-to-words-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert character counts to word counts and back, based on average word length, or count pasted text exactly."}
 </script>
@@ -88,7 +108,7 @@
 </section>
 
 <div class="wrap" style="padding-bottom:36px">
-  <div class="tool-layout">
+  <div class="tool-layout tl-fill">
     <div class="panel">
       <div class="segmented" id="mode">
         <button class="active" data-mode="c2w">Characters → Words</button>
@@ -134,16 +154,20 @@
           <div><b id="s-b">220</b><span id="s-b-label">high estimate (+12%)</span></div>
         </div>
       </div>
-      <div class="panel" style="margin-top:18px">
-        <h2>Popular conversions</h2>
+      <div class="panel" id="popularPanel" style="margin-top:18px">
+        <h2 id="popularTitle">Popular conversions</h2>
         <div class="chip-row">
-          <button class="chip" data-c="100">100 characters</button>
-          <button class="chip" data-c="280">280 characters</button>
-          <button class="chip" data-c="500">500 characters</button>
-          <button class="chip" data-c="1000">1,000 characters</button>
-          <button class="chip" data-c="2000">2,000 characters</button>
-          <button class="chip" data-c="5000">5,000 characters</button>
+          <button class="chip" data-c="100" data-w="100">100 characters</button>
+          <button class="chip" data-c="280" data-w="200">280 characters</button>
+          <button class="chip" data-c="500" data-w="300">500 characters</button>
+          <button class="chip" data-c="1000" data-w="500">1,000 characters</button>
+          <button class="chip" data-c="2000" data-w="750">2,000 characters</button>
+          <button class="chip" data-c="5000" data-w="1000">5,000 characters</button>
         </div>
+      </div>
+      <div class="panel" id="limitsPanel" style="margin-top:18px;display:none">
+        <h2>Common limits <small>updates as you type</small></h2>
+        <div class="limits" id="limits"></div>
       </div>
     </div>
   </div>
@@ -272,6 +296,23 @@
 <script>
 (function(){
   var mode='c2w',$=function(id){return document.getElementById(id)};
+  var last={c2w:1000,w2c:200};
+  function chipValue(b){return parseInt(b.dataset[mode==='c2w'?'c':'w'],10)}
+  function paintChips(){
+    document.querySelectorAll('.chip').forEach(function(b){
+      var v=chipValue(b);
+      b.dataset.val=v;
+      b.textContent=v.toLocaleString()+(mode==='c2w'?' characters':' words');
+    });
+    $('popularTitle').textContent=mode==='c2w'?'Popular character counts':'Popular word counts';
+    syncChips();
+  }
+  function syncChips(){
+    var cur=parseFloat($('amount').value);
+    document.querySelectorAll('.chip').forEach(function(b){
+      if(parseFloat(b.dataset.val)===cur){b.classList.add('active')}else{b.classList.remove('active')}
+    });
+  }
   function num(){return parseFloat($('amount').value)||0}
   function avg(){return parseFloat($('avg').value)||5.1}
   function calc(){
@@ -302,38 +343,70 @@
     $('s-a-label').textContent='characters (with spaces)';
     $('s-b').textContent=nospace.toLocaleString();
     $('s-b-label').textContent='characters (no spaces)';
+    updateLimits(chars);
+  }
+  var LIMITS=[['X / Twitter post',280],['SMS message',160],['SEO title tag',60],['Meta description',160],['Instagram caption',2200]];
+  function buildLimits(){
+    var host=$('limits');
+    host.innerHTML='';
+    LIMITS.forEach(function(it,j){
+      var row=document.createElement('div');
+      row.className='limit-row';
+      row.innerHTML='<span class="nm">'+it[0]+'</span>'+
+        '<span class="ct">0 / '+it[1].toLocaleString()+'</span>'+
+        '<span class="limit-bar"><i></i></span>';
+      host.appendChild(row);
+    });
+  }
+  function updateLimits(n){
+    var rows=$('limits').children;
+    for(var i=0;i<LIMITS.length;i++){
+      var lim=LIMITS[i][1],row=rows[i];
+      if(!row)continue;
+      row.className='limit-row'+(n>lim?' over':'');
+      row.children[1].textContent=n.toLocaleString()+' / '+lim.toLocaleString();
+      row.children[2].firstChild.style.width=Math.min(100,n/lim*100)+'%';
+    }
   }
   document.querySelectorAll('#mode button').forEach(function(b){
     b.onclick=function(){
+      if(mode!=='text'){last[mode]=parseFloat($('amount').value)||0}
       document.querySelectorAll('#mode button').forEach(function(x){x.classList.remove('active')});
       b.classList.add('active');
       mode=b.dataset.mode;
       var isText=mode==='text';
-      $('pane-number').style.display=isText?'none':'block';
-      $('pane-text').style.display=isText?'block':'none';
+      $('pane-number').style.display=isText?'none':'';
+      $('pane-text').style.display=isText?'':'none';
+      $('popularPanel').style.display=isText?'none':'';
+      $('limitsPanel').style.display=isText?'':'none';
       $('s-a-label').textContent='low estimate (−12%)';
       $('s-b-label').textContent='high estimate (+12%)';
-      if(isText){textStats();}
-      else{
-        $('amountLabel').textContent=mode==='c2w'?'Number of characters':'Number of words';
-        $('amount').value=mode==='c2w'?1000:200;
-        calc();
-      }
+      if(isText){textStats();return}
+      $('amountLabel').textContent=mode==='c2w'?'Number of characters':'Number of words';
+      $('amount').value=last[mode]||(mode==='c2w'?1000:200);
+      paintChips();
+      calc();
     };
   });
   document.querySelectorAll('.chip').forEach(function(b){
     b.onclick=function(){
-      if(mode==='text'){
-        document.querySelector('#mode button[data-mode="c2w"]').click();
-      }
-      $('amount').value=b.dataset.c;calc();
+      $('amount').value=b.dataset.val;
+      last[mode]=parseFloat(b.dataset.val)||0;
+      calc();
+      syncChips();
     };
   });
-  ['amount','avg'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+  ['amount','avg'].forEach(function(id){
+    $(id).addEventListener('input',function(){calc();syncChips()});
+    $(id).addEventListener('change',function(){calc();syncChips()});
+  });
   $('txt').addEventListener('input',textStats);
   $('clear').onclick=function(){$('txt').value='';textStats();$('txt').focus()};
   $('copy').onclick=function(){navigator.clipboard.writeText($('txt').value);this.textContent='Copied!';var b=this;setTimeout(function(){b.textContent='Copy text'},1500)};
+  paintChips();
   calc();
+  buildLimits();
+  updateLimits(0);
 })();
 </script>
 </body>
