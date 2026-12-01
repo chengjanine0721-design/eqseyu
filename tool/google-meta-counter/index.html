@@ -40,6 +40,41 @@
 .status.good{background:#e7f6ec;color:#15803d}
 .status.warn{background:#fdf3e0;color:#b45309}
 .status.over{background:#fdeaea;color:#b91c1c}
+
+/* stacked steps: edit -> measure -> preview */
+.gmc-stack{display:flex;flex-direction:column;gap:18px}
+.gmc-step{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px 28px;box-shadow:var(--shadow)}
+.gmc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.gmc-head h2{font-size:17px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.gmc-head h2 small{font-weight:400;font-size:13px;color:var(--muted);margin-left:2px}
+.gmc-step-n{width:24px;height:24px;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px}
+.gmc-dev{margin:0 0 0 auto;margin-top:0}
+.gmc-field+.gmc-field{margin-top:18px}
+.gmc-label{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14.5px;font-weight:700;margin-bottom:8px}
+.gmc-label span{font-weight:400;font-size:12.5px;color:var(--muted)}
+.gmc-step .tool-textarea{min-height:0}
+.gmc-len{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px}
+.gmc-len-col h3{font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.gmc-metric{display:flex;align-items:baseline;gap:7px}
+.gmc-metric b{font-size:36px;line-height:1.15;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.gmc-metric span{font-size:13px;color:var(--muted)}
+.gmc-sub{font-size:12.5px;color:var(--muted);margin-bottom:2px}
+.gmc-sub b{font-weight:700;color:#3d4354;font-variant-numeric:tabular-nums}
+.gmc-len-col .meter{margin-top:10px}
+.gmc-words{font-size:12.5px;color:var(--muted);margin-top:10px}
+.gmc-words b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.gmc-serp{max-width:700px;margin:0 auto;transition:max-width .2s}
+.gmc-serp.mob{max-width:420px}
+.gmc-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:14px}
+.gmc-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gmc-tw .data-table{min-width:560px}
+@media(max-width:720px){
+  .gmc-step{padding:20px 18px}
+  .gmc-len{grid-template-columns:1fr;gap:26px}
+  .gmc-metric b{font-size:32px}
+  .gmc-head{margin-bottom:16px}
+  .gmc-dev{margin-left:0;width:100%}
+}
 </style>
 </head>
 <body>
@@ -109,62 +144,80 @@
   </div>
 </section>
 
-<div class="wrap" style="padding-bottom:36px">
-  <div class="tool-layout">
-    <div class="panel">
-      <h2>Title tag <small>the blue headline in search results</small></h2>
-      <textarea id="mtitle" class="tool-textarea" style="min-height:90px" placeholder="Enter your page title here">Free Word Counter Online and Text Tools | eqseyu.com</textarea>
+<div class="wrap gmc-stack" style="padding-bottom:36px">
 
-      <h2 style="margin-top:22px">Meta description <small>the grey text under the title</small></h2>
-      <textarea id="mdesc" class="tool-textarea" style="min-height:130px" placeholder="Enter your meta description here">A free word counter online for characters, words and sentences. Check a word count, convert words to pages or change letter case. Nothing is uploaded.</textarea>
-      <div class="btn-row">
-        <button class="btn btn-ghost btn-sm" id="clear">Clear both</button>
-        <button class="btn btn-ghost btn-sm" id="copyT">Copy title</button>
-        <button class="btn btn-ghost btn-sm" id="copyD">Copy description</button>
-      </div>
+  <section class="gmc-step">
+    <div class="gmc-head">
+      <h2><span class="gmc-step-n">1</span>Edit metadata</h2>
     </div>
+    <div class="gmc-field">
+      <label class="gmc-label" for="mtitle">Title tag <span>the blue headline in search results</span></label>
+      <textarea id="mtitle" class="tool-textarea" style="min-height:62px" rows="2" placeholder="Enter your page title here">Free Word Counter Online and Text Tools | eqseyu.com</textarea>
+    </div>
+    <div class="gmc-field">
+      <label class="gmc-label" for="mdesc">Meta description <span>the grey text under the title</span></label>
+      <textarea id="mdesc" class="tool-textarea" style="min-height:92px" rows="3" placeholder="Enter your meta description here">A free word counter online for characters, words and sentences. Check a word count, convert words to pages or change letter case. Nothing is uploaded.</textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost btn-sm" id="clear">Clear both</button>
+      <button class="btn btn-ghost btn-sm" id="copyT">Copy title</button>
+      <button class="btn btn-ghost btn-sm" id="copyD">Copy description</button>
+    </div>
+  </section>
 
-    <div>
-      <div class="panel">
-        <h2>Length check</h2>
+  <section class="gmc-step">
+    <div class="gmc-head">
+      <h2><span class="gmc-step-n">2</span>Length check</h2>
+    </div>
+    <div class="gmc-len">
+      <div class="gmc-len-col">
+        <h3>Title</h3>
+        <div class="gmc-metric"><b id="tChars">0</b><span>characters</span></div>
+        <p class="gmc-sub"><b id="tPix">0</b> px of <b id="tLimit">600</b> px limit</p>
         <div class="meter">
-          <div class="mrow"><span>Title</span><span><b id="tChars">0</b> chars · <b id="tPix">0</b> px</span></div>
           <div class="track" id="tTrack"><i id="tFill"></i></div>
           <div class="status good" id="tStatus">Good length</div>
         </div>
-        <div class="meter" style="margin-top:20px">
-          <div class="mrow"><span>Description</span><span><b id="dChars">0</b> chars · <b id="dPix">0</b> px</span></div>
+        <p class="gmc-words"><b id="tWords">0</b> words</p>
+      </div>
+      <div class="gmc-len-col">
+        <h3>Description</h3>
+        <div class="gmc-metric"><b id="dChars">0</b><span>characters</span></div>
+        <p class="gmc-sub"><b id="dPix">0</b> px of <b id="dLimit">990</b> px limit</p>
+        <div class="meter">
           <div class="track" id="dTrack"><i id="dFill"></i></div>
           <div class="status good" id="dStatus">Good length</div>
         </div>
-        <div class="stat-grid" style="margin-top:18px">
-          <div class="stat-box"><b id="tWords">0</b><span>Title words</span></div>
-          <div class="stat-box"><b id="dWords">0</b><span>Description words</span></div>
-        </div>
-      </div>
-
-      <div class="panel" style="margin-top:18px">
-        <h2>Google preview <small id="devLabel">desktop result</small></h2>
-        <div class="chip-row" id="device">
-          <button class="chip active" data-d="desktop">Desktop</button>
-          <button class="chip" data-d="mobile">Mobile</button>
-        </div>
-        <div class="serp" style="margin-top:14px">
-          <div class="site">
-            <div class="favicon">e</div>
-            <div class="line"><b>eqseyu.com</b><small>https://eqseyu.com</small></div>
-          </div>
-          <p class="stitle ok" id="pTitle"></p>
-          <p class="sdesc ok" id="pDesc"></p>
-        </div>
+        <p class="gmc-words"><b id="dWords">0</b> words</p>
       </div>
     </div>
-  </div>
+  </section>
+
+  <section class="gmc-step">
+    <div class="gmc-head">
+      <h2><span class="gmc-step-n">3</span>Google preview <small id="devLabel">desktop result</small></h2>
+      <div class="chip-row gmc-dev" id="device">
+        <button class="chip active" data-d="desktop">Desktop</button>
+        <button class="chip" data-d="mobile">Mobile</button>
+      </div>
+    </div>
+    <div class="serp gmc-serp" id="serpBox">
+      <div class="site">
+        <div class="favicon">e</div>
+        <div class="line"><b>eqseyu.com</b><small>https://eqseyu.com</small></div>
+      </div>
+      <p class="stitle ok" id="pTitle"></p>
+      <p class="sdesc ok" id="pDesc"></p>
+    </div>
+    <p class="gmc-note">Rendered at Google's real result width, so a cut here is a cut in search.</p>
+  </section>
+
 </div>
 
 <section class="block alt" style="padding:56px 0">
   <div class="wrap">
     <div class="sec-head" style="margin-bottom:26px"><h2 style="font-size:24px">Google length limits at a glance</h2></div>
+    <div class="gmc-tw">
     <table class="data-table">
       <thead><tr><th>Element</th><th class="num">Safe characters</th><th class="num">Pixel width limit</th><th>What happens if you exceed it</th></tr></thead>
       <tbody>
@@ -175,6 +228,7 @@
         <tr><td>Very short descriptions</td><td class="num">under 70</td><td class="num">any</td><td>Google may rewrite the snippet from page content</td></tr>
       </tbody>
     </table>
+    </div>
   </div>
 </section>
 
@@ -317,6 +371,8 @@
     $('tPix').textContent=tp.toLocaleString();
     $('dChars').textContent=D.length.toLocaleString();
     $('dPix').textContent=dp.toLocaleString();
+    $('tLimit').textContent=lim.tp;
+    $('dLimit').textContent=lim.dp;
     $('tWords').textContent=words(T).toLocaleString();
     $('dWords').textContent=words(D).toLocaleString();
     meter(null,$('tFill'),$('tTrack'),$('tStatus'),tp,lim.tp,30,T.length);
@@ -335,6 +391,7 @@
       b.classList.add('active');
       device=b.dataset.d;
       $('devLabel').textContent=device+' result';
+      $('serpBox').classList.toggle('mob',device==='mobile');
       render();
     };
   });
