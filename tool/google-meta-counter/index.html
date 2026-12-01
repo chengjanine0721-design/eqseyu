@@ -108,6 +108,70 @@
 @media(max-width:820px){
   .howto-grid{grid-template-columns:1fr;gap:22px;margin-bottom:26px}
 }
+
+/* ---- content sections under the tool ---- */
+.gmc-h2{max-width:880px;margin:0 auto 16px;text-align:center}
+.gmc-h2 h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.22}
+.gmc-wrap,.gmc-faq{max-width:880px;margin:0 auto}
+.gmc-lead{max-width:880px;margin:0 auto 28px;font-size:15.5px;line-height:1.72;color:#3c4148}
+
+/* guidelines table: hairline rules, no outer frame */
+.gmc-guide{width:100%;border-collapse:collapse}
+.gmc-guide th{text-align:left;font-weight:400;font-size:15px;color:#3c4148;padding:0 20px 12px 0;border-bottom:1px solid var(--border)}
+.gmc-guide th:first-child,.gmc-guide td:first-child{width:22%}
+.gmc-guide th:nth-child(2),.gmc-guide td:nth-child(2){width:26%}
+.gmc-guide td{padding:18px 20px 18px 0;border-bottom:1px solid var(--border);font-size:14.5px;line-height:1.6;color:#3c4148;vertical-align:top}
+.gmc-guide td:first-child{font-size:15.5px;color:var(--ink)}
+.gmc-guide th:last-child,.gmc-guide td:last-child{padding-right:0}
+.gmc-guide .rng b{display:block;font-size:17.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.gmc-guide .rng span{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+
+/* callout used by both new sections */
+.gmc-callout{margin:24px 0 0;background:#f7f8fa;border:1px solid #edeff4;border-radius:14px;padding:18px 20px}
+.gmc-callout-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.gmc-callout-h svg{width:17px;height:17px;flex:0 0 17px;color:#7b8291}
+.gmc-callout p{margin:0;font-size:14px;line-height:1.68;color:#4a5060}
+
+/* how google displays: two source columns */
+.gmc-disp{display:grid;grid-template-columns:1fr 1fr;gap:30px 56px;align-items:start}
+.gmc-col .ico{color:var(--primary);margin-bottom:12px}
+.gmc-col .ico svg{width:22px;height:22px;display:block}
+.gmc-col h3{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0 0 16px}
+.gmc-col .lbl{font-size:11.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#8b91a1;margin-bottom:9px}
+.gmc-srclist{list-style:none;padding:0;margin:0;background:#f7f8fa;border-radius:10px;overflow:hidden}
+.gmc-srclist li{padding:13px 16px;font-size:14.5px;color:#3c4148}
+.gmc-srclist li+li{border-top:1px solid #e9ebf1}
+.gmc-flow{display:flex;justify-content:center;color:#9aa1b1;margin:11px 0 10px}
+.gmc-flow svg{width:17px;height:17px;display:block}
+.gmc-pill{display:block;width:fit-content;margin:0 auto;background:#e6efff;color:#1a63d8;font-size:13px;font-weight:600;padding:5px 14px;border-radius:999px}
+.gmc-col>p{margin:13px 0 0;font-size:14px;line-height:1.62;color:#5a6072}
+
+/* tips: numbered single column list */
+.gmc-tips{max-width:880px;margin:0 auto}
+.gmc-tip{display:grid;grid-template-columns:58px 1fr;padding:22px 0;border-top:1px solid var(--border)}
+.gmc-tip:last-child{border-bottom:1px solid var(--border)}
+.gmc-tip .n{font-size:19px;font-weight:700;line-height:1.45;color:var(--primary);font-variant-numeric:tabular-nums}
+.gmc-tip h3{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:0 0 8px;line-height:1.45}
+.gmc-tip p{margin:0;font-size:14.5px;line-height:1.7;color:#3c4148}
+
+@media(max-width:820px){
+  .gmc-disp{grid-template-columns:1fr;gap:32px}
+}
+@media(max-width:640px){
+  /* stack the guidelines table into one block per element */
+  .gmc-guide thead{display:none}
+  .gmc-guide,.gmc-guide tbody,.gmc-guide tr,.gmc-guide td{display:block}
+  .gmc-guide td,.gmc-guide td:first-child,.gmc-guide td:nth-child(2){width:auto}
+  .gmc-guide tr{padding:16px 0;border-bottom:1px solid var(--border)}
+  .gmc-guide tr:last-child{border-bottom:none}
+  .gmc-guide td{border:0;padding:0}
+  .gmc-guide td:first-child{font-size:16px;font-weight:700;margin-bottom:7px}
+  .gmc-guide td:nth-child(2){margin-bottom:8px}
+  .gmc-guide .rng b{display:inline;font-size:16px}
+  .gmc-guide .rng span{display:inline;margin-left:5px}
+  .gmc-callout{padding:16px}
+  .gmc-col h3{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -251,7 +315,7 @@
 <section class="block alt" style="padding:56px 0">
   <div class="wrap">
     <div class="sec-head" style="margin-bottom:32px;text-align:center">
-      <h2 style="font-size:24px">How to Use the Google Meta Counter</h2>
+      <h2>How to Use the Google Meta Counter</h2>
     </div>
 
     <div class="howto-grid">
@@ -296,39 +360,125 @@
 </section>
 
 <section class="block">
-  <div class="wrap prose">
-    <h2>How Google measures title and description length</h2>
-    <p>Google does not count characters first, it measures <strong>pixels</strong>. The same 60 characters can render narrower or wider depending on the letters, so a title full of wide capitals hits the limit sooner than one with narrow letters like i, l and t. That is why this counter shows both numbers, character count for editing and pixel width for the real limit.</p>
-    <p>The measurement here uses the Arial font metrics Google results are rendered with, on a desktop layout of about 600 pixels for titles and 990 pixels for descriptions. Mobile results are narrower in practice but render titles slightly larger, so the safe character ranges listed further down already account for it.</p>
+  <div class="wrap">
+    <div class="gmc-h2"><h2>Google Title and Meta Description Length Guidelines</h2></div>
+    <div class="gmc-wrap">
+      <p class="gmc-lead">Google does not set fixed character limits for title tags or meta descriptions. The ranges below are common SEO starting points, not guaranteed display limits. Actual visibility depends on pixel width, device, and search context.</p>
+      <table class="gmc-guide">
+        <thead>
+          <tr><th>Element</th><th>Common Starting Range</th><th>What to Check</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Title Tag</td>
+            <td class="rng"><b>50&ndash;60</b><span>characters</span></td>
+            <td>Check pixel width and keep the main topic near the beginning.</td>
+          </tr>
+          <tr>
+            <td>Meta Description</td>
+            <td class="rng"><b>150&ndash;160</b><span>characters</span></td>
+            <td>Summarize the page clearly and place key information early.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="gmc-callout">
+        <div class="gmc-callout-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.8h.01"/></svg>Note</div>
+        <p>These ranges are guidelines, not Google requirements. Switch between desktop and mobile previews to check how your text may appear in search results.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <h2>Writing titles that fit</h2>
-    <ul>
-      <li><strong>Front load the keyword.</strong> The words at the start of a title carry the most weight and survive truncation.</li>
-      <li><strong>Put the brand last.</strong> If the title gets cut, it is usually the tail that disappears, so keep your site name there.</li>
-      <li><strong>Count every word.</strong> Wide letters such as W and M take almost the space of two narrow ones, check the pixel number rather than trusting the character count alone.</li>
-      <li><strong>One idea per title.</strong> Separate two topics with a pipe or a dash only when both matter to searchers.</li>
-    </ul>
+<section class="block alt">
+  <div class="wrap">
+    <div class="gmc-h2"><h2>How Google Displays Titles and Descriptions</h2></div>
+    <p class="gmc-lead">Google does not always display title tags and meta descriptions exactly as written. It automatically generates search result titles and snippets using information from your page and the search query.</p>
+    <div class="gmc-disp">
+      <div class="gmc-col">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M7 5v14M17 5v14M7 12h10"/></svg></div>
+        <h3>How Google Chooses Titles</h3>
+        <div class="lbl">Possible sources</div>
+        <ul class="gmc-srclist">
+          <li>Title tag</li>
+          <li>Main heading (H1)</li>
+          <li>Prominent page text</li>
+          <li>Links pointing to the page</li>
+        </ul>
+        <div class="gmc-flow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M7.5 14.5 12 19l4.5-4.5"/></svg></div>
+        <span class="gmc-pill">Google title link</span>
+        <p>Google may select a different title when the original does not clearly describe the page.</p>
+      </div>
+      <div class="gmc-col">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.6"/><path d="M8.6 8.6h6.8M8.6 12h6.8M8.6 15.4h4"/></svg></div>
+        <h3>How Google Creates Snippets</h3>
+        <div class="lbl">Possible sources</div>
+        <ul class="gmc-srclist">
+          <li>Page content</li>
+          <li>Meta description</li>
+          <li>Search query relevance</li>
+        </ul>
+        <div class="gmc-flow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M7.5 14.5 12 19l4.5-4.5"/></svg></div>
+        <span class="gmc-pill">Google search snippet</span>
+        <p>Google may select different page content for different searches.</p>
+      </div>
+    </div>
+    <div class="gmc-callout">
+      <div class="gmc-callout-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.8h.01"/></svg>Preview limitation</div>
+      <p>A SERP preview shows one possible appearance, not a guarantee of Google's actual search results.</p>
+    </div>
+  </div>
+</section>
 
-    <h2>Writing descriptions that fit</h2>
-    <ul>
-      <li><strong>Aim for 150 to 160 characters.</strong> Long enough to make the case, short enough to avoid the cut.</li>
-      <li><strong>Front load the promise.</strong> Say what the page gives the reader in the first 80 characters.</li>
-      <li><strong>Include a call to action.</strong> Try it, learn how, or check yours today, near the end while space allows.</li>
-      <li><strong>Do not stuff keywords.</strong> Google often rewrites stuffed descriptions, so plain natural sentences survive longest.</li>
-    </ul>
+<section class="block">
+  <div class="wrap">
+    <div class="gmc-h2"><h2>Tips for Writing SEO Titles and Meta Descriptions</h2></div>
+    <p class="gmc-lead">Well-written metadata describes each page clearly and gives searchers a useful preview of its content.</p>
+    <div class="gmc-tips">
+      <div class="gmc-tip">
+        <div class="n">01</div>
+        <div>
+          <h3>Write Clear, Specific Title Tags</h3>
+          <p>Give each page a unique title that describes its main topic. Use the primary keyword naturally, avoid repetition, and include the brand name when relevant.</p>
+        </div>
+      </div>
+      <div class="gmc-tip">
+        <div class="n">02</div>
+        <div>
+          <h3>Create Useful Meta Descriptions</h3>
+          <p>Summarize what visitors will find on the page. Add useful details beyond the title, match search intent, and avoid generic descriptions or keyword lists.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <h2>Frequently asked questions</h2>
+<section class="block alt">
+  <div class="wrap">
+    <div class="gmc-h2"><h2>Frequently asked questions</h2></div>
+    <div class="gmc-faq">
     <details class="faq"><summary>How many characters is this title in pixels?</summary><div class="faq-body">Characters and pixels measure different things. Roughly 9 to 11 average characters fit in 100 pixels of Google title text, but wide capitals can take double the width of narrow letters. The meter above measures the exact pixel width of what you type.</div></details>
     <details class="faq"><summary>What is the ideal meta description length?</summary><div class="faq-body">Between 150 and 160 characters for desktop results. Google truncates around 990 pixels, which is usually close to 155 characters of typical English text.</div></details>
     <details class="faq"><summary>Will Google rewrite my title anyway?</summary><div class="faq-body">Sometimes. Google rewrites titles it considers too long, too short, stuffed with keywords, or a poor match for the content. Staying inside the pixel limit gives your own wording the best chance of being shown.</div></details>
     <details class="faq"><summary>Does the description pixel count include spaces?</summary><div class="faq-body">Yes, spaces and punctuation render real width, and both are included in the measurement just as they are in the search results.</div></details>
     <details class="faq"><summary>Is my text uploaded anywhere?</summary><div class="faq-body">No. Everything runs locally in your browser, the preview and counters never transmit your text.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><h2>Meta tag questions</h2><p>Quick answers while you optimize.</p></div>
+    <div class="grid grid-3">
+      <div class="card"><h3>How do I check my word count online?</h3><p>Type in the box above and the character, pixel and word counts update as you type, no button to press.</p></div>
+      <div class="card"><h3>Why is my title cut off in Google?</h3><p>The pixel width passed the limit. Shorten the tail or move the brand name forward until the meter turns green.</p></div>
+      <div class="card"><h3>Do keywords in the description help ranking?</h3><p>Not directly, but Google bolds the words searchers typed, so a matching description lifts click through rate.</p></div>
+    </div>
   </div>
 </section>
 
 <section class="block alt" style="padding:56px 0">
   <div class="wrap">
-    <div class="sec-head" style="margin-bottom:26px"><h2 style="font-size:24px">Google length limits at a glance</h2></div>
+    <div class="sec-head" style="margin-bottom:26px"><h2>Google length limits at a glance</h2></div>
     <div class="gmc-tw">
     <table class="data-table">
       <thead><tr><th>Element</th><th class="num">Safe characters</th><th class="num">Pixel width limit</th><th>What happens if you exceed it</th></tr></thead>
@@ -346,18 +496,7 @@
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><h2>Meta tag questions</h2><p>Quick answers while you optimize.</p></div>
-    <div class="grid grid-3">
-      <div class="card"><h3>How do I check my word count online?</h3><p>Type in the box above and the character, pixel and word counts update as you type, no button to press.</p></div>
-      <div class="card"><h3>Why is my title cut off in Google?</h3><p>The pixel width passed the limit. Shorten the tail or move the brand name forward until the meter turns green.</p></div>
-      <div class="card"><h3>Do keywords in the description help ranking?</h3><p>Not directly, but Google bolds the words searchers typed, so a matching description lifts click through rate.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="block alt">
-  <div class="wrap">
-    <div class="sec-head"><h2 style="font-size:24px">Related tools</h2></div>
+    <div class="sec-head"><h2>Related tools</h2></div>
     <div class="grid grid-3">
       <div class="card"><div class="ico">✍️</div><h3><a href="/tool/character-counter/" style="color:inherit">Character Counter</a></h3><p>Full text statistics plus keyword density for any draft.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="#0f1419" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div><h3><a href="/tool/twitter-charactor-generator/" style="color:inherit">Twitter Character Counter</a></h3><p>Count X posts the way Twitter counts them, with thread splitting.</p></div>
