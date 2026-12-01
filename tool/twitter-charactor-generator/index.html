@@ -182,6 +182,24 @@
 
 /* balanced heading wrap, matches the site type scale */
 .sec-head h2,.sec-head p{text-wrap:balance}
+
+/* ---- Related tools ---- */
+.rt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 40px}
+.rt{display:block;color:inherit}
+.rt:hover{color:inherit}
+.rt-ico{display:flex;justify-content:center;margin-bottom:19px;color:var(--primary)}
+.rt-ico svg{width:32px;height:32px;display:block;transition:transform .18s}
+.rt:hover .rt-ico svg{transform:translateY(-2px)}
+.rt h3{font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.35}
+.rt p{margin-top:9px;font-size:14.5px;line-height:1.62;color:#5b6070}
+.rt-link{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:13.5px;font-weight:600;color:#3f4557}
+.rt-link .arw{display:inline-block;transition:transform .18s}
+.rt:hover .rt-link{color:var(--primary)}
+.rt:hover .rt-link .arw{transform:translateX(3px)}
+@media(max-width:900px){
+.rt-grid{grid-template-columns:1fr;gap:34px}
+.rt-ico{justify-content:flex-start;margin-bottom:15px}
+}
 </style>
 </head>
 <body>
@@ -479,10 +497,33 @@
 <section class="block">
   <div class="wrap">
     <div class="sec-head"><h2>Related tools</h2></div>
-    <div class="grid grid-3">
-      <div class="card"><div class="ico">✍️</div><h3><a href="/tool/character-counter/" style="color:inherit">Character Counter</a></h3><p>Detailed character, word and keyword statistics.</p></div>
-      <div class="card"><div class="ico">🔤</div><h3><a href="/tool/character-to-words-calculator/" style="color:inherit">Characters to Words</a></h3><p>Convert a character limit into an expected word count.</p></div>
-      <div class="card"><div class="ico">🔠</div><h3><a href="/tool/upper-case-generator/" style="color:inherit">Uppercase Generator</a></h3><p>Punch up your hook with different case styles.</p></div>
+    <div class="rt-grid">
+      <a class="rt" href="/tool/character-counter/">
+        <span class="rt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="3.1" y="3.1" width="17.8" height="17.8" rx="4.6"/><path d="M7.9 8.9h8.2M7.9 12.2h8.2M7.9 15.5h4.6"/>
+</svg></span>
+        <h3>Character Counter</h3>
+        <p>Detailed character, word and keyword statistics.</p>
+        <span class="rt-link">Explore Tool <span class="arw" aria-hidden="true">&rarr;</span></span>
+      </a>
+
+      <a class="rt" href="/tool/character-to-words-calculator/">
+        <span class="rt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3.4 8.6h13.2"/><path d="M13.4 5.4l3.2 3.2-3.2 3.2"/><path d="M20.6 15.4H7.4"/><path d="M10.6 12.2 7.4 15.4l3.2 3.2"/>
+</svg></span>
+        <h3>Characters to Words</h3>
+        <p>Convert a character limit into an expected word count.</p>
+        <span class="rt-link">Explore Tool <span class="arw" aria-hidden="true">&rarr;</span></span>
+      </a>
+
+      <a class="rt" href="/tool/hashtag-counter/">
+        <span class="rt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M9.4 3.4 7.6 20.6M16.4 3.4l-1.8 17.2"/><path d="M3.8 8.9h16.4M3.4 15.1H19.8"/>
+</svg></span>
+        <h3>Hashtag Counter</h3>
+        <p>Count total and unique hashtags in your social posts.</p>
+        <span class="rt-link">Explore Tool <span class="arw" aria-hidden="true">&rarr;</span></span>
+      </a>
     </div>
   </div>
 </section>
