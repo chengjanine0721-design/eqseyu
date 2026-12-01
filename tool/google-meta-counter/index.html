@@ -40,6 +40,8 @@
 .status.good{background:#e7f6ec;color:#15803d}
 .status.warn{background:#fdf3e0;color:#b45309}
 .status.over{background:#fdeaea;color:#b91c1c}
+.status.idle{background:#f2f3f7;color:#6b7280}
+.serp .stitle.empty,.serp .sdesc.empty{color:#a3a9bd}
 
 /* stacked steps: edit -> measure -> preview */
 .gmc-stack{display:flex;flex-direction:column;gap:18px}
@@ -49,10 +51,13 @@
 .gmc-head h2 small{font-weight:400;font-size:13px;color:var(--muted);margin-left:2px}
 .gmc-step-n{width:24px;height:24px;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px}
 .gmc-dev{margin:0 0 0 auto;margin-top:0}
+.gmc-ex{margin-left:auto;background:none;border:0;padding:0;font-family:inherit;font-size:13px;font-weight:600;color:var(--primary);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.gmc-ex:hover{color:var(--primary-hover)}
 .gmc-field+.gmc-field{margin-top:18px}
 .gmc-label{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14.5px;font-weight:700;margin-bottom:8px}
 .gmc-label span{font-weight:400;font-size:12.5px;color:var(--muted)}
-.gmc-step .tool-textarea{min-height:0}
+#mtitle{min-height:62px}
+#mdesc{min-height:92px}
 .gmc-len{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px}
 .gmc-len-col h3{font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:2px}
 .gmc-metric{display:flex;align-items:baseline;gap:7px}
@@ -74,6 +79,9 @@
   .gmc-metric b{font-size:32px}
   .gmc-head{margin-bottom:16px}
   .gmc-dev{margin-left:0;width:100%}
+  /* narrow screens wrap the placeholder over three lines, keep it visible */
+  #mtitle{min-height:104px}
+  #mdesc{min-height:118px}
 }
 </style>
 </head>
@@ -149,14 +157,15 @@
   <section class="gmc-step">
     <div class="gmc-head">
       <h2><span class="gmc-step-n">1</span>Edit metadata</h2>
+      <button class="gmc-ex" id="loadEx" type="button">Load example</button>
     </div>
     <div class="gmc-field">
       <label class="gmc-label" for="mtitle">Title tag <span>the blue headline in search results</span></label>
-      <textarea id="mtitle" class="tool-textarea" style="min-height:62px" rows="2" placeholder="Enter your page title here">Free Word Counter Online and Text Tools | eqseyu.com</textarea>
+      <textarea id="mtitle" class="tool-textarea" rows="2" placeholder="Enter your page title here, e.g. Free Word Counter Online and Text Tools | eqseyu.com"></textarea>
     </div>
     <div class="gmc-field">
       <label class="gmc-label" for="mdesc">Meta description <span>the grey text under the title</span></label>
-      <textarea id="mdesc" class="tool-textarea" style="min-height:92px" rows="3" placeholder="Enter your meta description here">A free word counter online for characters, words and sentences. Check a word count, convert words to pages or change letter case. Nothing is uploaded.</textarea>
+      <textarea id="mdesc" class="tool-textarea" rows="3" placeholder="Enter your meta description here, e.g. A free word counter online for characters, words and sentences."></textarea>
     </div>
     <div class="btn-row">
       <button class="btn btn-ghost btn-sm" id="clear">Clear both</button>
@@ -346,19 +355,22 @@
     return Math.round(canvas.measureText(text).width);
   }
   function words(t){t=t.trim();return t?t.split(/\s+/).length:0}
-  function meter(el,fill,track,status,pix,limit,minC,chars){
+  function meter(fill,track,status,pix,limit,minC,text){
+    var t=(text==null?'':String(text));
     var pct=Math.min(100,Math.round(pix/limit*100));
-    fill.style.width=pct+'%';
-    var st,cls,label;
-    if(pix>limit){
+    var st,cls;
+    if(!t.trim()){
+      cls='idle';st='Waiting for your text';pct=0;
+    }else if(pix>limit){
       cls='over';st='Too long, Google will cut it';
     }else if(pix>limit*0.9){
       cls='warn';st='Close to the limit';
-    }else if(chars<minC){
+    }else if(t.length<minC){
       cls='warn';st='A bit short';
     }else{
       cls='good';st='Good length';
     }
+    fill.style.width=pct+'%';
     track.className='track'+(cls==='over'?' over':(cls==='warn'?' warn':''));
     status.className='status '+cls;
     status.textContent=st;
@@ -375,13 +387,13 @@
     $('dLimit').textContent=lim.dp;
     $('tWords').textContent=words(T).toLocaleString();
     $('dWords').textContent=words(D).toLocaleString();
-    meter(null,$('tFill'),$('tTrack'),$('tStatus'),tp,lim.tp,30,T.length);
-    meter(null,$('dFill'),$('dTrack'),$('dStatus'),dp,lim.dp,70,D.length);
+    meter($('tFill'),$('tTrack'),$('tStatus'),tp,lim.tp,30,T);
+    meter($('dFill'),$('dTrack'),$('dStatus'),dp,lim.dp,70,D);
     var pt=$('pTitle'), pd=$('pDesc');
     pt.textContent=T||'Your page title appears here';
     pd.textContent=D||'Your meta description appears here';
-    pt.className='stitle'+(tp>lim.tp?'':' ok');
-    pd.className='sdesc'+(dp>lim.dp?'':' ok');
+    pt.className='stitle'+(!T?' empty':(tp>lim.tp?'':' ok'));
+    pd.className='sdesc'+(!D?' empty':(dp>lim.dp?'':' ok'));
   }
   $('mtitle').addEventListener('input',render);
   $('mdesc').addEventListener('input',render);
@@ -396,6 +408,11 @@
     };
   });
   $('clear').onclick=function(){$('mtitle').value='';$('mdesc').value='';render()};
+  $('loadEx').onclick=function(){
+    $('mtitle').value='Free Word Counter Online and Text Tools | eqseyu.com';
+    $('mdesc').value='A free word counter online for characters, words and sentences. Check a word count, convert words to pages or change letter case. Nothing is uploaded.';
+    render();
+  };
   $('copyT').onclick=function(){navigator.clipboard.writeText($('mtitle').value);var b=this;b.textContent='Copied!';setTimeout(function(){b.textContent='Copy title'},1500)};
   $('copyD').onclick=function(){navigator.clipboard.writeText($('mdesc').value);var b=this;b.textContent='Copied!';setTimeout(function(){b.textContent='Copy description'},1500)};
   render();
