@@ -137,6 +137,36 @@
 .ref-note b{display:block;font-size:14px;color:var(--ink);margin-bottom:3px;line-height:1.4}
 .ref-note p{margin:0;font-size:13px;color:#5b6070;line-height:1.55}
 
+.faq-list{max-width:900px;margin:0 auto}
+.faq-list .faq-body{max-width:800px}
+
+/* ---- Who uses this calculator ---- */
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.who{
+  background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px 24px 24px;
+  box-shadow:0 10px 28px rgba(5,10,39,.05);transition:.18s;
+}
+.who:hover{box-shadow:0 10px 26px rgba(5,10,39,.07);border-color:#dfdefb;transform:translateY(-2px)}
+.who-head{display:flex;align-items:flex-start;gap:13px}
+.who-ico{
+  flex:none;width:40px;height:40px;border-radius:12px;background:var(--primary-soft);
+  color:var(--primary);display:flex;align-items:center;justify-content:center;
+}
+.who-ico svg{width:21px;height:21px;display:block}
+.who h3{margin:0;font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.3;letter-spacing:-.01em}
+.who .lead{margin:4px 0 0;font-size:13px;color:#7c8296;line-height:1.5}
+.who-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding-top:15px;border-top:1px solid #f1f2f8}
+.who-chips span{
+  display:inline-block;padding:6px 12px;border-radius:999px;
+  background:#f5f5fd;border:1px solid #ebebf9;color:#4d5366;
+  font-size:12.5px;font-weight:600;line-height:1.2;white-space:nowrap;
+}
+.who:hover .who-chips span{border-color:#e2e1fa}
+@media(max-width:600px){
+  .who-grid{grid-template-columns:1fr;gap:16px}
+  .who{padding:20px 20px 22px}
+}
+
 @media(max-width:900px){
   .ref-grid{grid-template-columns:1fr}
   .ref-split{grid-template-columns:1fr}
@@ -472,24 +502,98 @@
   </div>
 </section>
 
-<section class="block" style="padding-top:8px">
-  <div class="wrap prose" style="padding-top:0">
-    <h2>Frequently asked questions</h2>
-    <details class="faq"><summary>How many words is 1,000 characters?</summary><div class="faq-body">About 196 words on average (5.1 characters per word including spaces). Real text usually lands between 171 and 220 words.</div></details>
-    <details class="faq"><summary>How many characters are in a 500 word essay?</summary><div class="faq-body">Roughly 2,550 characters with spaces, or about 2,350 without spaces, assuming typical English word length.</div></details>
-    <details class="faq"><summary>Do characters include spaces?</summary><div class="faq-body">Most platforms count spaces. Our default average of 5.1 includes the space after each word. The "No spaces" column shows the count when spaces are left out.</div></details>
-    <details class="faq"><summary>Can I convert words to characters too?</summary><div class="faq-body">Yes, switch to the <em>Words → Characters</em> tab and enter your word count.</div></details>
-    <details class="faq"><summary>Is my text sent anywhere?</summary><div class="faq-body">No. All counting happens in your browser with JavaScript.</div></details>
+<section class="block alt">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:800px">
+      <h2>Who Uses a Characters to Words Calculator?</h2>
+      <p>Four groups run into character limits most often, and each one counts a little differently.</p>
+    </div>
+    <div class="who-grid">
+      <div class="who">
+        <div class="who-head">
+          <div class="who-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2.6 8.8 12 4.3l9.4 4.5L12 13.3 2.6 8.8Z"/><path d="M6.3 10.9v4.4c0 1.5 2.55 2.7 5.7 2.7s5.7-1.2 5.7-2.7v-4.4"/><path d="M20.4 9.4v4.7"/>
+</svg></div>
+          <div>
+            <h3>Students and Applicants</h3>
+            <p class="lead">Limits on college and scholarship writing.</p>
+          </div>
+        </div>
+        <div class="who-chips">
+          <span>College Applications</span>
+          <span>Scholarship Essays</span>
+          <span>Personal Statements</span>
+          <span>Academic Assignments</span>
+        </div>
+      </div>
+
+      <div class="who">
+        <div class="who-head">
+          <div class="who-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4.2 19.8 5.5 15.2 15.1 5.6a2.15 2.15 0 0 1 3.05 3.05L8.5 18.3 4.2 19.8Z"/><path d="m13.5 7.2 3.1 3.1"/><path d="M4.2 19.8 8.5 18.3"/>
+</svg></div>
+          <div>
+            <h3>Writers and Editors</h3>
+            <p class="lead">Hitting the word counts editors ask for.</p>
+          </div>
+        </div>
+        <div class="who-chips">
+          <span>Blog Posts and Articles</span>
+          <span>Editorial Submissions</span>
+          <span>Author Bios</span>
+          <span>Content Briefs</span>
+        </div>
+      </div>
+
+      <div class="who">
+        <div class="who-head">
+          <div class="who-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20.6 11.7c0 3.95-3.85 7.15-8.6 7.15-1.02 0-2-.15-2.9-.42L4.4 20l1.35-3.6A6.95 6.95 0 0 1 3.4 11.7c0-3.95 3.85-7.15 8.6-7.15s8.6 3.2 8.6 7.15Z"/><circle cx="8.5" cy="11.7" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="11.7" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="11.7" r="1" fill="currentColor" stroke="none"/>
+</svg></div>
+          <div>
+            <h3>Social Media Managers</h3>
+            <p class="lead">Fitting posts and captions to platform caps.</p>
+          </div>
+        </div>
+        <div class="who-chips">
+          <span>Social Media Posts</span>
+          <span>Instagram Captions</span>
+          <span>Profile Bios</span>
+          <span>Promotional Copy</span>
+        </div>
+      </div>
+
+      <div class="who">
+        <div class="who-head">
+          <div class="who-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<rect x="2.9" y="7.6" width="18.2" height="12.4" rx="2.6"/><path d="M8.7 7.6V6a2 2 0 0 1 2-2h2.6a2 2 0 0 1 2 2v1.6"/><path d="M2.9 12.7h18.2"/>
+</svg></div>
+          <div>
+            <h3>Business and Marketing Professionals</h3>
+            <p class="lead">Keeping emails, decks and reports inside limits.</p>
+          </div>
+        </div>
+        <div class="who-chips">
+          <span>Business Emails</span>
+          <span>Marketing Copy</span>
+          <span>Business Reports</span>
+          <span>Presentations</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><h2>Character and word questions</h2><p>What the estimate is based on.</p></div>
-    <div class="grid grid-3">
-      <div class="card"><h3>How many characters is this text?</h3><p>Paste it in and you get exact characters and exact words side by side, with no estimate involved.</p></div>
-      <div class="card"><h3>How many words is 1,000 characters?</h3><p>About 167 words at 6 characters per word, and closer to 200 words in plain conversational English.</p></div>
-      <div class="card"><h3>Why does the word count vary so much?</h3><p>Short words such as the and long ones such as extraordinary both count as one word but take up very different space.</p></div>
+    <div class="sec-head" style="margin-bottom:32px"><h2>Frequently asked questions</h2></div>
+    <div class="faq-list">
+      <details class="faq"><summary>How many words is 1,000 characters?</summary><div class="faq-body">About 196 words at the 5.1 character average. Real writing usually lands between 171 and 220 words, depending on how long the words are.</div></details>
+      <details class="faq"><summary>Do character counts include spaces?</summary><div class="faq-body">Most platforms and editors count every space, and the 5.1 average includes one space after each word. The <strong>No spaces</strong> column in the reference table shows the figure when spaces are excluded.</div></details>
+      <details class="faq"><summary>How many characters are in a 500-word essay?</summary><div class="faq-body">Roughly 2,550 characters with spaces, or about 2,350 without them, at typical English word length.</div></details>
+      <details class="faq"><summary>Why does my exact count differ from the estimate?</summary><div class="faq-body">The estimate assumes 5.1 characters per word. Short, conversational writing returns more words than that; academic, legal or technical writing returns fewer. Paste your text into the <em>Paste text</em> tab for the real figure.</div></details>
+      <details class="faq"><summary>Can I convert words to characters as well?</summary><div class="faq-body">Yes. Switch to the <em>Words → Characters</em> tab and enter a word count, or change the average word length first if your writing has a different rhythm.</div></details>
+      <details class="faq"><summary>Is my text uploaded or stored?</summary><div class="faq-body">No. All counting runs in your browser with JavaScript, so nothing you paste leaves your device.</div></details>
     </div>
   </div>
 </section>
