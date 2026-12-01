@@ -60,54 +60,89 @@
 }
 .howto-demo img{display:block;width:100%;height:auto}
 
-/* ---- Quick reference card（并入 How characters and words relate） ---- */
-.ctw-ref{
-  margin:22px 0 6px;background:#fff;border:1px solid var(--border);border-radius:16px;
+/* ---- Reference block：换算对照 + 平台限制 ---- */
+.ref-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
+.ref-card{
+  display:flex;flex-direction:column;
+  background:#fff;border:1px solid var(--border);border-radius:16px;
   box-shadow:0 10px 28px rgba(5,10,39,.055);overflow:hidden;
 }
-.ctw-ref-head{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:14px 20px;background:var(--primary-soft);border-bottom:1px solid var(--border);
+.ref-card-head{
+  display:flex;align-items:center;gap:11px;padding:15px 18px;
+  border-bottom:1px solid var(--border);
 }
-.ctw-ref-head .k{
-  font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--primary);
+.ref-card-head .ico{
+  flex:none;width:34px;height:34px;border-radius:10px;background:var(--primary-soft);
+  color:var(--primary);display:flex;align-items:center;justify-content:center;
 }
-.ctw-ref-head .s{font-size:12px;color:#6b7185;font-variant-numeric:tabular-nums}
-.prose .ctw-ref-table{width:100%;border-collapse:collapse;border:0;border-radius:0;background:none;font-size:14px;margin:0}
-.prose .ctw-ref-table th{
-  padding:11px 20px;background:none;border-bottom:1px solid var(--border);
-  font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#8a90a2;
+.ref-card-head .ico svg{width:18px;height:18px;display:block}
+.ref-card-head h3{margin:0;font-size:15px;font-weight:700;color:var(--ink);line-height:1.3;letter-spacing:-.01em}
+.ref-card-head .s{margin-left:auto;font-size:11.5px;color:#8a90a2;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.ref-table{width:100%;border-collapse:collapse;font-size:14px}
+.ref-table th{
+  padding:10px 16px;text-align:left;background:#fbfbfe;border-bottom:1px solid var(--border);
+  font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#8a90a2;
+  white-space:nowrap;
 }
-.prose .ctw-ref-table td{
-  padding:12px 20px;border-bottom:1px solid #f2f3f8;vertical-align:middle;line-height:1.3;
+.ref-table td{padding:11px 16px;border-bottom:1px solid #f2f3f8;vertical-align:middle;line-height:1.3}
+.ref-table tbody tr:last-child td{border-bottom:none}
+.ref-table tbody tr{transition:background .15s}
+.ref-table tbody tr:hover{background:#fafaff}
+.ref-table .c{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;width:21%}
+.ref-table .w{font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;white-space:nowrap;width:17%}
+.ref-table .ns{color:#8a90a2;font-variant-numeric:tabular-nums;white-space:nowrap;width:21%}
+.ref-table .u{color:#5b6070;font-size:13px}
+.ref-foot{
+  margin:auto 0 0;padding:11px 16px 13px;border-top:1px solid #f2f3f8;background:#fbfbfe;
+  font-size:12px;line-height:1.5;color:#8a90a2;
 }
-.prose .ctw-ref-table tbody tr:last-child td{border-bottom:none}
-.prose .ctw-ref-table tbody tr{transition:background .15s}
-.prose .ctw-ref-table tbody tr:hover{background:#fafaff}
-.ctw-ref-table .c{
-  width:27%;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;
-  letter-spacing:-.01em;
+
+.lim-grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px;padding:16px;flex:1}
+.lim{
+  display:flex;flex-direction:column;justify-content:center;
+  background:#f9f9fe;border:1px solid #eef0f8;border-radius:12px;padding:15px 10px 13px;
+  text-align:center;transition:.18s;
 }
-.ctw-ref-table .w{width:20%;white-space:nowrap}
-.ctw-ref-table .w b{
-  font-size:16.5px;font-weight:700;color:var(--primary);
+.lim:hover{background:#fff;border-color:var(--primary-border);box-shadow:0 8px 18px rgba(96,96,251,.09)}
+.lim .lg{display:flex;justify-content:center;align-items:center;height:22px;margin-bottom:9px;color:var(--ink)}
+.lim .lg svg{width:20px;height:20px;display:block}
+.lim b{display:block;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.25}
+.lim .n{
+  display:inline-block;margin:8px 0 6px;padding:3px 11px;border-radius:7px;
+  background:var(--primary-soft);color:var(--primary);font-size:14px;font-weight:800;
   font-variant-numeric:tabular-nums;letter-spacing:-.01em;
 }
-.ctw-ref-table .ns{width:19%;color:#8a90a2;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ctw-ref-table .u{color:#5b6070;font-size:13px}
+.lim span{display:block;font-size:11px;color:#8a90a2;line-height:1.35}
 
+.ref-note{
+  display:flex;gap:14px;align-items:flex-start;margin-top:20px;padding:17px 20px;
+  background:var(--primary-soft);border:1px solid #e4e3ff;border-radius:14px;
+}
+.ref-note .ico{
+  flex:none;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--primary);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(96,96,251,.12);
+}
+.ref-note .ico svg{width:18px;height:18px;display:block}
+.ref-note b{display:block;font-size:14px;color:var(--ink);margin-bottom:3px;line-height:1.4}
+.ref-note p{margin:0;font-size:13px;color:#5b6070;line-height:1.55}
+
+@media(max-width:900px){
+  .ref-grid{grid-template-columns:1fr}
+}
 @media(max-width:640px){
-  .ctw-ref-head{flex-direction:column;align-items:flex-start;gap:4px;padding:13px 16px}
-  .prose .ctw-ref-table thead{display:none}
-  .prose .ctw-ref-table tbody tr{
+  .ref-card-head{padding:14px 16px}
+  .ref-card-head .s{display:none}
+  .ref-table thead{display:none}
+  .ref-table tbody tr{
     display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:3px 10px;
-    padding:12px 16px;border-bottom:1px solid #f2f3f8;
+    padding:11px 16px;border-bottom:1px solid #f2f3f8;
   }
-  .prose .ctw-ref-table tbody tr:last-child{border-bottom:none}
-  .prose .ctw-ref-table td{padding:0;border:none;width:auto}
-  .ctw-ref-table .w b{font-size:16px}
-  .ctw-ref-table .ns::after{content:" no spaces";font-size:10.5px}
-  .ctw-ref-table .u{grid-column:1/-1;font-size:12.5px;padding-top:2px}
+  .ref-table tbody tr:last-child{border-bottom:none}
+  .ref-table td{padding:0;border:none;width:auto}
+  .ref-table .ns::after{content:" no spaces";font-size:10.5px}
+  .ref-table .u{grid-column:1/-1;font-size:12.5px;padding-top:2px}
+  .ref-note{flex-direction:column;gap:10px}
 }
 
 @media(max-width:820px){
@@ -315,32 +350,88 @@
 </section>
 
 <section class="block">
-  <div class="wrap prose">
-    <h2>How characters and words relate</h2>
-    <p>There's no fixed conversion, it depends on the words you use. But English text is remarkably consistent on average: about <strong>5 characters per word including the space</strong> (roughly 4.7 letters plus a space). That's why a 1,000 character limit usually means around 190 to 200 words.</p>
-
-    <div class="ctw-ref">
-      <div class="ctw-ref-head">
-        <span class="k">Characters to words, quick reference</span>
-        <span class="s">5.1 characters per word, space included</span>
-      </div>
-      <table class="ctw-ref-table">
-        <thead>
-          <tr><th scope="col">Characters</th><th scope="col">Words</th><th scope="col">No spaces</th><th scope="col">Typical use</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="c">100</td><td class="w"><b>20</b></td><td class="ns">24</td><td class="u">One or two sentences</td></tr>
-          <tr><td class="c">280</td><td class="w"><b>55</b></td><td class="ns">66</td><td class="u">One X (Twitter) post</td></tr>
-          <tr><td class="c">500</td><td class="w"><b>98</b></td><td class="ns">117</td><td class="u">Short paragraph block</td></tr>
-          <tr><td class="c">1,000</td><td class="w"><b>196</b></td><td class="ns">235</td><td class="u">LinkedIn post limit area</td></tr>
-          <tr><td class="c">2,000</td><td class="w"><b>392</b></td><td class="ns">470</td><td class="u">Blog intro + summary</td></tr>
-          <tr><td class="c">5,000</td><td class="w"><b>980</b></td><td class="ns">1,176</td><td class="u">Short article</td></tr>
-          <tr><td class="c">10,000</td><td class="w"><b>1,961</b></td><td class="ns">2,353</td><td class="u">Long form guide</td></tr>
-        </tbody>
-      </table>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How characters and words relate</h2>
+      <p>There's no fixed conversion, but English averages about <strong>5 characters per word including the space</strong> — so 1,000 characters is usually 190 to 200 words.</p>
     </div>
-    <p><strong>No spaces</strong> is the same estimate worked out from the visible characters only, which is what most editors and social platforms actually meter.</p>
 
+    <div class="ref-grid">
+      <div class="ref-card">
+        <div class="ref-card-head">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="4.5" width="18" height="15" rx="2.6"/><path d="M3 9.5h18M9.6 9.5v10"/><path d="M13 13h4.5M13 16.4h3"/>
+</svg></div>
+          <h3>Characters to words, quick reference</h3>
+          <span class="s">5.1 chars / word</span>
+        </div>
+        <table class="ref-table">
+          <thead>
+            <tr><th scope="col">Characters</th><th scope="col">Words</th><th scope="col">No spaces</th><th scope="col">Typical use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="c">100</td><td class="w">20</td><td class="ns">24</td><td class="u">One or two sentences</td></tr>
+            <tr><td class="c">280</td><td class="w">55</td><td class="ns">66</td><td class="u">One X (Twitter) post</td></tr>
+            <tr><td class="c">500</td><td class="w">98</td><td class="ns">117</td><td class="u">Short paragraph block</td></tr>
+            <tr><td class="c">1,000</td><td class="w">196</td><td class="ns">235</td><td class="u">A medium-length post</td></tr>
+            <tr><td class="c">2,000</td><td class="w">392</td><td class="ns">470</td><td class="u">Blog intro + summary</td></tr>
+            <tr><td class="c">5,000</td><td class="w">980</td><td class="ns">1,176</td><td class="u">Short article</td></tr>
+            <tr><td class="c">10,000</td><td class="w">1,961</td><td class="ns">2,353</td><td class="u">Long-form guide</td></tr>
+          </tbody>
+        </table>
+        <p class="ref-foot">"No spaces" is the same estimate taken from visible characters only, which is what most editors and social platforms meter.</p>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-card-head">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3.2 3.4 7.7 12 12.2l8.6-4.5L12 3.2Z"/><path d="m3.4 12.3 8.6 4.5 8.6-4.5"/><path d="m3.4 16.6 8.6 4.5 8.6-4.5"/>
+</svg></div>
+          <h3>Character limits on popular platforms</h3>
+        </div>
+        <div class="lim-grid">
+          <div class="lim">
+            <div class="lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+            <b>X (Twitter)</b>
+            <span class="n">280</span>
+            <span>Standard post limit</span>
+          </div>
+          <div class="lim">
+            <div class="lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></div>
+            <b>LinkedIn</b>
+            <span class="n">3,000</span>
+            <span>Standard post limit</span>
+          </div>
+          <div class="lim">
+            <div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor" stroke="none"/></svg></div>
+            <b>Instagram</b>
+            <span class="n">2,200</span>
+            <span>Caption limit</span>
+          </div>
+          <div class="lim">
+            <div class="lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg></div>
+            <b>Facebook</b>
+            <span class="n">63,206</span>
+            <span>Post limit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ref-note">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 2.8a6.2 6.2 0 0 0-3.6 11.2v1.4h7.2v-1.4A6.2 6.2 0 0 0 12 2.8Z"/><path d="M9.5 18.4h5"/><path d="M10.6 21h2.8"/>
+</svg></div>
+      <div>
+        <b>Character-to-word conversions are estimates because word lengths differ.</b>
+        <p>For an exact count, paste your original text into the calculator above and it shows the real number of words and characters.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:8px">
+  <div class="wrap prose" style="padding-top:0">
     <h2>How to get an exact count</h2>
     <ol>
       <li>Switch to the <strong>Paste text</strong> tab.</li>
