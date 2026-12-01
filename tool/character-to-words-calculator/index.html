@@ -119,7 +119,7 @@
       <div id="pane-number">
         <div class="field">
           <label for="amount" id="amountLabel">Number of characters</label>
-          <input type="number" id="amount" value="1000" min="0" step="1">
+          <input type="text" id="amount" value="1,000" inputmode="numeric" autocomplete="off" spellcheck="false">
         </div>
         <div class="field">
           <label for="avg">Average word length <span style="font-weight:400">(characters per word, including space)</span></label>
@@ -297,6 +297,42 @@
 (function(){
   var mode='c2w',$=function(id){return document.getElementById(id)};
   var last={c2w:1000,w2c:200};
+
+  /* ---- 数值输入：英文千分位格式 ---- */
+  // 取出纯数字（允许一个小数点，允许用户粘贴 "1,000" 或 "1000"）
+  function rawNum(v){
+    var s=String(v==null?'':v).replace(/,/g,'').replace(/[^\d.]/g,'');
+    var i=s.indexOf('.');
+    if(i>-1){s=s.slice(0,i+1)+s.slice(i+1).replace(/\./g,'')}
+    return s;
+  }
+  // 1234 -> "1,234"；小写整数部分加逗号，小数部分原样
+  function fmt(v){
+    var s=rawNum(v);
+    if(!s)return '';
+    var p=s.split('.');
+    p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return p.join('.');
+  }
+  // 写入输入框并格式化，可选保持光标位置
+  function setAmount(v,keepCaret){
+    var el=$('amount'),before=null;
+    if(keepCaret&&document.activeElement===el){
+      // 记录光标左侧有多少个"内容字符"（数字或小数点）
+      before=el.value.slice(0,el.selectionStart).replace(/[^\d.]/g,'').length;
+    }
+    el.value=fmt(v);
+    if(before!==null){
+      var pos=0,cnt=0;
+      while(pos<el.value.length&&cnt<before){
+        if(/[\d.]/.test(el.value.charAt(pos)))cnt++;
+        pos++;
+      }
+      try{el.setSelectionRange(pos,pos)}catch(e){}
+    }
+  }
+  function amountNum(){return parseFloat(rawNum($('amount').value))||0}
+
   function chipValue(b){return parseInt(b.dataset[mode==='c2w'?'c':'w'],10)}
   function paintChips(){
     document.querySelectorAll('.chip').forEach(function(b){
@@ -308,12 +344,12 @@
     syncChips();
   }
   function syncChips(){
-    var cur=parseFloat($('amount').value);
+    var cur=amountNum();
     document.querySelectorAll('.chip').forEach(function(b){
       if(parseFloat(b.dataset.val)===cur){b.classList.add('active')}else{b.classList.remove('active')}
     });
   }
-  function num(){return parseFloat($('amount').value)||0}
+  function num(){return amountNum()}
   function avg(){return parseFloat($('avg').value)||5.1}
   function calc(){
     if(mode==='text')return;
@@ -370,7 +406,7 @@
   }
   document.querySelectorAll('#mode button').forEach(function(b){
     b.onclick=function(){
-      if(mode!=='text'){last[mode]=parseFloat($('amount').value)||0}
+      if(mode!=='text'){last[mode]=amountNum()}
       document.querySelectorAll('#mode button').forEach(function(x){x.classList.remove('active')});
       b.classList.add('active');
       mode=b.dataset.mode;
@@ -383,23 +419,26 @@
       $('s-b-label').textContent='high estimate (+12%)';
       if(isText){textStats();return}
       $('amountLabel').textContent=mode==='c2w'?'Number of characters':'Number of words';
-      $('amount').value=last[mode]||(mode==='c2w'?1000:200);
+      setAmount(last[mode]||(mode==='c2w'?1000:200));
       paintChips();
       calc();
     };
   });
   document.querySelectorAll('.chip').forEach(function(b){
     b.onclick=function(){
-      $('amount').value=b.dataset.val;
+      setAmount(b.dataset.val);
       last[mode]=parseFloat(b.dataset.val)||0;
       calc();
       syncChips();
     };
   });
-  ['amount','avg'].forEach(function(id){
-    $(id).addEventListener('input',function(){calc();syncChips()});
-    $(id).addEventListener('change',function(){calc();syncChips()});
+  $('amount').addEventListener('input',function(){
+    setAmount(this.value,true);
+    calc();syncChips();
   });
+  $('amount').addEventListener('blur',function(){setAmount(this.value)});
+  $('avg').addEventListener('input',function(){calc();syncChips()});
+  $('avg').addEventListener('change',function(){calc();syncChips()});
   $('txt').addEventListener('input',textStats);
   $('clear').onclick=function(){$('txt').value='';textStats();$('txt').focus()};
   $('copy').onclick=function(){navigator.clipboard.writeText($('txt').value);this.textContent='Copied!';var b=this;setTimeout(function(){b.textContent='Copy text'},1500)};
