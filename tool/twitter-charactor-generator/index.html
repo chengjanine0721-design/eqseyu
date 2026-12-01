@@ -175,6 +175,10 @@
 .use-grid{grid-template-columns:1fr;gap:14px}
 .use-card,.use-card.wide{grid-column:auto;padding:18px 18px 16px}
 }
+
+/* ---- FAQ ---- */
+.faq-center{max-width:900px;margin:0 auto}
+.faq-center .faq-body{max-width:800px}
 </style>
 </head>
 <body>
@@ -454,14 +458,18 @@
 </section>
 
 <section class="block alt" style="padding:56px 0">
-  <div class="wrap prose">
-    <h2>Frequently Asked Questions</h2>
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:32px">
+      <h2 style="font-size:24px">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-center">
     <details class="faq"><summary>Is Twitter Still 140 Characters?</summary><div class="faq-body">No. Standard X posts allow up to 280 weighted characters, while X Premium subscribers can publish posts up to 25,000 characters.</div></details>
     <details class="faq"><summary>Why Does My Character Count Differ From X?</summary><div class="faq-body">X uses weighted counting. Most Latin letters count as 1, while CJK characters and emoji count as 2.</div></details>
     <details class="faq"><summary>Do Links Count as 23 Characters on X?</summary><div class="faq-body">Yes. Every URL counts as 23 characters, regardless of its original length.</div></details>
     <details class="faq"><summary>Do Emojis Count as Two Characters on X?</summary><div class="faq-body">Yes. Each emoji counts as 2 weighted characters, including skin-tone variations and combined emoji sequences.</div></details>
     <details class="faq"><summary>Can I Split a Long Post Into a Thread?</summary><div class="faq-body">Yes. Eqseyu's Thread Splitter divides longer text at word boundaries and numbers each part for easy copying.</div></details>
     <details class="faq"><summary>Is My Text Stored or Uploaded When Using This Tool?</summary><div class="faq-body">No. Eqseyu processes your text in your browser without sending it to a server or storing it.</div></details>
+    </div>
   </div>
 </section>
 
