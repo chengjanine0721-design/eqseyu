@@ -19,6 +19,35 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://eqseyu.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://eqseyu.com/tools/"},{"@type":"ListItem","position":3,"name":"Twitter Character Counter","item":"https://eqseyu.com/tool/twitter-charactor-generator/"}]}
 </script>
+<style>
+.tcc-wrap{padding-bottom:36px}
+.tool-layout.tcc-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch;margin-bottom:18px}
+.tcc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.tcc-head h2{margin-bottom:0}
+.tcc-editor{display:flex;flex-direction:column}
+.tcc-editor .tool-textarea{flex:1;min-height:210px}
+.tcc-limit{border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:13px;font-family:inherit;color:var(--ink);background:#fff;cursor:pointer;outline:none;min-width:0;max-width:200px}
+.tcc-limit:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.tcc-stats{display:flex;flex-direction:column}
+.tcc-statgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(84px,1fr));gap:10px;flex:1}
+.tcc-statgrid .stat-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 12px}
+.tcc-statgrid .stat-box span{line-height:1.35}
+.note.tcc-note{margin:14px 0 0;font-size:13px;padding:10px 14px}
+.tcc-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;max-height:340px;overflow:auto;font-size:14px}
+.tcc-part{display:flex;flex-direction:column;gap:6px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--bg-alt)}
+.tcc-part-head{font-size:12px;font-weight:600;color:var(--primary);font-variant-numeric:tabular-nums}
+.tcc-part-body{font-size:14px;line-height:1.5;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.tcc-empty{grid-column:1/-1;border:1px dashed var(--border);border-radius:10px;padding:22px;text-align:center;color:var(--muted);font-size:14px;background:var(--bg-alt)}
+@media(max-width:860px){
+.tool-layout.tcc-grid{grid-template-columns:1fr}
+.tcc-editor .tool-textarea{min-height:190px}
+.tcc-statgrid{grid-template-rows:repeat(2,minmax(76px,auto))}
+}
+@media(max-width:520px){
+.tcc-head{flex-wrap:wrap;align-items:flex-start}
+.tcc-limit{max-width:100%}
+}
+</style>
 </head>
 <body>
 
@@ -87,11 +116,19 @@
   </div>
 </section>
 
-<div class="wrap" style="padding-bottom:36px">
-  <div class="tool-layout">
-    <div class="panel">
-      <h2>Your post <small>type or paste</small></h2>
-      <textarea id="input" class="tool-textarea" style="min-height:200px" placeholder="What's happening?"></textarea>
+<div class="wrap tcc-wrap">
+  <div class="tool-layout tcc-grid">
+    <div class="panel tcc-editor">
+      <div class="tcc-head">
+        <h2>Your post <small>type or paste</small></h2>
+        <select id="limit" class="tcc-limit" aria-label="Post limit">
+          <option value="280" selected>280, standard post</option>
+          <option value="25000">25,000, X Premium long post</option>
+          <option value="100">100, profile bio</option>
+          <option value="160">160, one SMS segment</option>
+        </select>
+      </div>
+      <textarea id="input" class="tool-textarea" placeholder="What's happening?"></textarea>
       <div class="btn-row">
         <button class="btn btn-ghost btn-sm" id="clear">Clear</button>
         <button class="btn btn-ghost btn-sm" id="paste">Paste</button>
@@ -103,38 +140,26 @@
       </div>
       <div class="warn-box" id="over">Over the limit by <b id="overBy">0</b> characters. X will not let you post this, trim it or split it into a thread below.</div>
       <div class="ok-box" id="ok">Fits comfortably, <b id="okLeft">280</b> characters left.</div>
-
-      <div class="field" style="margin-top:18px">
-        <label for="limit">Post limit</label>
-        <select id="limit">
-          <option value="280" selected>280, standard post</option>
-          <option value="25000">25,000, X Premium long post</option>
-          <option value="100">100, profile bio</option>
-          <option value="160">160, one SMS segment</option>
-        </select>
-      </div>
     </div>
 
-    <div>
-      <div class="panel">
-        <h2>Statistics</h2>
-        <div class="stat-grid">
-          <div class="stat-box"><b id="s-weight">0</b><span>Twitter characters</span></div>
-          <div class="stat-box"><b id="s-chars">0</b><span>Total characters</span></div>
-          <div class="stat-box"><b id="s-words">0</b><span>Words</span></div>
-          <div class="stat-box"><b id="s-links">0</b><span>Links (23 each)</span></div>
-        </div>
-        <div class="note" style="margin-bottom:0"><strong>Why two counts?</strong> X counts most Latin letters, digits, punctuation and spaces as <strong>1</strong>, but CJK, Cyrillic, Arabic, emoji and most other scripts as <strong>2</strong>. Every link counts as <strong>23</strong> characters regardless of length.</div>
+    <div class="panel tcc-stats">
+      <h2>Statistics</h2>
+      <div class="tcc-statgrid">
+        <div class="stat-box"><b id="s-weight">0</b><span>Twitter characters</span></div>
+        <div class="stat-box"><b id="s-chars">0</b><span>Total characters</span></div>
+        <div class="stat-box"><b id="s-words">0</b><span>Words</span></div>
+        <div class="stat-box"><b id="s-links">0</b><span>Links (23 each)</span></div>
       </div>
-
-      <div class="panel" style="margin-top:18px">
-        <h2>Thread splitter <small>auto break at 280</small></h2>
-        <div id="threadOut" style="max-height:280px;overflow:auto;font-size:14px;color:var(--muted)">Type more than the limit to generate thread parts.</div>
-        <div class="btn-row">
-          <button class="btn btn-ghost btn-sm" id="copyThread">Copy whole thread</button>
-        </div>
-      </div>
+      <div class="note tcc-note"><strong>Why two counts?</strong> X counts most Latin letters, digits, punctuation and spaces as <strong>1</strong>, but CJK, Cyrillic, Arabic, emoji and most other scripts as <strong>2</strong>. Every link counts as <strong>23</strong> characters regardless of length.</div>
     </div>
+  </div>
+
+  <div class="panel tcc-thread">
+    <div class="tcc-head">
+      <h2>Thread splitter <small>auto break at 280</small></h2>
+      <button class="btn btn-ghost btn-sm" id="copyThread">Copy whole thread</button>
+    </div>
+    <div id="threadOut" class="tcc-parts"><div class="tcc-empty">Type more than the limit to generate thread parts.</div></div>
   </div>
 </div>
 
@@ -311,7 +336,8 @@
   function thread(t,lim,total){
     var box=$('threadOut');
     if(!t.trim()||total<=lim){
-      box.innerHTML='<span style="color:var(--muted)">Type more than the limit to generate thread parts.</span>';
+      box.innerHTML='<div class="tcc-empty">Type more than the limit to generate thread parts.</div>';
+      window.__thread='';
       return;
     }
     var words=t.split(/(\s+)/);
@@ -328,9 +354,9 @@
     if(cur.trim())parts.push(cur.trim());
     box.innerHTML=parts.map(function(p,i){
       var wt=weighted(p).total;
-      return '<div style="border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff">'
-        +'<div style="font-size:12px;color:var(--primary);font-weight:600;margin-bottom:4px">'+(i+1)+'/'+parts.length+' · '+wt+'/'+lim+'</div>'
-        +'<div style="color:var(--ink);white-space:pre-wrap">'+p.replace(/</g,'&lt;')+'</div></div>';
+      return '<div class="tcc-part">'
+        +'<div class="tcc-part-head">'+(i+1)+'/'+parts.length+' · '+wt+'/'+lim+'</div>'
+        +'<div class="tcc-part-body">'+p.replace(/</g,'&lt;')+'</div></div>';
     }).join('');
     window.__thread=parts.map(function(p,i){return (i+1)+'/'+parts.length+'\n'+p}).join('\n\n');
   }
