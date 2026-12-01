@@ -180,25 +180,29 @@
 .faq-center{max-width:900px;margin:0 auto}
 .faq-center .faq-body{max-width:800px}
 
-/* balanced heading wrap, matches the site type scale */
+/* section headings stay on a single line: the site default caps .sec-head at 620px */
+.sec-head{max-width:none}
+.sec-head p{max-width:760px;margin-left:auto;margin-right:auto}
 .sec-head h2,.sec-head p{text-wrap:balance}
 
 /* ---- Related tools ---- */
 .rt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 40px}
-.rt{display:block;color:inherit}
+.rt{display:flex;flex-direction:column;color:inherit;text-align:center}
 .rt:hover{color:inherit}
 .rt-ico{display:flex;justify-content:center;margin-bottom:19px;color:var(--primary)}
 .rt-ico svg{width:32px;height:32px;display:block;transition:transform .18s}
 .rt:hover .rt-ico svg{transform:translateY(-2px)}
 .rt h3{font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.35}
 .rt p{margin-top:9px;font-size:14.5px;line-height:1.62;color:#5b6070}
-.rt-link{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:13.5px;font-weight:600;color:#3f4557}
+.rt-link{display:inline-flex;align-items:center;gap:7px;align-self:center;margin-top:auto;padding-top:14px;font-size:13.5px;font-weight:600;color:#3f4557}
 .rt-link .arw{display:inline-block;transition:transform .18s}
 .rt:hover .rt-link{color:var(--primary)}
 .rt:hover .rt-link .arw{transform:translateX(3px)}
 @media(max-width:900px){
 .rt-grid{grid-template-columns:1fr;gap:34px}
+.rt{text-align:left}
 .rt-ico{justify-content:flex-start;margin-bottom:15px}
+.rt-link{align-self:flex-start;margin-top:0;padding-top:10px}
 }
 </style>
 </head>
