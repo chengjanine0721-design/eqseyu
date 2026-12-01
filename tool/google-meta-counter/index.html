@@ -71,8 +71,6 @@
 .gmc-serp{max-width:700px;margin:0 auto;transition:max-width .2s}
 .gmc-serp.mob{max-width:420px}
 .gmc-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:14px}
-.gmc-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.gmc-tw .data-table{min-width:560px}
 @media(max-width:720px){
   .gmc-step{padding:20px 18px}
   .gmc-len{grid-template-columns:1fr;gap:26px}
@@ -126,6 +124,20 @@
 .gmc-guide .rng b{display:block;font-size:17.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
 .gmc-guide .rng span{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
 
+/* the four-column version folds desktop, mobile and pixel data into one table,
+   so the header drops to a small caps label to stay out of the way of five
+   rows, and the element cell carries its own desktop/mobile sub-label. */
+.gmc-guide-4 th{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a90a3}
+.gmc-guide-4 th,.gmc-guide-4 td{padding-right:14px}
+.gmc-guide-4 td{padding-top:14px;padding-bottom:14px}
+.gmc-guide-4 th:first-child,.gmc-guide-4 td:first-child{width:23%}
+.gmc-guide-4 th:nth-child(2),.gmc-guide-4 td:nth-child(2){width:19%}
+.gmc-guide-4 th:nth-child(3),.gmc-guide-4 td:nth-child(3){width:19%}
+.gmc-guide-4 .sub{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px}
+.gmc-guide-4 .px b{font-size:17.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.gmc-guide-4 .px span{font-size:13px;color:var(--muted);margin-left:5px}
+.gmc-guide-4 .na{font-size:14.5px;color:var(--muted)}
+
 /* callout used by both new sections */
 .gmc-callout{margin:20px auto 0;max-width:880px;display:flex;gap:14px;align-items:flex-start;background:#f6f7fd;border:1px solid #eceef8;border-radius:16px;padding:18px 22px}
 .gmc-callout .cic{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#e9ecfb;color:var(--primary);display:flex;align-items:center;justify-content:center}
@@ -171,14 +183,23 @@
   /* stack the guidelines table into one block per element */
   .gmc-guide thead{display:none}
   .gmc-guide,.gmc-guide tbody,.gmc-guide tr,.gmc-guide td{display:block}
-  .gmc-guide td,.gmc-guide td:first-child,.gmc-guide td:nth-child(2){width:auto}
+  .gmc-guide td,.gmc-guide td:first-child,.gmc-guide td:nth-child(2),.gmc-guide td:nth-child(3){width:auto}
   .gmc-guide tr{padding:16px 0;border-bottom:1px solid var(--border)}
   .gmc-guide tr:last-child{border-bottom:none}
   .gmc-guide td{border:0;padding:0}
   .gmc-guide td:first-child{font-size:16px;font-weight:700;margin-bottom:7px}
   .gmc-guide td:nth-child(2){margin-bottom:8px}
+  /* stacked rows lose their column headers, so the pixel and outcome cells
+     bring their own label */
+  .gmc-guide td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9aa1b1;margin-bottom:4px}
+  .gmc-guide td:nth-child(3)[data-l]{margin-top:9px}
+  .gmc-guide td:nth-child(4)[data-l]{margin-top:13px}
+  /* the character column loses its header once stacked, so the unit comes
+     back inline instead of as a third label */
+  .gmc-guide-4 .rng b::after{content:" characters";font-size:12.5px;font-weight:400;color:var(--muted);margin-left:5px}
   .gmc-guide .rng b{display:inline;font-size:16px}
   .gmc-guide .rng span{display:inline;margin-left:5px}
+  .gmc-guide-4 .px b{font-size:15px}
   .gmc-callout{padding:16px}
   .gmc-col h3{font-size:18px}
 }
@@ -373,21 +394,41 @@
   <div class="wrap">
     <div class="gmc-h2"><h2>Google Title and Meta Description Length Guidelines</h2></div>
     <div class="gmc-wrap">
-      <p class="gmc-lead">Google does not set fixed character limits for title tags or meta descriptions. The ranges below are common SEO starting points, not guaranteed display limits. Actual visibility depends on pixel width, device, and search context.</p>
-      <table class="gmc-guide">
+      <p class="gmc-lead">Google does not set fixed character limits for titles or descriptions. The figures below are the ranges most pages still fit inside. Desktop and mobile results cut at different pixel widths, so it is worth checking both before you publish.</p>
+      <table class="gmc-guide gmc-guide-4">
         <thead>
-          <tr><th>Element</th><th>Common Starting Range</th><th>What to Check</th></tr>
+          <tr><th>Element</th><th>Characters</th><th>Pixel width</th><th>If you exceed it</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td>Title Tag</td>
-            <td class="rng"><b>50&ndash;60</b><span>characters</span></td>
-            <td>Check pixel width and keep the main topic near the beginning.</td>
+            <td>Title tag<span class="sub">desktop</span></td>
+            <td class="rng"><b>50&ndash;60</b></td>
+            <td class="px" data-l="Pixel width"><b>600</b><span>px</span></td>
+            <td data-l="If exceeded">Google cuts the headline and adds an ellipsis.</td>
           </tr>
           <tr>
-            <td>Meta Description</td>
-            <td class="rng"><b>150&ndash;160</b><span>characters</span></td>
-            <td>Summarize the page clearly and place key information early.</td>
+            <td>Title tag<span class="sub">mobile</span></td>
+            <td class="rng"><b>55&ndash;65</b></td>
+            <td class="px" data-l="Pixel width"><b>740</b><span>px</span></td>
+            <td data-l="If exceeded">Truncated the same way, slightly later.</td>
+          </tr>
+          <tr>
+            <td>Meta description<span class="sub">desktop</span></td>
+            <td class="rng"><b>150&ndash;160</b></td>
+            <td class="px" data-l="Pixel width"><b>990</b><span>px</span></td>
+            <td data-l="If exceeded">Google cuts the snippet mid-sentence.</td>
+          </tr>
+          <tr>
+            <td>Meta description<span class="sub">mobile</span></td>
+            <td class="rng"><b>120&ndash;130</b></td>
+            <td class="px" data-l="Pixel width"><b>920</b><span>px</span></td>
+            <td data-l="If exceeded">Truncated earlier than on desktop.</td>
+          </tr>
+          <tr>
+            <td>Meta description<span class="sub">very short</span></td>
+            <td class="rng"><b>&lt;70</b></td>
+            <td class="px" data-l="Pixel width"><span class="na">no limit</span></td>
+            <td data-l="If exceeded">Google may rewrite the snippet from page content.</td>
           </tr>
         </tbody>
       </table>
@@ -395,7 +436,7 @@
         <div class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.6M12 7.6h.01"/></svg></div>
         <div>
           <div class="gmc-callout-h">Note</div>
-          <p>These ranges are guidelines, not Google requirements. Switch between desktop and mobile previews to check how your text may appear in search results.</p>
+          <p>The pixel figures above are averages for English text, not hard limits. Wide capitals and long words need more room, so check your own text in the meter above.</p>
         </div>
       </div>
     </div>
@@ -499,25 +540,7 @@
   </div>
 </section>
 
-<section class="block alt" style="padding:56px 0">
-  <div class="wrap">
-    <div class="sec-head" style="margin-bottom:26px"><h2>Google length limits at a glance</h2></div>
-    <div class="gmc-tw">
-    <table class="data-table">
-      <thead><tr><th>Element</th><th class="num">Safe characters</th><th class="num">Pixel width limit</th><th>What happens if you exceed it</th></tr></thead>
-      <tbody>
-        <tr><td>Title tag (desktop)</td><td class="num">50 to 60</td><td class="num">about 600 px</td><td>Google cuts the headline and adds an ellipsis</td></tr>
-        <tr><td>Title tag (mobile)</td><td class="num">55 to 65</td><td class="num">about 740 px</td><td>Truncated in the same way, slightly later</td></tr>
-        <tr><td>Meta description (desktop)</td><td class="num">150 to 160</td><td class="num">about 990 px</td><td>Google truncates mid sentence</td></tr>
-        <tr><td>Meta description (mobile)</td><td class="num">120 to 130</td><td class="num">about 920 px</td><td>Truncated earlier than on desktop</td></tr>
-        <tr><td>Very short descriptions</td><td class="num">under 70</td><td class="num">any</td><td>Google may rewrite the snippet from page content</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-</section>
-
-<section class="block">
+<section class="block alt">
   <div class="wrap">
     <div class="sec-head"><h2>Related tools</h2></div>
     <div class="grid grid-3">
