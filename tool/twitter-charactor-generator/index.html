@@ -33,11 +33,11 @@
 .tcc-statgrid .stat-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 12px}
 .tcc-statgrid .stat-box span{line-height:1.35}
 .note.tcc-note{margin:14px 0 0;font-size:13px;padding:10px 14px}
-.tcc-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;max-height:340px;overflow:auto;font-size:14px}
-.tcc-part{display:flex;flex-direction:column;gap:6px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--bg-alt)}
-.tcc-part-head{font-size:12px;font-weight:600;color:var(--primary);font-variant-numeric:tabular-nums}
-.tcc-part-body{font-size:14px;line-height:1.5;color:var(--ink);white-space:pre-wrap;word-break:break-word}
-.tcc-empty{grid-column:1/-1;border:1px dashed var(--border);border-radius:10px;padding:22px;text-align:center;color:var(--muted);font-size:14px;background:var(--bg-alt)}
+.tcc-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;max-height:236px;overflow:auto}
+.tcc-part{display:flex;flex-direction:column;gap:4px;border:1px solid var(--border);border-radius:9px;padding:8px 11px;background:var(--bg-alt)}
+.tcc-part-head{font-size:11.5px;font-weight:600;color:var(--primary);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.tcc-part-body{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;line-height:1.5;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.tcc-empty{grid-column:1/-1;border:1px dashed var(--border);border-radius:9px;padding:16px;text-align:center;color:var(--muted);font-size:13.5px;background:var(--bg-alt)}
 @media(max-width:860px){
 .tool-layout.tcc-grid{grid-template-columns:1fr}
 .tcc-editor .tool-textarea{min-height:190px}
