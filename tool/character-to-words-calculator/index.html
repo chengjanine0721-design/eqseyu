@@ -32,6 +32,10 @@
 .limit-bar i{display:block;height:100%;border-radius:999px;background:var(--primary);width:0;transition:width .18s ease}
 .limit-row.over .limit-bar i{background:var(--danger)}
 .limit-row.over .ct{color:var(--danger);font-weight:600}
+/* 输入框未填时的浅色提示文字 */
+#amount::placeholder{color:#a3a9bd;opacity:1;font-weight:400}
+/* number 类型的上下微调箭头平时就显示，不用等悬停 */
+#amount::-webkit-inner-spin-button{opacity:1}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Characters to Words Calculator","url":"https://eqseyu.com/tool/character-to-words-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert character counts to word counts and back, based on average word length, or count pasted text exactly."}
@@ -119,7 +123,7 @@
       <div id="pane-number">
         <div class="field">
           <label for="amount" id="amountLabel">Number of characters</label>
-          <input type="text" id="amount" value="1,000" inputmode="numeric" autocomplete="off" spellcheck="false">
+          <input type="number" id="amount" placeholder="Enter a number" min="0" step="1">
         </div>
         <div class="field">
           <label for="avg">Average word length <span style="font-weight:400">(characters per word, including space)</span></label>
@@ -296,42 +300,8 @@
 <script>
 (function(){
   var mode='c2w',$=function(id){return document.getElementById(id)};
-  var last={c2w:1000,w2c:200};
-
-  /* ---- 数值输入：英文千分位格式 ---- */
-  // 取出纯数字（允许一个小数点，允许用户粘贴 "1,000" 或 "1000"）
-  function rawNum(v){
-    var s=String(v==null?'':v).replace(/,/g,'').replace(/[^\d.]/g,'');
-    var i=s.indexOf('.');
-    if(i>-1){s=s.slice(0,i+1)+s.slice(i+1).replace(/\./g,'')}
-    return s;
-  }
-  // 1234 -> "1,234"；小写整数部分加逗号，小数部分原样
-  function fmt(v){
-    var s=rawNum(v);
-    if(!s)return '';
-    var p=s.split('.');
-    p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
-    return p.join('.');
-  }
-  // 写入输入框并格式化，可选保持光标位置
-  function setAmount(v,keepCaret){
-    var el=$('amount'),before=null;
-    if(keepCaret&&document.activeElement===el){
-      // 记录光标左侧有多少个"内容字符"（数字或小数点）
-      before=el.value.slice(0,el.selectionStart).replace(/[^\d.]/g,'').length;
-    }
-    el.value=fmt(v);
-    if(before!==null){
-      var pos=0,cnt=0;
-      while(pos<el.value.length&&cnt<before){
-        if(/[\d.]/.test(el.value.charAt(pos)))cnt++;
-        pos++;
-      }
-      try{el.setSelectionRange(pos,pos)}catch(e){}
-    }
-  }
-  function amountNum(){return parseFloat(rawNum($('amount').value))||0}
+  var last={c2w:'',w2c:''};
+  function amountNum(){return parseFloat($('amount').value)||0}
 
   function chipValue(b){return parseInt(b.dataset[mode==='c2w'?'c':'w'],10)}
   function paintChips(){
@@ -419,24 +389,21 @@
       $('s-b-label').textContent='high estimate (+12%)';
       if(isText){textStats();return}
       $('amountLabel').textContent=mode==='c2w'?'Number of characters':'Number of words';
-      setAmount(last[mode]||(mode==='c2w'?1000:200));
+      $('amount').value=last[mode]||'';
       paintChips();
       calc();
     };
   });
   document.querySelectorAll('.chip').forEach(function(b){
     b.onclick=function(){
-      setAmount(b.dataset.val);
-      last[mode]=parseFloat(b.dataset.val)||0;
+      $('amount').value=b.dataset.val;
+      last[mode]=b.dataset.val;
       calc();
       syncChips();
     };
   });
-  $('amount').addEventListener('input',function(){
-    setAmount(this.value,true);
-    calc();syncChips();
-  });
-  $('amount').addEventListener('blur',function(){setAmount(this.value)});
+  $('amount').addEventListener('input',function(){calc();syncChips()});
+  $('amount').addEventListener('change',function(){calc();syncChips()});
   $('avg').addEventListener('input',function(){calc();syncChips()});
   $('avg').addEventListener('change',function(){calc();syncChips()});
   $('txt').addEventListener('input',textStats);
