@@ -66,6 +66,31 @@
 .tcc-head h2 small{display:block;margin-left:0;margin-top:2px}
 .tcc-limit{max-width:100%}
 }
+
+/* ---- How to use：三步图示 + 演示 ---- */
+.howto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 34px}
+.howto-item{text-align:center;padding:0 6px}
+.howto-item .k{
+  display:block;font-size:12px;font-weight:700;letter-spacing:.14em;
+  color:var(--primary);margin-bottom:12px;font-variant-numeric:tabular-nums;
+}
+.howto-item .ico{
+  width:46px;height:46px;margin:0 auto 13px;border-radius:13px;
+  background:var(--primary-soft);color:var(--primary);
+  display:flex;align-items:center;justify-content:center;
+}
+.howto-item .ico svg{width:23px;height:23px;display:block}
+.howto-item h3{font-size:15px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.howto-item p{font-size:13px;color:var(--muted);margin:0;line-height:1.55}
+.howto-demo{max-width:1052px;margin:0 auto}
+.howto-demo .frame{
+  border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff;
+  box-shadow:0 6px 22px rgba(5,10,39,.06);line-height:0;
+}
+.howto-demo img{display:block;width:100%;height:auto}
+@media(max-width:820px){
+.howto-grid{grid-template-columns:1fr;gap:22px;margin-bottom:26px}
+}
 </style>
 </head>
 <body>
@@ -192,6 +217,59 @@
     <div id="threadOut" class="tcc-parts"><div class="tcc-empty">Type more than the limit to generate thread parts.</div></div>
   </div>
 </div>
+
+<section class="block" style="padding:56px 0">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:32px;text-align:center">
+      <h2 style="font-size:24px">How to Use the Twitter Character Counter</h2>
+    </div>
+
+    <div class="howto-grid">
+      <div class="howto-item">
+        <span class="k">01</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+<line x1="3.5" y1="6.5" x2="20.5" y2="6.5"/><circle cx="8" cy="6.5" r="2.3" fill="currentColor" stroke="none"/>
+<line x1="3.5" y1="12" x2="20.5" y2="12"/><circle cx="15.5" cy="12" r="2.3" fill="currentColor" stroke="none"/>
+<line x1="3.5" y1="17.5" x2="20.5" y2="17.5"/><circle cx="7" cy="17.5" r="2.3" fill="currentColor" stroke="none"/>
+</svg></div>
+        <h3>Pick a Post Type</h3>
+        <p>Choose the limit for a standard post or a long post.</p>
+      </div>
+      <div class="howto-item">
+        <span class="k">02</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+<rect x="2.8" y="6.5" width="18.4" height="11" rx="2.4"/>
+<circle cx="6.6" cy="10" r="0.95" fill="currentColor" stroke="none"/>
+<circle cx="10.3" cy="10" r="0.95" fill="currentColor" stroke="none"/>
+<circle cx="14" cy="10" r="0.95" fill="currentColor" stroke="none"/>
+<circle cx="17.7" cy="10" r="0.95" fill="currentColor" stroke="none"/>
+<circle cx="6.6" cy="13.8" r="0.95" fill="currentColor" stroke="none"/>
+<circle cx="10.3" cy="13.8" r="0.95" fill="currentColor" stroke="none"/>
+<circle cx="14" cy="13.8" r="0.95" fill="currentColor" stroke="none"/>
+<rect x="16.4" y="12.6" width="3.2" height="2.4" rx="0.9" fill="currentColor" stroke="none"/>
+</svg></div>
+        <h3>Add Your Text</h3>
+        <p>Type or paste content and watch the counts update live.</p>
+      </div>
+      <div class="howto-item">
+        <span class="k">03</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+<path d="M5 20v-5.5"/><path d="M12 20V9.5"/><path d="M19 20V4"/>
+</svg></div>
+        <h3>Review and Copy</h3>
+        <p>Check the result, then copy the post or split a thread.</p>
+      </div>
+    </div>
+
+    <div class="howto-demo">
+      <div class="frame">
+        <img src="/assets/demo/eqseyu-twitter-character-counter-demo.gif"
+             alt="Eqseyu Twitter Character Counter Demo"
+             width="1054" height="632" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="block alt" style="padding:56px 0">
   <div class="wrap">
