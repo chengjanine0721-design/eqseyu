@@ -115,6 +115,16 @@
 }
 .lim span{display:block;font-size:11px;color:#8a90a2;line-height:1.35}
 
+.ref-var{margin-top:20px}
+.ref-split{display:grid;grid-template-columns:.74fr 1.26fr;align-items:stretch}
+.ref-copy{padding:16px 20px 18px;background:#fbfbfe;border-right:1px solid #f2f3f8}
+.ref-copy p{margin:0 0 10px;font-size:13.5px;line-height:1.62;color:#5b6070}
+.ref-copy p:last-child{margin-bottom:0}
+.ref-copy strong{color:var(--ink);font-weight:700}
+.ref-var-table .t{font-weight:600;color:var(--ink);font-size:13.5px;width:42%}
+.ref-var-table .v{font-variant-numeric:tabular-nums;font-weight:700;color:var(--primary);white-space:nowrap;width:24%}
+.ref-var-table .e{color:#5b6070;font-size:13px}
+
 .ref-note{
   display:flex;gap:14px;align-items:flex-start;margin-top:20px;padding:17px 20px;
   background:var(--primary-soft);border:1px solid #e4e3ff;border-radius:14px;
@@ -129,6 +139,8 @@
 
 @media(max-width:900px){
   .ref-grid{grid-template-columns:1fr}
+  .ref-split{grid-template-columns:1fr}
+  .ref-copy{border-right:none;border-bottom:1px solid #f2f3f8}
 }
 @media(max-width:640px){
   .ref-card-head{padding:14px 16px}
@@ -142,6 +154,8 @@
   .ref-table td{padding:0;border:none;width:auto}
   .ref-table .ns::after{content:" no spaces";font-size:10.5px}
   .ref-table .u{grid-column:1/-1;font-size:12.5px;padding-top:2px}
+  .ref-var-table tbody tr{grid-template-columns:1fr auto}
+  .ref-var-table .e{grid-column:1/-1;font-size:12.5px;padding-top:2px}
   .ref-note{flex-direction:column;gap:10px}
 }
 
@@ -415,6 +429,34 @@
             <span>Post limit</span>
           </div>
         </div>
+        <p class="ref-foot">Writing to one of these limits? Work in characters, not words: Meta descriptions, X posts and SMS are all measured in characters, spaces included.</p>
+      </div>
+    </div>
+
+    <div class="ref-card ref-var">
+      <div class="ref-card-head">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 20V9.5M9.3 20V4.5M14.7 20v-7M20 20V7.5"/>
+</svg></div>
+        <h3>Why the estimate can be off</h3>
+      </div>
+      <div class="ref-split">
+        <div class="ref-copy">
+          <p>English averages about <strong>5 characters per word</strong>, but that average moves with the kind of writing. Short, chatty sentences fit more words into the same space; academic and legal prose uses longer words and returns fewer.</p>
+          <p>Text full of numbers, codes or URLs breaks the pattern entirely, so treat those counts with caution.</p>
+        </div>
+        <table class="ref-table ref-var-table">
+          <thead>
+            <tr><th scope="col">Text type</th><th scope="col">Avg chars/word</th><th scope="col">Effect on the estimate</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="t">Conversational social posts</td><td class="v">4.4 – 4.7</td><td class="e">More words than estimated</td></tr>
+            <tr><td class="t">News / general web copy</td><td class="v">4.9 – 5.2</td><td class="e">Close to the default</td></tr>
+            <tr><td class="t">Academic papers</td><td class="v">5.8 – 6.3</td><td class="e">Fewer words than estimated</td></tr>
+            <tr><td class="t">Legal / medical documents</td><td class="v">6.5 – 7.5</td><td class="e">Noticeably fewer words</td></tr>
+            <tr><td class="t">Numbers, codes or URLs</td><td class="v">Highly variable</td><td class="e">Use exact counting instead</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -423,8 +465,8 @@
 <path d="M12 2.8a6.2 6.2 0 0 0-3.6 11.2v1.4h7.2v-1.4A6.2 6.2 0 0 0 12 2.8Z"/><path d="M9.5 18.4h5"/><path d="M10.6 21h2.8"/>
 </svg></div>
       <div>
-        <b>Character-to-word conversions are estimates because word lengths differ.</b>
-        <p>For an exact count, paste your original text into the calculator above and it shows the real number of words and characters.</p>
+        <b>Conversions on this page are estimates, not exact counts.</b>
+        <p>Paste your text into the calculator above for the real number, or change the average word length to match the way you write.</p>
       </div>
     </div>
   </div>
@@ -432,29 +474,10 @@
 
 <section class="block" style="padding-top:8px">
   <div class="wrap prose" style="padding-top:0">
-    <h2>How to get an exact count</h2>
-    <ol>
-      <li>Switch to the <strong>Paste text</strong> tab.</li>
-      <li>Paste your text into the box, the character and word counts update live.</li>
-      <li>Use the numbers on the right for exact figures. Nothing is uploaded anywhere.</li>
-    </ol>
-
-    <h2>Why the estimate can be off</h2>
-    <table>
-      <tr><th>Text type</th><th>Average chars/word</th><th>Effect on the estimate</th></tr>
-      <tr><td>Conversational social posts</td><td>4.4 to 4.7</td><td>More words than estimated</td></tr>
-      <tr><td>News / general web copy</td><td>4.9 to 5.2</td><td>Close to the default</td></tr>
-      <tr><td>Academic papers</td><td>5.8 to 6.3</td><td>Fewer words than estimated</td></tr>
-      <tr><td>Legal / medical documents</td><td>6.5 to 7.5</td><td>Noticeably fewer words</td></tr>
-      <tr><td>Text with many numbers, codes or URLs</td><td>Highly variable</td><td>Use exact counting instead</td></tr>
-    </table>
-
-    <div class="note"><strong>Tip:</strong> if you're writing to a platform limit (Meta description 160, X post 280, SMS 160), work in characters rather than words, the limit is measured in characters, spaces included.</div>
-
     <h2>Frequently asked questions</h2>
     <details class="faq"><summary>How many words is 1,000 characters?</summary><div class="faq-body">About 196 words on average (5.1 characters per word including spaces). Real text usually lands between 171 and 220 words.</div></details>
     <details class="faq"><summary>How many characters are in a 500 word essay?</summary><div class="faq-body">Roughly 2,550 characters with spaces, or about 2,350 without spaces, assuming typical English word length.</div></details>
-    <details class="faq"><summary>Do characters include spaces?</summary><div class="faq-body">Most platforms count spaces. Our default average of 5.1 includes the space after each word. The "with spaces removed" column shows the visible character figure.</div></details>
+    <details class="faq"><summary>Do characters include spaces?</summary><div class="faq-body">Most platforms count spaces. Our default average of 5.1 includes the space after each word. The "No spaces" column shows the count when spaces are left out.</div></details>
     <details class="faq"><summary>Can I convert words to characters too?</summary><div class="faq-body">Yes, switch to the <em>Words → Characters</em> tab and enter your word count.</div></details>
     <details class="faq"><summary>Is my text sent anywhere?</summary><div class="faq-body">No. All counting happens in your browser with JavaScript.</div></details>
   </div>
