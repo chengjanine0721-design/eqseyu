@@ -21,23 +21,41 @@
 </script>
 <style>
 .tcc-wrap{padding-bottom:36px}
-.tool-layout.tcc-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch;margin-bottom:18px}
-.tcc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.tcc-head h2{margin-bottom:0}
-.tcc-editor{display:flex;flex-direction:column}
-.tcc-editor .tool-textarea{flex:1;min-height:210px}
-.tcc-limit{border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:13px;font-family:inherit;color:var(--ink);background:#fff;cursor:pointer;outline:none;min-width:0;max-width:200px}
+.tool-layout.tcc-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch;gap:18px;margin-bottom:18px}
+.tcc-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.tcc-head-l{display:flex;align-items:center;gap:12px;min-width:0}
+.tcc-head h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.tcc-head h2 small{margin-left:8px;font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0}
+.tcc-ico{width:36px;height:36px;border-radius:10px;background:var(--primary-soft);color:var(--primary);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.tcc-ico svg{width:18px;height:18px}
+.tcc-ico-sm{width:34px;height:34px;border-radius:9px;background:#f2f0ff}
+.tcc-ico-sm svg{width:16px;height:16px}
+.tcc-ico-glyph{font-size:15px;font-weight:700;line-height:1}
+.tcc-limit{appearance:none;-webkit-appearance:none;height:34px;border:1px solid var(--border);border-radius:10px;padding:0 34px 0 12px;font-size:14px;font-family:inherit;color:var(--ink);cursor:pointer;outline:none;min-width:0;max-width:230px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23646a73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/15px}
 .tcc-limit:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.tcc-editor{display:flex;flex-direction:column}
+.tcc-editor .tool-textarea{flex:1;min-height:225px;border-radius:12px}
+.tcc-editor .btn-row{margin-top:12px}
+.btn svg{width:16px;height:16px;flex:none}
+.tcc-editor .progress-wrap{margin-top:14px}
+.tcc-editor .progress-head{margin-bottom:8px;font-size:13px}
+.tcc-editor .progress-head span:first-child{color:var(--ink);font-weight:500}
+.tcc-editor .progress{height:12px;background:#f0eefc}
 .tcc-stats{display:flex;flex-direction:column}
 .tcc-statgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(84px,1fr));gap:10px;flex:1}
-.tcc-statgrid .stat-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 12px}
-.tcc-statgrid .stat-box span{line-height:1.35}
-.note.tcc-note{margin:14px 0 0;font-size:13px;padding:10px 14px}
+.tcc-statgrid .stat-box{display:flex;align-items:center;gap:12px;text-align:left;background:#fbfaff;border:1px solid #edeef4;border-radius:12px;padding:12px 14px}
+.tcc-stat-txt{min-width:0}
+.tcc-statgrid .stat-box b{font-size:24px;line-height:1.15}
+.tcc-stat-txt span{display:block;font-size:12px;line-height:1.35}
+.note.tcc-note{display:flex;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:8px;background:#f5f3ff;border-left:3px solid #a9a3f5;font-size:13px;line-height:1.55;color:#313945}
+.note.tcc-note strong{color:var(--ink)}
+.tcc-ico-info{flex:none;color:var(--primary);margin-top:1px}
+.tcc-ico-info svg{width:17px;height:17px;display:block}
 .tcc-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;max-height:236px;overflow:auto}
-.tcc-part{display:flex;flex-direction:column;gap:4px;border:1px solid var(--border);border-radius:9px;padding:8px 11px;background:var(--bg-alt)}
+.tcc-part{display:flex;flex-direction:column;gap:4px;border:1px solid var(--border);border-radius:10px;padding:8px 11px;background:#fbfaff}
 .tcc-part-head{font-size:11.5px;font-weight:600;color:var(--primary);font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .tcc-part-body{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;line-height:1.5;color:var(--ink);white-space:pre-wrap;word-break:break-word}
-.tcc-empty{grid-column:1/-1;border:1px dashed var(--border);border-radius:9px;padding:16px;text-align:center;color:var(--muted);font-size:13.5px;background:var(--bg-alt)}
+.tcc-empty{grid-column:1/-1;border:1px dashed #dcdee6;border-radius:10px;padding:18px;text-align:center;color:var(--muted);font-size:14px;background:#fafafa}
 @media(max-width:860px){
 .tool-layout.tcc-grid{grid-template-columns:1fr}
 .tcc-editor .tool-textarea{min-height:190px}
@@ -120,7 +138,10 @@
   <div class="tool-layout tcc-grid">
     <div class="panel tcc-editor">
       <div class="tcc-head">
-        <h2>Your post <small>type or paste</small></h2>
+        <div class="tcc-head-l">
+          <div class="tcc-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></svg></div>
+          <h2>Your post <small>type or paste</small></h2>
+        </div>
         <select id="limit" class="tcc-limit" aria-label="Post limit">
           <option value="280" selected>280, standard post</option>
           <option value="25000">25,000, X Premium long post</option>
@@ -130,9 +151,9 @@
       </div>
       <textarea id="input" class="tool-textarea" placeholder="What's happening?"></textarea>
       <div class="btn-row">
-        <button class="btn btn-ghost btn-sm" id="clear">Clear</button>
-        <button class="btn btn-ghost btn-sm" id="paste">Paste</button>
-        <button class="btn btn-primary btn-sm" id="copy">Copy post</button>
+        <button class="btn btn-ghost btn-sm" id="clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5h5v2M6 7l1 13h10l1-13"/></svg>Clear</button>
+        <button class="btn btn-ghost btn-sm" id="paste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="3" width="7" height="4" rx="1"/><path d="M15.5 5H18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2.5"/></svg>Paste</button>
+        <button class="btn btn-primary btn-sm" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy post</button>
       </div>
       <div class="progress-wrap">
         <div class="progress-head"><span id="countLabel">0 / 280</span><span id="remainLabel">280 left</span></div>
@@ -143,21 +164,29 @@
     </div>
 
     <div class="panel tcc-stats">
-      <h2>Statistics</h2>
-      <div class="tcc-statgrid">
-        <div class="stat-box"><b id="s-weight">0</b><span>Twitter characters</span></div>
-        <div class="stat-box"><b id="s-chars">0</b><span>Total characters</span></div>
-        <div class="stat-box"><b id="s-words">0</b><span>Words</span></div>
-        <div class="stat-box"><b id="s-links">0</b><span>Links (23 each)</span></div>
+      <div class="tcc-head">
+        <div class="tcc-head-l">
+          <div class="tcc-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="13" width="4" height="8" rx="1.2"/><rect x="10" y="8" width="4" height="13" rx="1.2"/><rect x="16" y="4" width="4" height="17" rx="1.2"/></svg></div>
+          <h2>Statistics</h2>
+        </div>
       </div>
-      <div class="note tcc-note"><strong>Why two counts?</strong> X counts most Latin letters, digits, punctuation and spaces as <strong>1</strong>, but CJK, Cyrillic, Arabic, emoji and most other scripts as <strong>2</strong>. Every link counts as <strong>23</strong> characters regardless of length.</div>
+      <div class="tcc-statgrid">
+        <div class="stat-box"><div class="tcc-ico tcc-ico-sm"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></svg></div><div class="tcc-stat-txt"><b id="s-weight">0</b><span>Twitter characters</span></div></div>
+        <div class="stat-box"><div class="tcc-ico tcc-ico-sm"><span class="tcc-ico-glyph">#</span></div><div class="tcc-stat-txt"><b id="s-chars">0</b><span>Total characters</span></div></div>
+        <div class="stat-box"><div class="tcc-ico tcc-ico-sm"><span class="tcc-ico-glyph" style="font-size:13px">Aa</span></div><div class="tcc-stat-txt"><b id="s-words">0</b><span>Words</span></div></div>
+        <div class="stat-box"><div class="tcc-ico tcc-ico-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.4 0l2.1-2.1a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.4 0l-2.1 2.1a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></div><div class="tcc-stat-txt"><b id="s-links">0</b><span>Links (23 each)</span></div></div>
+      </div>
+      <div class="note tcc-note"><span class="tcc-ico-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5M12 8h.01"/></svg></span><div><strong>Why two counts?</strong> X counts most Latin letters, digits, punctuation and spaces as <strong>1</strong>, but CJK, Cyrillic, Arabic, emoji and most other scripts as <strong>2</strong>. Every link counts as <strong>23</strong> characters regardless of length.</div></div>
     </div>
   </div>
 
   <div class="panel tcc-thread">
     <div class="tcc-head">
-      <h2>Thread splitter <small>auto break at 280</small></h2>
-      <button class="btn btn-ghost btn-sm" id="copyThread">Copy whole thread</button>
+      <div class="tcc-head-l">
+        <div class="tcc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 7.5 12 12l8.5-4.5L12 3Z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 17 8.5 4.5 8.5-4.5"/></svg></div>
+        <h2>Thread splitter <small>auto break at 280</small></h2>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="copyThread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy whole thread</button>
     </div>
     <div id="threadOut" class="tcc-parts"><div class="tcc-empty">Type more than the limit to generate thread parts.</div></div>
   </div>
