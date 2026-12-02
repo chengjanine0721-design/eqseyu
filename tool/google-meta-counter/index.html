@@ -357,7 +357,7 @@ section.block.alt{background:transparent}
       <div class="gmc-len-col">
         <h3>Title</h3>
         <div class="gmc-metric"><b id="tChars">0</b><span>characters</span></div>
-        <p class="gmc-sub"><b id="tPix">0</b> px of <b id="tLimit">600</b> px reference</p>
+        <p class="gmc-sub"><b id="tPix">0</b> px of <b id="tLimit">600</b> px reference width</p>
         <div class="meter">
           <div class="track" id="tTrack"><i id="tFill"></i></div>
           <div class="status good" id="tStatus">Good length</div>
@@ -367,7 +367,7 @@ section.block.alt{background:transparent}
       <div class="gmc-len-col">
         <h3>Description</h3>
         <div class="gmc-metric"><b id="dChars">0</b><span>characters</span></div>
-        <p class="gmc-sub"><b id="dPix">0</b> px of <b id="dLimit">990</b> px reference</p>
+        <p class="gmc-sub"><b id="dPix">0</b> px of <b id="dLimit">990</b> px reference width</p>
         <div class="meter">
           <div class="track" id="dTrack"><i id="dFill"></i></div>
           <div class="status good" id="dStatus">Good length</div>
@@ -684,9 +684,9 @@ section.block.alt{background:transparent}
     if(!t.trim()){
       cls='idle';st='Waiting for your text';pct=0;
     }else if(pix>limit){
-      cls='over';st='Too long, Google will cut it';
+      cls='over';st='Over the reference width';
     }else if(pix>limit*0.9){
-      cls='warn';st='Close to the limit';
+      cls='warn';st='Near the reference width';
     }else if(t.length<minC){
       cls='warn';st='A bit short';
     }else{
