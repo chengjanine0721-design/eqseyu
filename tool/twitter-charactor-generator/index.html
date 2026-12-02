@@ -20,6 +20,20 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://eqseyu.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://eqseyu.com/tools/"},{"@type":"ListItem","position":3,"name":"Twitter Character Counter","item":"https://eqseyu.com/tool/twitter-charactor-generator/"}]}
 </script>
 <style>
+/* ---- hero trust badges ---- */
+.hero-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px;padding:0}
+.hero-badges li{
+  list-style:none;display:inline-flex;align-items:center;
+  padding:6px 15px;border-radius:999px;
+  background:var(--primary-soft);border:1px solid #ded9fa;
+  color:#4a44d6;font-size:13.5px;font-weight:600;line-height:1.5;
+  white-space:nowrap;letter-spacing:0;
+}
+@media(max-width:430px){
+.hero-badges{gap:8px;margin-top:16px}
+.hero-badges li{font-size:13px;padding:5px 13px}
+}
+
 .tcc-wrap{padding-bottom:36px}
 .tool-layout.tcc-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch;gap:18px;margin-bottom:18px}
 .tcc-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
@@ -270,6 +284,11 @@
           <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Twitter Character Counter</span></nav>
 <h1>Twitter Character Counter</h1>
     <p>Count your post the way X (Twitter) counts it, with double weighted CJK characters and 23 character URLs, and auto split long text into a thread.</p>
+    <ul class="hero-badges">
+      <li>&#10003; 100% free</li>
+      <li>&#10003; No sign-up</li>
+      <li>&#10003; Private: runs in your browser</li>
+    </ul>
   </div>
 </section>
 
