@@ -21,6 +21,9 @@
 </script>
 <style>
 
+/* the tool canvas runs wider than the reading column so both panels get room */
+.wrap.uc-stage{max-width:1216px}
+
 /* ===== case switcher: one full-width strip above both panels ===== */
 .uc-casebar{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:7px;margin-bottom:18px}
 .uc-case{display:flex;justify-content:center;gap:3px;flex-wrap:wrap}
@@ -45,13 +48,13 @@
 .uc-phead p{font-size:12.5px;color:var(--muted);line-height:1.4;margin:1px 0 0}
 
 .uc-body{flex:1;display:flex;min-height:0}
-#input{flex:1;width:100%;min-height:150px;font-size:15px;line-height:1.62}
+#input{flex:1;width:100%;min-height:214px;font-size:15px;line-height:1.62}
 .uc-result{
   flex:1;background:#f7f8fc;border:1px solid #eceef6;border-radius:12px;padding:14px 16px;
   font-size:16px;line-height:1.6;color:var(--ink);font-weight:500;white-space:pre-wrap;
   overflow:auto;overflow-wrap:break-word;
 }
-.uc-result:empty::before{content:"Your converted text appears here.";color:#a3a9bd;font-weight:400}
+.uc-result:empty::before{content:attr(data-ph);color:#a3a9bd;font-weight:400}
 
 .uc-acts{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
 .uc-acts .btn{padding:8px 14px;font-size:13.5px;border-radius:9px;gap:7px}
@@ -99,11 +102,12 @@
   .uc-cmp-prev{grid-column:1/-1;grid-row:2;font-size:14px}
   .uc-cmp-copy{grid-column:2;grid-row:1;align-self:center}
 }
-@media(max-width:640px){
-  /* one scrolling row beats three stacked rows on a phone */
+@media(max-width:880px){
+  /* seven pills no longer fit on one line here, and wrapping leaves a single
+     orphan on its own row, so scroll the strip instead of stacking it */
   .uc-case{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
   .uc-case::-webkit-scrollbar{display:none}
-  .uc-pill{padding:8px 14px;font-size:13px}
+  .uc-pill{padding:8px 14px;font-size:13px;flex:none}
   .uc-casebar{padding:6px}
 }
 @media(max-width:560px){
@@ -183,10 +187,11 @@
   </div>
 </section>
 
-<div class="wrap" style="padding-bottom:36px">
+<div class="wrap uc-stage" style="padding-bottom:36px">
   <div class="uc-casebar">
     <div class="uc-case" id="ops" role="group" aria-label="Choose a text case">
       <button class="uc-pill active" type="button" data-op="upper" aria-pressed="true">UPPERCASE</button>
+      <button class="uc-pill" type="button" data-op="capitalized" aria-pressed="false">Capitalized Case</button>
       <button class="uc-pill" type="button" data-op="lower" aria-pressed="false">lowercase</button>
       <button class="uc-pill" type="button" data-op="title" aria-pressed="false">Title Case</button>
       <button class="uc-pill" type="button" data-op="sentence" aria-pressed="false">Sentence case</button>
@@ -205,7 +210,7 @@
         </div>
       </div>
       <div class="uc-body">
-        <textarea id="input" class="tool-textarea" aria-label="Your text to convert" placeholder="Type or paste your text here…" spellcheck="false">hello world, this is a sample sentence for testing case conversion. Paste your own text to see every style update as you type.</textarea>
+        <textarea id="input" class="tool-textarea" aria-label="Your text to convert" placeholder="TYPE OR PASTE YOUR TEXT HERE…" spellcheck="false"></textarea>
       </div>
       <div class="uc-acts">
         <button class="btn btn-ghost" id="clear" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.6 7V5.2h4.8V7M6.4 7l.8 12.2h9.6L17.6 7"/></svg><span>Clear</span></button>
@@ -224,7 +229,7 @@
         </div>
       </div>
       <div class="uc-body">
-        <div class="uc-result" id="output" aria-live="polite"></div>
+        <div class="uc-result" id="output" aria-live="polite" data-ph="YOUR CONVERTED TEXT APPEARS HERE."></div>
       </div>
       <div class="uc-acts">
         <button class="btn btn-primary" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.8" y="8.8" width="10.6" height="10.6" rx="2.2"/><path d="M5.6 15.2V5.6a2 2 0 0 1 2-2h6.6"/></svg><span>Copy result</span></button>
@@ -237,9 +242,9 @@
 </div>
 
 <section class="block" style="padding:0 0 56px">
-  <div class="wrap">
+  <div class="wrap uc-stage">
     <div class="sec-head" style="max-width:720px;margin-bottom:26px">
-      <h2>All six styles, side by side</h2>
+      <h2>All seven styles, side by side</h2>
       <p>Your own text, converted every way at once. Copy the one you need without switching modes.</p>
     </div>
     <div class="uc-cmp">
@@ -249,6 +254,12 @@
         <div class="uc-cmp-prev" id="p-upper"></div>
         <div class="uc-cmp-use">Labels, banners</div>
         <button class="uc-cmp-copy" type="button" data-op="upper">Copy</button>
+      </div>
+      <div class="uc-cmp-row">
+        <div class="uc-cmp-name"><b>Capitalized Case</b><span>every word starts with a capital</span></div>
+        <div class="uc-cmp-prev" id="p-capitalized"></div>
+        <div class="uc-cmp-use">Names, form labels</div>
+        <button class="uc-cmp-copy" type="button" data-op="capitalized">Copy</button>
       </div>
       <div class="uc-cmp-row">
         <div class="uc-cmp-name"><b>lowercase</b><span>every letter small</span></div>
@@ -380,13 +391,23 @@
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var OPNAME = { upper:'UPPERCASE', lower:'lowercase', title:'Title Case', sentence:'Sentence case', alt:'aLtErNaTiNg cAsE', inverse:'iNVERSE cASE' };
-  var SAMPLE = "hello world, this is a sample sentence for testing case conversion. Paste your own text to see every style update as you type.";
+  var OPNAME = { upper:'UPPERCASE', capitalized:'Capitalized Case', lower:'lowercase', title:'Title Case', sentence:'Sentence case', alt:'aLtErNaTiNg cAsE', inverse:'iNVERSE cASE' };
+  var SAMPLE = "hello world, this is a sample sentence for testing case conversion.";
+  /* the two hints are re-rendered in whichever style is selected, so the
+     placeholder itself previews the conversion */
+  var PH_IN = "Type or paste your text here\u2026";
+  var PH_OUT = "Your converted text appears here.";
 
   /* words that stay lowercase inside a title, unless they open or close it */
   var SMALL = new Set("a an and as at but by for from in into nor of on onto or over per so the to up via vs with yet".split(" "));
 
   function cap(w){ return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }
+
+  /* Capitalized Case: every word opens with a capital, the rest lowercase.
+     Unlike Title Case it does not leave short words such as "of" or "the" down. */
+  function toCapitalized(s){
+    return s.replace(/[A-Za-z\u00C0-\u024F]+(?:['\u2019][A-Za-z\u00C0-\u024F]+)*/g, cap);
+  }
 
   function toTitle(s){
     /* split on whitespace but keep it, so line breaks survive the round trip */
@@ -436,13 +457,14 @@
 
   function transform(op, v){
     switch (op) {
-      case 'upper':    return v.toUpperCase();
-      case 'lower':    return v.toLowerCase();
-      case 'title':    return toTitle(v);
-      case 'sentence': return toSentence(v);
-      case 'alt':      return toAlt(v);
-      case 'inverse':  return toInverse(v);
-      default:         return v;
+      case 'upper':       return v.toUpperCase();
+      case 'capitalized': return toCapitalized(v);
+      case 'lower':       return v.toLowerCase();
+      case 'title':       return toTitle(v);
+      case 'sentence':    return toSentence(v);
+      case 'alt':         return toAlt(v);
+      case 'inverse':     return toInverse(v);
+      default:            return v;
     }
   }
 
@@ -456,6 +478,8 @@
     var out = transform(curOp, v);
 
     $('output').textContent = out;
+    $('output').setAttribute('data-ph', transform(curOp, PH_OUT));
+    $('input').placeholder = transform(curOp, PH_IN);
     $('outSub').textContent = 'Your text, converted to ' + OPNAME[curOp] + '.';
     $('i-count').innerHTML = '<b>' + v.length.toLocaleString() + '</b> characters \u00b7 <b>' + countWords(v).toLocaleString() + '</b> words';
     $('o-count').innerHTML = '<b>' + out.length.toLocaleString() + '</b> characters \u00b7 <b>' + countWords(out).toLocaleString() + '</b> words';
