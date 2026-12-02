@@ -191,7 +191,10 @@
 
 /* keep the section rhythm even: the last FAQ's own bottom margin would
    otherwise add 10px on top of the shared 56px section spacing */
-.wrap.prose details.faq:last-child{margin-bottom:0}
+.wrap details.faq:last-child{margin-bottom:0}
+/* FAQ full width like other sections; larger, better-balanced type */
+.faq-summary-wrap details.faq summary{font-size:16px;padding:16px 20px}
+.faq-summary-wrap details.faq .faq-body{font-size:15px;padding:0 20px 18px}
 
 /* ---- related tools: icon + title + description + Explore Tool link ---- */
 .rt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 40px}
@@ -516,7 +519,7 @@
 </section>
 
 <section class="block" style="padding:64px 0 0">
-  <div class="wrap prose" style="padding:0 24px">
+  <div class="wrap faq-summary-wrap" style="max-width:948px;padding:0 24px">
     <h2 style="text-align:center;font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em">Frequently Asked Questions</h2>
     <details class="faq"><summary>Does converting to uppercase change the character count?</summary><div class="faq-body">Most letters keep the same character count, but some Unicode characters expand during conversion. For example, German ß becomes SS, which adds one character.</div></details>
     <details class="faq"><summary>Can I convert back to lowercase?</summary><div class="faq-body">Yes. Select lowercase in the tool or use our <a href="/tool/lower-case-generator/">Lowercase Generator</a>. This changes the text to lowercase but does not restore its original capitalization.</div></details>
