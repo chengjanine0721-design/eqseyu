@@ -19,6 +19,87 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://eqseyu.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://eqseyu.com/tools/"},{"@type":"ListItem","position":3,"name":"Lowercase Generator","item":"https://eqseyu.com/tool/lower-case-generator/"}]}
 </script>
+<style>
+/* ===== hero detail line ===== */
+.lc-hero-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:16px}
+.lc-hero-meta span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:600;color:#4a5060}
+.lc-hero-meta span svg{width:13px;height:13px;color:var(--primary);display:block}
+.lc-hero-meta em{font-style:normal;font-size:12.5px;color:var(--muted)}
+
+/* ===== tool zone: text + style picker on the left, live result on the right ===== */
+.lc-tool{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:20px;align-items:stretch}
+.lc-pane{display:flex;flex-direction:column;padding:20px 20px 18px}
+.lc-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;min-height:24px}
+.lc-bar h2{font-size:16px;font-weight:700;margin:0;letter-spacing:-.01em}
+.lc-counts{display:flex;gap:12px;font-size:12px;color:var(--muted);white-space:nowrap}
+.lc-counts b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+
+#input{min-height:158px;font-size:15px;line-height:1.62}
+.lc-tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lc-tools button{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:#fff;
+  border-radius:8px;padding:6px 11px;font-family:inherit;font-size:12.5px;font-weight:600;
+  color:#4a5060;cursor:pointer;transition:.15s;
+}
+.lc-tools button:hover{border-color:var(--primary-border);color:var(--primary)}
+.lc-tools button svg{width:13px;height:13px;display:block}
+
+.lc-pick{margin-top:auto;padding-top:16px}
+.lc-pick-h{display:flex;align-items:baseline;gap:9px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a90a3;margin-bottom:10px}
+.lc-pick-h span{font-weight:400;letter-spacing:0;text-transform:none;font-size:12px;color:var(--muted)}
+.lc-group-h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9298a8;margin:10px 0 7px}
+.lc-group-h:first-of-type{margin-top:0}
+.lc-opts{display:grid;gap:8px}
+.lc-opts-2{grid-template-columns:repeat(2,1fr)}
+.lc-opts-3{grid-template-columns:repeat(3,1fr)}
+.lc-opt{
+  display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--border);
+  background:#fff;border-radius:10px;cursor:pointer;font-family:inherit;text-align:left;transition:.15s;min-width:0;
+}
+.lc-opt:hover{border-color:var(--primary-border);background:#fbfbff}
+.lc-opt b{
+  flex:0 0 32px;width:32px;height:26px;border-radius:7px;background:#f3f4f8;color:#6b7185;
+  font-size:12px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;
+}
+.lc-opt span{font-size:12.5px;font-weight:600;color:#3c4148;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc-opt.active{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 3px rgba(96,96,251,.09)}
+.lc-opt.active b{background:#fff;color:var(--primary)}
+.lc-opt.active span{color:var(--primary)}
+
+.lc-tag{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--primary);background:var(--primary-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.lc-result{
+  flex:1;min-height:158px;max-height:300px;overflow:auto;background:#f7f8fc;border:1px solid #eceef6;
+  border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.6;color:var(--ink);font-weight:500;
+  white-space:pre-wrap;overflow-wrap:break-word;
+}
+.lc-result:empty::before{content:"Your converted text appears here.";color:#a3a9bd;font-weight:400}
+.lc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.lc-stats div{background:#f7f8fc;border:1px solid #eef0f7;border-radius:10px;padding:8px 10px;text-align:center}
+.lc-stats b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.25}
+.lc-stats span{display:block;font-size:11px;color:var(--muted)}
+.lc-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.lc-actions .btn{flex:1 1 120px;padding:9px 12px;font-size:14px}
+.lc-actions .btn svg{width:15px;height:15px;flex:none;display:block}
+.lc-priv{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin:10px 0 0}
+.lc-priv svg{width:12px;height:12px;flex:none;color:#16a34a}
+
+@media(max-width:900px){
+  .lc-tool{grid-template-columns:1fr}
+  .lc-result{max-height:none}
+}
+@media(max-width:560px){
+  .lc-opts-2{grid-template-columns:1fr}
+  .lc-opts-3{grid-template-columns:1fr}
+  .lc-pane{padding:18px 16px 16px}
+  .lc-actions .btn{flex:1 1 100%}
+  .lc-hero-meta{gap:2px 14px;margin-top:12px}
+  .lc-hero-meta span{background:none;border:0;padding:0;font-size:12px}
+  .lc-hero-meta span svg{width:12px;height:12px}
+  .lc-hero-meta em{width:100%;text-align:center;margin-top:4px}
+  .lc-pick-h{display:block;line-height:1.5}
+  .lc-pick-h span{display:block;margin-top:3px}
+}
+</style>
 </head>
 <body>
 
@@ -81,46 +162,66 @@
 
 <section class="page-hero">
   <div class="wrap">
-          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Lowercase Generator</span></nav>
-<h1>Lowercase Generator</h1>
-    <p>Convert text to lowercase, or to Sentence case, Title Case, camelCase, snake_case and kebab case, in one click.</p>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Lowercase Generator</span></nav>
+    <h1>Lowercase Generator</h1>
+    <p>Turn any text into lowercase in one click, or convert it to Sentence case, Title Case, camelCase, snake_case and kebab case. The result updates as you type.</p>
+    <div class="lc-hero-meta">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free, no signup</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.4"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></svg>Text stays in your browser</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M4 12h13M4 17h7"/><path d="M17.5 14.5 20 17l-2.5 2.5"/></svg>Seven case styles</span>
+      <em>Updated 2 December 2026</em>
+    </div>
   </div>
 </section>
 
 <div class="wrap" style="padding-bottom:36px">
-  <div class="tool-layout">
-    <div class="panel">
-      <h2>Input</h2>
-      <textarea id="input" class="tool-textarea" placeholder="Type or paste your text here…">Hello World, This Is A Sample Sentence For Testing Case Conversion.</textarea>
-      <div class="btn-row">
-        <button class="btn btn-ghost btn-sm" id="clear">Clear</button>
-        <button class="btn btn-ghost btn-sm" id="paste">Paste</button>
-        <button class="btn btn-ghost btn-sm" id="swap">Use output as input</button>
+  <div class="lc-tool">
+    <div class="panel lc-pane">
+      <div class="lc-bar">
+        <h2>Your text</h2>
+        <div class="lc-counts"><span><b id="i-chars">0</b> chars</span><span><b id="i-words">0</b> words</span></div>
       </div>
-      <p style="font-size:13px;color:var(--muted);margin-top:12px"><span id="i-chars">0</span> characters · <span id="i-words">0</span> words</p>
+      <textarea id="input" class="tool-textarea" aria-label="Your text to convert" placeholder="Type or paste your text here…" spellcheck="false">Hello World, This Is A Sample Sentence For Testing Case Conversion.</textarea>
+      <div class="lc-tools">
+        <button id="paste" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.6" y="3.4" width="6.8" height="3.4" rx="1.2"/><path d="M15.4 5.1h2.1A1.5 1.5 0 0 1 19 6.6v12.9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5V6.6a1.5 1.5 0 0 1 1.5-1.5h2.1"/></svg><span>Paste</span></button>
+        <button id="clear" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.6 7V5.2h4.8V7M6.4 7l.8 12.2h9.6L17.6 7"/></svg><span>Clear</span></button>
+        <button id="sample" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.6h16M4 12h11M4 17.4h7"/></svg><span>Sample text</span></button>
+      </div>
+
+      <div class="lc-pick">
+        <div class="lc-pick-h">Convert to <span>pick a style, the result updates as you type</span></div>
+        <div class="lc-group-h">Text case</div>
+        <div class="lc-opts lc-opts-2" id="ops">
+          <button class="lc-opt active" type="button" data-op="lower" aria-pressed="true"><b>aa</b><span>lowercase</span></button>
+          <button class="lc-opt" type="button" data-op="upper" aria-pressed="false"><b>AA</b><span>UPPERCASE</span></button>
+          <button class="lc-opt" type="button" data-op="sentence" aria-pressed="false"><b>Ab</b><span>Sentence case</span></button>
+          <button class="lc-opt" type="button" data-op="title" aria-pressed="false"><b>Aa</b><span>Title Case</span></button>
+        </div>
+        <div class="lc-group-h">Code &amp; URLs</div>
+        <div class="lc-opts lc-opts-3">
+          <button class="lc-opt" type="button" data-op="camel" aria-pressed="false"><b>aB</b><span>camelCase</span></button>
+          <button class="lc-opt" type="button" data-op="snake" aria-pressed="false"><b>a_b</b><span>snake_case</span></button>
+          <button class="lc-opt" type="button" data-op="kebab" aria-pressed="false"><b>a-b</b><span>kebab-case</span></button>
+        </div>
+      </div>
     </div>
 
-    <div class="panel">
-      <h2>Output</h2>
-      <div class="out-box" id="output">hello world, this is a sample sentence for testing case conversion.</div>
-      <div class="btn-row">
-        <button class="btn btn-primary btn-sm" id="copy">Copy result</button>
-        <button class="btn btn-ghost btn-sm" id="download">Download.txt</button>
+    <div class="panel lc-pane">
+      <div class="lc-bar">
+        <h2>Result</h2>
+        <span class="lc-tag" id="opTag">lowercase</span>
       </div>
-      <p style="font-size:13px;color:var(--muted);margin-top:12px"><span id="o-chars">0</span> characters</p>
-    </div>
-  </div>
-
-  <div class="panel" style="margin-top:20px">
-    <h2>Conversion options</h2>
-    <div class="chip-row" id="ops">
-      <button class="chip active" data-op="lower">lowercase</button>
-      <button class="chip" data-op="upper">UPPERCASE</button>
-      <button class="chip" data-op="sentence">Sentence case</button>
-      <button class="chip" data-op="title">Title Case</button>
-      <button class="chip" data-op="camel">camelCase</button>
-      <button class="chip" data-op="snake">snake_case</button>
-      <button class="chip" data-op="kebab">kebab case</button>
+      <div class="lc-result" id="output" aria-live="polite"></div>
+      <div class="lc-stats">
+        <div><b id="o-chars">0</b><span>characters</span></div>
+        <div><b id="o-words">0</b><span>words</span></div>
+        <div><b id="o-lines">0</b><span>lines</span></div>
+      </div>
+      <div class="lc-actions">
+        <button class="btn btn-primary" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.8" y="8.8" width="10.6" height="10.6" rx="2.2"/><path d="M5.6 15.2V5.6a2 2 0 0 1 2-2h6.6"/></svg><span>Copy result</span></button>
+        <button class="btn btn-ghost" id="download" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11.4l4 3.8 4-3.8M5 19.2h14"/></svg><span>Download .txt</span></button>
+      </div>
+      <p class="lc-priv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Nothing is uploaded, the conversion runs in your browser.</p>
     </div>
   </div>
 </div>
@@ -146,14 +247,14 @@
   <div class="wrap prose">
     <h2>How to convert text to lowercase</h2>
     <ol>
-      <li>Paste or type your text into the <strong>Input</strong> box.</li>
-      <li>Click <strong>lowercase</strong>, the result appears in the Output box immediately.</li>
-      <li>Copy the result, or download it as a.txt file.</li>
+      <li>Paste or type your text into the <strong>Your text</strong> box.</li>
+      <li>Pick <strong>lowercase</strong> under <strong>Convert to</strong>, or choose another style. The result appears in the <strong>Result</strong> box immediately.</li>
+      <li>Click <strong>Copy result</strong>, or download it as a .txt file.</li>
     </ol>
     <p>Nothing is uploaded. The conversion uses your browser's native Unicode case mapping, so accented characters (Ä → ä, İ → i̇) and non Latin scripts convert correctly.</p>
 
     <h2>Which case should a URL slug use?</h2>
-    <p><strong>kebab case</strong> is the safest choice for URLs: lowercase letters, words joined by hyphens, no spaces. That's exactly the pattern this site uses (<code>/tool/lower case generator/</code>). Avoid camelCase in URLs, some servers treat capital letters inconsistently, and underscores in URLs can be misread as spaces when underlined in a link.</p>
+    <p><strong>kebab case</strong> is the safest choice for URLs: lowercase letters, words joined by hyphens, no spaces. That's exactly the pattern this site uses (<code>/tool/lower-case-generator/</code>). Avoid camelCase in URLs, some servers treat capital letters inconsistently, and underscores in URLs can be misread as spaces when underlined in a link.</p>
 
     <h2>camelCase vs snake_case vs kebab case</h2>
     <table>
@@ -223,7 +324,7 @@
       <div>
         <h4>Blog</h4>
         <ul>
-                    <li><a href="/blog/twitter-character-limit-guide/">Twitter Character Limit</a></li>
+          <li><a href="/blog/twitter-character-limit-guide/">Twitter Character Limit</a></li>
           <li><a href="/blog/count-syllables/">How to Count Syllables</a></li>
           <li><a href="/blog/pages-word-count/">How to Count Words on Pages</a></li>
           <li><a href="/blog/best-click-counters/">Best Click Counters</a></li>
@@ -246,67 +347,154 @@
 
 <script>
 (function(){
-  var $=function(id){return document.getElementById(id)};
-  function words(s){return s.toLowerCase().trim().split(/[^a-z0-9\u00c0-\u024f]+/).filter(Boolean)}
-  function toCamel(s){return words(s).map(function(w,i){return i?w.charAt(0).toUpperCase()+w.slice(1):w}).join('')}
-  function toSnake(s){return words(s).join('_')}
-  function toKebab(s){return words(s).join('-')}
-  function toSentence(s){
-    var out=s.toLowerCase().replace(/(^\s*|[.!?…]\s+|\n\s*)([a-z])/g,function(m,p,c){return p+c.toUpperCase()});
-    return out.replace(/\bi\b/g,'I');
-  }
+  var $ = function(id){ return document.getElementById(id); };
+  var OPNAME = { lower:'lowercase', upper:'UPPERCASE', sentence:'Sentence case', title:'Title Case', camel:'camelCase', snake:'snake_case', kebab:'kebab-case' };
+  var SAMPLE = "Hello World, This Is A Sample Sentence For Testing Case Conversion.";
+
+  /* words that stay lowercase inside a title, unless they open or close it */
+  var SMALL = new Set("a an and as at but by for from in into nor of on onto or over per so the to up via vs with yet".split(" "));
+
+  function cap(w){ return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }
+
   function toTitle(s){
-    var SMALL=new Set("a an and as at but by for from in into nor of on onto or over per so the to up via vs with".split(' '));
-    var arr=s.toLowerCase().split(/(\s+)/);
-    var real=arr.filter(function(w){return w.trim()});
-    return arr.map(function(w){
-      if(!w.trim())return w;
-      var first=real.indexOf(w)===0,last=real.indexOf(w)===real.length-1;
-      if(SMALL.has(w)&&!first&&!last)return w;
-      return w.charAt(0).toUpperCase()+w.slice(1);
+    var chunks = s.split(/(\s+)/);
+    var wordIdx = [], first, last;
+    chunks.forEach(function(c, i){ if (c.trim()) wordIdx.push(i); });
+    if (!wordIdx.length) return s;
+    first = wordIdx[0];
+    last = wordIdx[wordIdx.length - 1];
+
+    return chunks.map(function(chunk, ci){
+      if (!chunk.trim()) return chunk;
+      var segs = chunk.match(/[A-Za-z\u00C0-\u024F]+/g) || [];
+      var segI = -1;
+      return chunk.replace(/[A-Za-z\u00C0-\u024F]+(?:['’][A-Za-z\u00C0-\u024F]+)?/g, function(seg){
+        segI++;
+        var opening = (ci === first && segI === 0);
+        var closing = (ci === last && segI === segs.length - 1);
+        if (opening || closing) return cap(seg);
+        if (SMALL.has(seg.toLowerCase())) return seg.toLowerCase();
+        return cap(seg);
+      });
     }).join('');
   }
-  function transform(op){
-    var v=$('input').value;
-    switch(op){
-      case 'lower':return v.toLowerCase();
-      case 'upper':return v.toUpperCase();
-      case 'sentence':return toSentence(v);
-      case 'title':return toTitle(v);
-      case 'camel':return toCamel(v);
-      case 'snake':return toSnake(v);
-      case 'kebab':return toKebab(v);
-      default:return v;
+
+  function toSentence(s){
+    var out = s.toLowerCase();
+    out = out.replace(/(^\s*|[.!?…:]\s+|\n\s*)([a-z\u00E0-\u024F])/g, function(m, p, c){ return p + c.toUpperCase(); });
+    out = out.replace(/\bi\b/g, 'I').replace(/\bi('|’)(m|ve|ll|d)\b/g, function(m){ return 'I' + m.slice(1); });
+    return out;
+  }
+
+  /* identifier styles drop punctuation and collapse spaces into one separator */
+  function splitWords(s){
+    return s.toLowerCase().trim().split(/[^a-z0-9\u00C0-\u024F]+/).filter(Boolean);
+  }
+  function toCamel(s){
+    return splitWords(s).map(function(w, i){ return i ? cap(w) : w; }).join('');
+  }
+  function toSnake(s){ return splitWords(s).join('_'); }
+  function toKebab(s){ return splitWords(s).join('-'); }
+
+  function transform(op, v){
+    switch (op) {
+      case 'lower':    return v.toLowerCase();
+      case 'upper':    return v.toUpperCase();
+      case 'sentence': return toSentence(v);
+      case 'title':    return toTitle(v);
+      case 'camel':    return toCamel(v);
+      case 'snake':    return toSnake(v);
+      case 'kebab':    return toKebab(v);
+      default:         return v;
     }
   }
-  var curOp='lower';
+
+  var curOp = 'lower';
+  function countWords(t){ return t.trim() ? t.trim().split(/\s+/).length : 0; }
+
   function run(){
-    var out=transform(curOp);
-    $('output').textContent=out;
-    var t=$('input').value;
-    $('i-chars').textContent=t.length.toLocaleString();
-    $('i-words').textContent=t.trim()?t.trim().split(/\s+/).length.toLocaleString():'0';
-    $('o-chars').textContent=out.length.toLocaleString();
+    var v = $('input').value;
+    var out = transform(curOp, v);
+
+    $('output').textContent = out;
+    $('opTag').textContent = OPNAME[curOp];
+    $('i-chars').textContent = v.length.toLocaleString();
+    $('i-words').textContent = countWords(v).toLocaleString();
+    $('o-chars').textContent = out.length.toLocaleString();
+    $('o-words').textContent = countWords(out).toLocaleString();
+    $('o-lines').textContent = (v ? out.split('\n').length : 0).toLocaleString();
   }
-  document.querySelectorAll('#ops .chip').forEach(function(b){
-    b.onclick=function(){
-      document.querySelectorAll('#ops .chip').forEach(function(x){x.classList.remove('active')});
+
+  document.querySelectorAll('.lc-opt').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.lc-opt').forEach(function(x){
+        x.classList.remove('active');
+        x.setAttribute('aria-pressed', 'false');
+      });
       b.classList.add('active');
-      curOp=b.dataset.op;
+      b.setAttribute('aria-pressed', 'true');
+      curOp = b.dataset.op;
       run();
-    };
+    });
   });
-  $('input').addEventListener('input',run);
-  $('clear').onclick=function(){$('input').value='';run();$('input').focus()};
-  $('paste').onclick=function(){var b=this;navigator.clipboard.readText().then(function(t){$('input').value=t;run()}).catch(function(){b.textContent='Use Ctrl+V';setTimeout(function(){b.textContent='Paste'},1800)})};
-  $('swap').onclick=function(){$('input').value=$('output').textContent;run()};
-  $('copy').onclick=function(){var b=this;navigator.clipboard.writeText($('output').textContent).then(function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy result'},1500)})};
-  $('download').onclick=function(){
-    var blob=new Blob([$('output').textContent],{type:'text/plain;charset=utf-8'});
-    var a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);a.download='lowercase-text.txt';a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-  };
+
+  $('input').addEventListener('input', run);
+
+  $('clear').addEventListener('click', function(){
+    $('input').value = '';
+    run();
+    $('input').focus();
+  });
+
+  $('sample').addEventListener('click', function(){
+    $('input').value = SAMPLE;
+    run();
+  });
+
+  $('paste').addEventListener('click', function(){
+    var b = this, label = b.querySelector('span');
+    navigator.clipboard.readText().then(function(t){
+      $('input').value = t;
+      run();
+    }).catch(function(){
+      label.textContent = 'Press Ctrl+V';
+      setTimeout(function(){ label.textContent = 'Paste'; }, 1800);
+    });
+  });
+
+  function copyText(text, done){
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function(){ done(); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+
+  $('copy').addEventListener('click', function(){
+    var b = this, span = b.querySelector('span');
+    copyText($('output').textContent, function(){
+      span.textContent = 'Copied!';
+      setTimeout(function(){ span.textContent = 'Copy result'; }, 1500);
+    });
+  });
+
+  $('download').addEventListener('click', function(){
+    var blob = new Blob([$('output').textContent], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'lowercase-text.txt';
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+
   run();
 })();
 </script>
