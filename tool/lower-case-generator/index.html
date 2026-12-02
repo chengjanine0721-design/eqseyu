@@ -300,6 +300,7 @@
       <div class="lc-acts">
         <button class="btn btn-ghost" id="clear" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.6 7V5.2h4.8V7M6.4 7l.8 12.2h9.6L17.6 7"/></svg><span>Clear</span></button>
         <button class="btn btn-ghost" id="paste" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.6" y="3.4" width="6.8" height="3.4" rx="1.2"/><path d="M15.4 5.1h2.1A1.5 1.5 0 0 1 19 6.6v12.9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5V6.6a1.5 1.5 0 0 1 1.5-1.5h2.1"/></svg><span>Paste</span></button>
+        <button class="btn btn-ghost" id="sample" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.6h16M4 12h11M4 17.4h7"/></svg><span>Sample</span></button>
       </div>
       <p class="lc-count" id="i-count"><b>0</b> characters · <b>0</b> words</p>
     </div>
@@ -682,6 +683,8 @@
   $('input').addEventListener('input',run);
   $('clear').onclick=function(){$('input').value='';run();$('input').focus()};
   $('paste').onclick=function(){var b=this,label=b.querySelector('span');navigator.clipboard.readText().then(function(t){$('input').value=t;run()}).catch(function(){label.textContent='Use Ctrl+V';setTimeout(function(){label.textContent='Paste'},1800)})};
+  var SAMPLE="hello world, this is a sample sentence for testing case conversion.";
+  $('sample').onclick=function(){$('input').value=SAMPLE;run();$('input').focus()};
   $('swap').onclick=function(){$('input').value=$('output').textContent;run()};
 
   function flash(btn,okText,idleText){
