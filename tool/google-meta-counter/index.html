@@ -26,6 +26,12 @@
    already carries its own border, so nothing loses its edge. the hero keeps its
    purple gradient. */
 section.block.alt{background:transparent}
+/* trust badges under the hero lead. the reference used green, this uses the
+   site's soft primary pair so they sit inside the purple gradient instead of
+   fighting it. */
+.hero-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;padding:0;list-style:none}
+.hero-badges li{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border:1px solid var(--primary-border);border-radius:999px;background:#ebe8ff;color:var(--primary);font-size:14px;font-weight:600;line-height:1.25}
+.hero-badges svg{flex:0 0 13px;width:13px;height:13px;margin-top:-1px}
 .serp{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px 26px;font-family:Arial,sans-serif}
 .serp .site{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .serp .favicon{width:28px;height:28px;border-radius:50%;background:#f1f3f4;display:flex;align-items:center;justify-content:center;font-size:13px;color:#5f6368;flex:0 0 28px}
@@ -303,6 +309,11 @@ section.block.alt{background:transparent}
           <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Google Meta Counter</span></nav>
 <h1>Google Meta Counter</h1>
     <p>Check your title tag and meta description against Google search limits. Count characters and pixels, and see your snippet exactly the way searchers will see it.</p>
+    <ul class="hero-badges">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 12.6 9.4 17.4 19.4 7.4"/></svg>100% free</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 12.6 9.4 17.4 19.4 7.4"/></svg>No sign-up</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 12.6 9.4 17.4 19.4 7.4"/></svg>Private: runs in your browser</li>
+    </ul>
   </div>
 </section>
 
