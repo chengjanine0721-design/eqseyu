@@ -309,7 +309,7 @@
         <select id="limit" class="tcc-limit" aria-label="Post limit">
           <option value="280" selected>280, standard post</option>
           <option value="25000">25,000, X Premium long post</option>
-          <option value="100">100, profile bio</option>
+          <option value="160">160, profile bio</option>
           <option value="160">160, one SMS segment</option>
         </select>
       </div>
@@ -340,7 +340,7 @@
         <div class="stat-box"><div class="tcc-ico tcc-ico-sm"><span class="tcc-ico-glyph" style="font-size:13px">Aa</span></div><div class="tcc-stat-txt"><b id="s-words">0</b><span>Words</span></div></div>
         <div class="stat-box"><div class="tcc-ico tcc-ico-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.4 0l2.1-2.1a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.4 0l-2.1 2.1a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></div><div class="tcc-stat-txt"><b id="s-links">0</b><span>Links (23 each)</span></div></div>
       </div>
-      <div class="note tcc-note"><span class="tcc-ico-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5M12 8h.01"/></svg></span><div><strong>Why two counts?</strong> X counts most Latin letters, digits, punctuation and spaces as <strong>1</strong>, but CJK, Cyrillic, Arabic, emoji and most other scripts as <strong>2</strong>. Every link counts as <strong>23</strong> characters regardless of length.</div></div>
+      <div class="note tcc-note"><span class="tcc-ico-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5M12 8h.01"/></svg></span><div><strong>Why two counts?</strong> X counts Latin letters, digits, punctuation and spaces as <strong>1</strong>, and Cyrillic, Greek, Hebrew and Arabic letters the same way. CJK, Hangul and emoji count as <strong>2</strong>. Every link counts as <strong>23</strong> characters regardless of length.</div></div>
     </div>
   </div>
 
@@ -440,12 +440,13 @@
             <thead><tr><th scope="col">What counts</th><th scope="col" class="num">Weight</th><th scope="col">Example</th></tr></thead>
             <tbody>
               <tr><td class="t">Latin letters, digits, standard punctuation and spaces</td><td class="num">1</td><td class="e">Hello, world!</td></tr>
-              <tr><td class="t">CJK (Chinese, Japanese, Korean), Cyrillic, Arabic, Hebrew, Devanagari and most other scripts</td><td class="num">2</td><td class="e">Привет, мир</td></tr>
-              <tr><td class="t">Most emoji</td><td class="num">2</td><td class="e">👍</td></tr>
+              <tr><td class="t">Cyrillic, Greek, Hebrew, Arabic and other alphabets</td><td class="num">1</td><td class="e">Привет = 6</td></tr>
+              <tr><td class="t">CJK (Chinese, Japanese, Korean) and Hangul</td><td class="num">2</td><td class="e">こんにちは = 10</td></tr>
+              <tr><td class="t">Any emoji, including skin tones, flags and families</td><td class="num">2</td><td class="e">👍🏻</td></tr>
               <tr><td class="t">Any URL</td><td class="num">23</td><td class="e">No matter how long it really is</td></tr>
             </tbody>
           </table>
-          <p class="cl-wfoot">Emoji built from several code points weigh more: a skin-toned emoji counts 4, a flag counts 4, and family emoji such as a two-adult, one-child sequence count 8.</p>
+          <p class="cl-wfoot">An emoji sequence counts as one emoji: a skin-toned 👍🏻, a flag such as 🇯🇵 and a family such as 👨‍👩‍👧 each weigh 2, because X counts the whole sequence rather than every code point in it.</p>
         </div>
       </div>
     </div>
@@ -516,7 +517,7 @@
     <details class="faq"><summary>Is Twitter Still 140 Characters?</summary><div class="faq-body">No. Standard X posts allow up to 280 weighted characters, while X Premium subscribers can publish posts up to 25,000 characters.</div></details>
     <details class="faq"><summary>Why Does My Character Count Differ From X?</summary><div class="faq-body">X uses weighted counting. Most Latin letters count as 1, while CJK characters and emoji count as 2.</div></details>
     <details class="faq"><summary>Do Links Count as 23 Characters on X?</summary><div class="faq-body">Yes. Every URL counts as 23 characters, regardless of its original length.</div></details>
-    <details class="faq"><summary>Do Emojis Count as Two Characters on X?</summary><div class="faq-body">Not always. A single emoji such as 👍 counts as 2 weighted characters. Emoji built from several code points count more: a skin-toned emoji uses 4, a flag uses 4, a three-code-point sequence such as a woman farmer uses 5, and a family emoji can use 8.</div></details>
+    <details class="faq"><summary>Do Emojis Count as Two Characters on X?</summary><div class="faq-body">Yes. Every emoji counts as 2 weighted characters, whether it is a plain one such as 👍, one with a skin tone such as 👍🏻, a flag such as 🇯🇵, or a family sequence such as 👨‍👩‍👧. X counts the whole sequence as a single emoji instead of adding up each code point.</div></details>
     <details class="faq"><summary>Can I Split a Long Post Into a Thread?</summary><div class="faq-body">Yes. Eqseyu's Thread Splitter divides longer text at word boundaries and numbers each part for easy copying.</div></details>
     <details class="faq"><summary>Does the Twitter Character Counter Store or Upload My Text?</summary><div class="faq-body">No. Eqseyu processes your text in your browser without sending it to a server or storing it.</div></details>
     </div>
@@ -618,17 +619,52 @@
     if(cp>=8242&&cp<=8247)return 1;
     return 2;
   }
+  // One emoji is one emoji: skin tones, flags and ZWJ families weigh 2 in total,
+  // the way twitter-text parses an emoji sequence instead of each code point.
+  function isEmojiBase(cp){return (cp>=0x1F000&&cp<=0x1FAFF)||(cp>=0x2600&&cp<=0x27BF)||(cp>=0x2B00&&cp<=0x2BFF)}
+  function isTagChar(cp){return cp>=0xE0020&&cp<=0xE007F}
+  function isSkinTone(cp){return cp>=0x1F3FB&&cp<=0x1F3FF}
+  function isFlagChar(cp){return cp>=0x1F1E6&&cp<=0x1F1FF}
+  function scanWidth(text){
+    var sum=0,i=0,n=text.length,cp,c,step,j;
+    while(i<n){
+      cp=text.codePointAt(i);
+      step=cp>0xFFFF?2:1;
+      // keycap: 1 or # or * plus an optional FE0F and U+20E3
+      if((cp>=0x30&&cp<=0x39)||cp===0x23||cp===0x2A){
+        j=i+step;c=text.codePointAt(j);
+        if(c===0xFE0F){j++;c=text.codePointAt(j)}
+        if(c===0x20E3){sum+=2;i=j+1;continue}
+      }
+      // flags: a pair of regional indicators is a single emoji
+      if(isFlagChar(cp)){
+        j=i+step;
+        while(isFlagChar(text.codePointAt(j)))j+=2;
+        sum+=2;i=j;continue;
+      }
+      if(isEmojiBase(cp)){
+        j=i+step;
+        for(;;){
+          c=text.codePointAt(j);
+          if(c===0xFE0F||c===0xFE0E||isSkinTone(c)||isTagChar(c)){j+=c>0xFFFF?2:1;continue}
+          if(c===0x200D){
+            var d=text.codePointAt(j+1);
+            if(isEmojiBase(d)||isFlagChar(d)){j+=1+(d>0xFFFF?2:1);continue}
+          }
+          break;
+        }
+        sum+=2;i=j;continue;
+      }
+      sum+=weightChar(cp);
+      i+=step;
+    }
+    return sum;
+  }
   // Twitter counts each URL as 23 chars
   function weighted(text){
     var links=text.match(URL_RE)||[];
     var stripped=text.replace(URL_RE,'');
-    var sum=0;
-    for(var i=0;i<stripped.length;){
-      var cp=stripped.codePointAt(i);
-      sum+=weightChar(cp);
-      i+=cp>0xFFFF?2:1;
-    }
-    return {total:sum+links.length*23,links:links.length};
+    return {total:scanWidth(stripped)+links.length*23,links:links.length};
   }
   function limitVal(){return parseInt($('limit').value,10)}
 
@@ -638,7 +674,7 @@
     var lim=limitVal();
     var left=lim-w.total;
     $('s-weight').textContent=w.total.toLocaleString();
-    $('s-chars').textContent=t.length.toLocaleString();
+    $('s-chars').textContent=Array.from(t).length.toLocaleString();
     $('s-words').textContent=(t.trim()?t.trim().split(/\s+/).length:0).toLocaleString();
     $('s-links').textContent=w.links;
     $('countLabel').textContent=w.total.toLocaleString()+' / '+lim.toLocaleString();
