@@ -187,6 +187,10 @@
 .uc-check .eg .from{background:#f3f4f8;color:#5b6070}
 .uc-check .eg .arrow{color:var(--muted)}
 .uc-check .eg .to{background:#fff0e8;color:#c2410c}
+
+/* keep the section rhythm even: the last FAQ's own bottom margin would
+   otherwise add 10px on top of the shared 56px section spacing */
+.wrap.prose details.faq:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -261,7 +265,7 @@
   </div>
 </section>
 
-<div class="wrap" style="padding-bottom:36px">
+<div class="wrap" style="padding-bottom:56px">
   <div class="uc-casebar">
     <div class="uc-case" id="ops" role="group" aria-label="Choose a text case">
       <button class="uc-pill active" type="button" data-op="upper" aria-pressed="true">UPPERCASE</button>
@@ -451,8 +455,8 @@
   </div>
 </section>
 
-<section class="block alt">
-  <div class="wrap" style="padding-top:56px">
+<section class="block" style="padding:0 0 56px">
+  <div class="wrap">
     <div class="sec-head" style="margin-bottom:28px">
       <h2>What to Check After Uppercase Conversion</h2>
       <p>Review the converted text before copying, publishing, or using it elsewhere.</p>
@@ -488,8 +492,8 @@
   </div>
 </section>
 
-<section class="block">
-  <div class="wrap prose" style="padding:56px 24px 0">
+<section class="block" style="padding:0 0 56px">
+  <div class="wrap prose" style="padding:0 24px">
     <h2>Frequently asked questions</h2>
     <details class="faq"><summary>Does converting to uppercase change the character count?</summary><div class="faq-body">No. Case conversion never adds or removes characters, only the letter case changes.</div></details>
     <details class="faq"><summary>Can I convert back to lowercase?</summary><div class="faq-body">Yes, click the <em>lowercase</em> option, or use our dedicated <a href="/tool/lower-case-generator/">lowercase generator</a>.</div></details>
@@ -499,7 +503,7 @@
   </div>
 </section>
 
-<section class="block alt">
+<section class="block" style="padding:0 0 56px">
   <div class="wrap">
     <div class="sec-head"><h2 style="font-size:24px">Related tools</h2></div>
     <div class="grid grid-3">
