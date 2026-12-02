@@ -16,6 +16,14 @@
 <style>
 /* 全页统一白底：去掉区块之间的灰色切分（首屏 hero 的紫色渐变保留） */
 section.block.alt{background:transparent}
+/* ---- 首屏副文案下的三个信任标签（与 google-meta-counter 同一套写法） ---- */
+.hero-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;padding:0;list-style:none}
+.hero-badges li{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border:1px solid var(--primary-border);border-radius:999px;background:#ebe8ff;color:var(--primary);font-size:14px;font-weight:600;line-height:1.25}
+.hero-badges svg{flex:0 0 13px;width:13px;height:13px;margin-top:-1px}
+@media(max-width:600px){
+  .hero-badges{gap:8px;margin-top:18px}
+  .hero-badges li{padding:6px 13px;font-size:13px}
+}
 /* 本页专用：左右两列等高、底部齐平 */
 .tl-fill{align-items:stretch}
 .tl-fill>.panel{display:flex;flex-direction:column}
@@ -298,6 +306,11 @@ section.block.alt{background:transparent}
           <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Characters to Words</span></nav>
 <h1>Characters to Words Calculator</h1>
     <p>Know the character count but need the word count? Convert instantly, or paste your text and get both numbers exactly.</p>
+    <ul class="hero-badges">
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 8.6 6.1 11.9 13.2 4.6"/></svg>100% free</li>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 8.6 6.1 11.9 13.2 4.6"/></svg>No sign-up</li>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 8.6 6.1 11.9 13.2 4.6"/></svg>Private: runs in your browser</li>
+    </ul>
   </div>
 </section>
 
