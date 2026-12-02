@@ -120,6 +120,16 @@
   .lc-cmp-prev{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 }
 
+/* ===== hero trust badges ===== */
+.lc-badges{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.lc-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--primary-soft);border:1px solid var(--primary-border);
+  color:var(--primary);border-radius:999px;padding:8px 18px;
+  font-size:13.5px;font-weight:600;letter-spacing:.01em;
+}
+.lc-badge svg{width:14px;height:14px;flex:0 0 14px}
+
 /* ---- How to use: three steps + demo (same layout as the other tool pages) ---- */
 .howto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 34px}
 .howto-item{text-align:center;padding:0 6px}
@@ -211,6 +221,11 @@
           <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Lowercase Generator</span></nav>
 <h1>Lowercase Generator</h1>
     <p>Convert text to lowercase, or to Sentence case, Title Case, camelCase, snake_case and kebab case, in one click.</p>
+    <div class="lc-badges">
+      <span class="lc-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.8l4.6 4.6L19.5 6.8"/></svg>100% free</span>
+      <span class="lc-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.8l4.6 4.6L19.5 6.8"/></svg>No sign-up</span>
+      <span class="lc-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.8l4.6 4.6L19.5 6.8"/></svg>Private: runs in your browser</span>
+    </div>
   </div>
 </section>
 
