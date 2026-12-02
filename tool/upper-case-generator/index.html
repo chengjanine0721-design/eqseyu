@@ -203,7 +203,7 @@
         <h2>Your text</h2>
         <div class="uc-counts"><span><b id="i-chars">0</b> chars</span><span><b id="i-words">0</b> words</span></div>
       </div>
-      <textarea id="input" class="tool-textarea" aria-label="Your text to convert" placeholder="Type or paste your text here…" spellcheck="false">hello world, this is a sample sentence for testing case conversion.</textarea>
+      <textarea id="input" class="tool-textarea" aria-label="Your text to convert" placeholder="Type or paste your text here…" spellcheck="false">hello world, this is a sample sentence for testing case conversion. Paste your own text to see every style update as you type.</textarea>
       <div class="uc-tools">
         <button id="paste" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.6" y="3.4" width="6.8" height="3.4" rx="1.2"/><path d="M15.4 5.1h2.1A1.5 1.5 0 0 1 19 6.6v12.9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5V6.6a1.5 1.5 0 0 1 1.5-1.5h2.1"/></svg>Paste</button>
         <button id="clear" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.6 7V5.2h4.8V7M6.4 7l.8 12.2h9.6L17.6 7"/></svg>Clear</button>
@@ -385,7 +385,7 @@
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var OPNAME = { upper:'UPPERCASE', lower:'lowercase', title:'Title Case', sentence:'Sentence case', alt:'aLtErNaTiNg cAsE', inverse:'iNVERSE cASE' };
-  var SAMPLE = "hello world, this is a sample sentence for testing case conversion.";
+  var SAMPLE = "hello world, this is a sample sentence for testing case conversion. Paste your own text to see every style update as you type.";
 
   /* words that stay lowercase inside a title, unless they open or close it */
   var SMALL = new Set("a an and as at but by for from in into nor of on onto or over per so the to up via vs with yet".split(" "));
