@@ -207,6 +207,9 @@
   font-size:12.5px;color:#4a5060;line-height:1.5;
 }
 .lc-chk-tip svg{width:15px;height:15px;flex:0 0 15px;color:var(--primary);margin-top:1px}
+
+/* ===== faq list, centered heading like the sections above ===== */
+.lc-faq{max-width:760px;margin:0 auto}
 </style>
 </head>
 <body>
@@ -460,7 +463,6 @@
   <div class="wrap" style="padding:56px 24px 0">
     <div class="lc-use-head">
       <h2>When to Use a Lowercase Generator</h2>
-      <p>Convert text to lowercase to fix capitalization issues, standardize data, and maintain consistent formatting across different tasks.</p>
     </div>
     <div class="lc-use-grid">
       <div class="lc-use-card">
@@ -592,13 +594,18 @@
     </div>
   </div>
 
-  <div class="wrap prose" style="padding:56px 24px 0">
-    <h2>Frequently asked questions</h2>
-    <details class="faq"><summary>Does lowercase conversion change the character count?</summary><div class="faq-body">No. Only letter case changes. Length stays identical.</div></details>
-    <details class="faq"><summary>What's the difference between lowercase and Sentence case?</summary><div class="faq-body">lowercase makes every letter small. Sentence case keeps the first letter of each sentence (and the pronoun "I") capitalised while lowercasing everything else.</div></details>
-    <details class="faq"><summary>Why does my camelCase output lose punctuation?</summary><div class="faq-body">camelCase, snake_case and kebab case are identifier styles, so punctuation and extra spaces are collapsed into word boundaries, that's what makes the result usable as a variable, column name or URL slug.</div></details>
-    <details class="faq"><summary>Does it work with Turkish or German characters?</summary><div class="faq-body">Yes, it uses the browser's Unicode case mapping. Note that Turkish dotted/dotless i follows standard Unicode rules, not Turkish locale rules.</div></details>
-    <details class="faq"><summary>Is there a length limit?</summary><div class="faq-body">No practical limit, tens of thousands of characters convert instantly.</div></details>
+  <div class="wrap" style="padding:56px 24px 0">
+    <div class="lc-use-head">
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="lc-faq">
+    <details class="faq"><summary>Does lowercase conversion change the character count?</summary><div class="faq-body">For standard English letters, lowercase conversion keeps the character count unchanged. Some Unicode characters, such as İ, may produce multiple code points after conversion.</div></details>
+    <details class="faq"><summary>What's the difference between lowercase and Sentence case?</summary><div class="faq-body">Lowercase converts all letters to lowercase. Sentence case capitalizes the first letter of each sentence and the pronoun "I" while keeping other letters lowercase.</div></details>
+    <details class="faq"><summary>Does lowercase conversion preserve punctuation, numbers, and line breaks?</summary><div class="faq-body">Yes. Lowercase conversion changes letter case only, preserving punctuation, numbers, spaces, and line breaks.</div></details>
+    <details class="faq"><summary>Why does my CamelCase output lose punctuation?</summary><div class="faq-body">CamelCase uses word boundaries instead of spaces or punctuation. The converter removes separators and capitalizes the first letter of each following word.</div></details>
+    <details class="faq"><summary>Does it support accented and non-English characters?</summary><div class="faq-body">Yes. The tool supports Unicode case conversion for accented letters and other scripts with letter case. Turkish dotted and dotless i follow standard Unicode rules rather than Turkish-specific rules.</div></details>
+    <details class="faq"><summary>Is there a length limit?</summary><div class="faq-body">There is no fixed character limit. The tool can convert tens of thousands of characters in the browser, depending on available device resources.</div></details>
+    </div>
   </div>
 </section>
 
