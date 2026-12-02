@@ -29,7 +29,7 @@ section.block.alt{background:transparent}
 /* the breadcrumb is gone from this hero, so the default 60px top padding reads
    as an empty band. shrink it to exactly one h1 line, using the same clamp as
    the heading so the gap tracks its size at every width. */
-.page-hero{padding-top:clamp(26px,4vw,38px)}
+.page-hero{padding-top:clamp(26px,4vw,38px);padding-bottom:30px}
 /* trust badges under the hero lead. the reference used green, this uses the
    site's primary family: a pale fill, a deeper ink for the label and a hairline
    border, so they sit inside the purple gradient instead of fighting it. */
@@ -62,43 +62,56 @@ section.block.alt{background:transparent}
 .status.idle{background:#f2f3f7;color:#6b7280}
 .serp .stitle.empty,.serp .sdesc.empty{color:#a3a9bd}
 
-/* stacked steps: edit -> measure -> preview */
-.gmc-stack{display:flex;flex-direction:column;gap:18px}
-.gmc-step{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px 28px;box-shadow:var(--shadow)}
-.gmc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.gmc-head h2{font-size:17px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.gmc-head h2 small{font-weight:400;font-size:13px;color:var(--muted);margin-left:2px}
-.gmc-step-n{width:24px;height:24px;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px}
+/* tool panel: edit on the left, live preview on the right, so the snippet stays
+   visible while typing instead of sitting two screens below the inputs. the
+   measuring row moves under its own textarea rather than into a step card. */
+.gmc-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
+.gmc-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.gmc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.gmc-head h2{font-size:19px;font-weight:800;letter-spacing:-.01em}
+/* the device label is already carried by the active chip */
+.gmc-head h2 small{display:none}
+.gmc-head-act{margin-left:auto;display:flex;align-items:center;gap:16px}
 .gmc-dev{margin:0 0 0 auto;margin-top:0}
-.gmc-ex{margin-left:auto;background:none;border:0;padding:0;font-family:inherit;font-size:13px;font-weight:600;color:var(--primary);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.gmc-ex{background:none;border:0;padding:0;font-family:inherit;font-size:13px;font-weight:600;color:var(--primary);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .gmc-ex:hover{color:var(--primary-hover)}
-.gmc-field+.gmc-field{margin-top:18px}
-.gmc-label{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14.5px;font-weight:700;margin-bottom:8px}
-.gmc-label span{font-weight:400;font-size:12.5px;color:var(--muted)}
-#mtitle{min-height:62px}
-#mdesc{min-height:92px}
-.gmc-len{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px}
-.gmc-len-col h3{font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:2px}
-.gmc-metric{display:flex;align-items:baseline;gap:7px}
-.gmc-metric b{font-size:36px;line-height:1.15;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.gmc-metric span{font-size:13px;color:var(--muted)}
-.gmc-sub{font-size:12.5px;color:var(--muted);margin-bottom:2px}
-.gmc-sub b{font-weight:700;color:#3d4354;font-variant-numeric:tabular-nums}
-.gmc-len-col .meter{margin-top:10px}
-.gmc-words{font-size:12.5px;color:var(--muted);margin-top:10px}
-.gmc-words b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
-.gmc-serp{max-width:700px;margin:0 auto;transition:max-width .2s}
-.gmc-serp.mob{max-width:420px}
-.gmc-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:14px}
+.gmc-field+.gmc-field{margin-top:14px}
+.gmc-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:7px}
+.gmc-label label{font-size:14.5px;font-weight:700}
+.gmc-copy{background:none;border:0;padding:0;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--primary);cursor:pointer;text-decoration:underline;text-underline-offset:3px;flex:0 0 auto}
+.gmc-copy:hover{color:var(--primary-hover)}
+#mtitle{min-height:58px}
+#mdesc{min-height:86px}
+.gmc-meter{margin-top:10px}
+.gmc-meter .track{margin:0}
+.gmc-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:7px}
+.gmc-count{font-size:12px;color:var(--muted);margin:0}
+.gmc-count b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.gmc-count span{font-variant-numeric:tabular-nums}
+.gmc-meta .status{margin-top:0;margin-left:auto;font-size:11.5px;padding:2px 9px;white-space:nowrap}
+.gmc-serp{margin:0}
+.gmc-serp.mob{max-width:420px;margin:0 auto}
+/* let the snippet card take the height the edit column dictates, so the two
+   panels end on the same line instead of leaving a gap above the footnote */
+.gmc-prev .serp{flex:1;display:flex;flex-direction:column;justify-content:center}
+.gmc-note{font-size:12px;color:var(--muted);margin-top:auto;padding-top:14px}
+@media(max-width:920px){
+  .gmc-grid{grid-template-columns:1fr}
+  .gmc-card{padding:20px 18px}
+  .gmc-note{margin-top:14px}
+}
 @media(max-width:720px){
-  .gmc-step{padding:20px 18px}
-  .gmc-len{grid-template-columns:1fr;gap:26px}
-  .gmc-metric b{font-size:32px}
-  .gmc-head{margin-bottom:16px}
-  .gmc-dev{margin-left:0;width:100%}
   /* narrow screens wrap the placeholder over three lines, keep it visible */
   #mtitle{min-height:104px}
   #mdesc{min-height:118px}
+}
+@media(max-width:520px){
+  /* keep the card title and its two text actions on one line */
+  .gmc-head h2{font-size:17px}
+  .gmc-head-act{gap:12px}
+  .gmc-ex{font-size:12.5px}
+  .gmc-count{font-size:11.5px}
+  .gmc-meta .status{font-size:11px;padding:2px 8px}
 }
 
 /* ---- How to use: three steps + demo ---- */
@@ -327,59 +340,47 @@ section.block.alt{background:transparent}
   </div>
 </section>
 
-<div class="wrap gmc-stack" style="padding-bottom:36px">
+<div class="wrap gmc-grid" style="padding-bottom:36px">
 
-  <section class="gmc-step">
+  <section class="gmc-card">
     <div class="gmc-head">
-      <h2><span class="gmc-step-n">1</span>Edit metadata</h2>
-      <button class="gmc-ex" id="loadEx" type="button">Load example</button>
+      <h2>Edit metadata</h2>
+      <div class="gmc-head-act">
+        <button class="gmc-ex" id="loadEx" type="button">Load example</button>
+        <button class="gmc-ex" id="clear" type="button">Clear both</button>
+      </div>
     </div>
+
     <div class="gmc-field">
-      <label class="gmc-label" for="mtitle">Title tag <span>the blue headline in search results</span></label>
+      <div class="gmc-label">
+        <label for="mtitle">Title tag</label>
+        <button class="gmc-copy" id="copyT" type="button">Copy title</button>
+      </div>
       <textarea id="mtitle" class="tool-textarea" rows="2" placeholder="Enter your page title here, e.g. Free Word Counter Online and Text Tools | eqseyu.com"></textarea>
+      <div class="meter gmc-meter"><div class="track" id="tTrack"><i id="tFill"></i></div></div>
+      <div class="gmc-meta">
+        <p class="gmc-count"><b id="tChars">0</b> characters &middot; <b id="tPix">0</b> / <span id="tLimit">600</span> px &middot; <b id="tWords">0</b> words</p>
+        <span class="status good" id="tStatus">Good length</span>
+      </div>
     </div>
+
     <div class="gmc-field">
-      <label class="gmc-label" for="mdesc">Meta description <span>the grey text under the title</span></label>
+      <div class="gmc-label">
+        <label for="mdesc">Meta description</label>
+        <button class="gmc-copy" id="copyD" type="button">Copy description</button>
+      </div>
       <textarea id="mdesc" class="tool-textarea" rows="3" placeholder="Enter your meta description here, e.g. A free word counter online for characters, words and sentences."></textarea>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-ghost btn-sm" id="clear">Clear both</button>
-      <button class="btn btn-ghost btn-sm" id="copyT">Copy title</button>
-      <button class="btn btn-ghost btn-sm" id="copyD">Copy description</button>
-    </div>
-  </section>
-
-  <section class="gmc-step">
-    <div class="gmc-head">
-      <h2><span class="gmc-step-n">2</span>Length check</h2>
-    </div>
-    <div class="gmc-len">
-      <div class="gmc-len-col">
-        <h3>Title</h3>
-        <div class="gmc-metric"><b id="tChars">0</b><span>characters</span></div>
-        <p class="gmc-sub"><b id="tPix">0</b> px of <b id="tLimit">600</b> px reference width</p>
-        <div class="meter">
-          <div class="track" id="tTrack"><i id="tFill"></i></div>
-          <div class="status good" id="tStatus">Good length</div>
-        </div>
-        <p class="gmc-words"><b id="tWords">0</b> words</p>
-      </div>
-      <div class="gmc-len-col">
-        <h3>Description</h3>
-        <div class="gmc-metric"><b id="dChars">0</b><span>characters</span></div>
-        <p class="gmc-sub"><b id="dPix">0</b> px of <b id="dLimit">990</b> px reference width</p>
-        <div class="meter">
-          <div class="track" id="dTrack"><i id="dFill"></i></div>
-          <div class="status good" id="dStatus">Good length</div>
-        </div>
-        <p class="gmc-words"><b id="dWords">0</b> words</p>
+      <div class="meter gmc-meter"><div class="track" id="dTrack"><i id="dFill"></i></div></div>
+      <div class="gmc-meta">
+        <p class="gmc-count"><b id="dChars">0</b> characters &middot; <b id="dPix">0</b> / <span id="dLimit">990</span> px &middot; <b id="dWords">0</b> words</p>
+        <span class="status good" id="dStatus">Good length</span>
       </div>
     </div>
   </section>
 
-  <section class="gmc-step">
+  <section class="gmc-card gmc-prev">
     <div class="gmc-head">
-      <h2><span class="gmc-step-n">3</span>Google preview <small id="devLabel">desktop result</small></h2>
+      <h2>Google preview <small id="devLabel">desktop result</small></h2>
       <div class="chip-row gmc-dev" id="device">
         <button class="chip active" data-d="desktop">Desktop</button>
         <button class="chip" data-d="mobile">Mobile</button>
@@ -677,6 +678,13 @@ section.block.alt{background:transparent}
     return Math.round(canvas.measureText(text).width);
   }
   function words(t){t=t.trim();return t?t.split(/\s+/).length:0}
+  /* textareas hug their content once there is any, so the cards stay short;
+     an empty box keeps its css floor so the full placeholder stays readable */
+  function grow(t){
+    t.style.minHeight=t.value.trim()?'0':'';
+    t.style.height='auto';
+    t.style.height=Math.min(Math.max(t.scrollHeight,40),152)+'px';
+  }
   function meter(fill,track,status,pix,limit,minC,text){
     var t=(text==null?'':String(text));
     var pct=Math.min(100,Math.round(pix/limit*100));
@@ -716,6 +724,7 @@ section.block.alt{background:transparent}
     pd.textContent=D||'Your meta description appears here';
     pt.className='stitle'+(!T?' empty':(tp>lim.tp?'':' ok'));
     pd.className='sdesc'+(!D?' empty':(dp>lim.dp?'':' ok'));
+    grow($('mtitle'));grow($('mdesc'));
   }
   $('mtitle').addEventListener('input',render);
   $('mdesc').addEventListener('input',render);
