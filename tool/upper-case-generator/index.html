@@ -155,14 +155,15 @@
   .howto-item p{max-width:none}
 }
 
-/* ---- hero trust badges ---- */
-.uc-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
-.uc-trust span{
-  display:inline-flex;align-items:center;gap:6px;background:var(--primary-soft);
-  color:var(--primary);border:1px solid var(--primary-border);border-radius:999px;
-  padding:6px 14px;font-size:12.5px;font-weight:600;
+/* ---- hero trust badges (same as lower-case-generator) ---- */
+.lc-badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.lc-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--primary-soft);border:1px solid #dcd7f8;
+  color:#4d45d6;border-radius:999px;padding:7px 15px;
+  font-size:13px;font-weight:600;letter-spacing:.01em;
 }
-.uc-trust .check{font-size:13px;line-height:1}
+.lc-badge .lc-check{font-size:13px;line-height:1}
 
 /* ---- when to use: 2x2 cards ---- */
 .uc-usecases{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
@@ -259,10 +260,10 @@
   <div class="wrap">
     <h1>Uppercase Generator</h1>
     <p>Turn any text into UPPERCASE, Title Case, Sentence case, aLtErNaTiNg case or iNVERSE case, instantly, in your browser.</p>
-    <div class="uc-trust">
-      <span><span class="check">&#10003;</span>100% free</span>
-      <span><span class="check">&#10003;</span>No sign-up</span>
-      <span><span class="check">&#10003;</span>Private: runs in your browser</span>
+    <div class="lc-badges">
+      <span class="lc-badge"><span class="lc-check">&#10003;</span>100% free</span>
+      <span class="lc-badge"><span class="lc-check">&#10003;</span>No sign-up</span>
+      <span class="lc-badge"><span class="lc-check">&#10003;</span>Private: runs in your browser</span>
     </div>
   </div>
 </section>
