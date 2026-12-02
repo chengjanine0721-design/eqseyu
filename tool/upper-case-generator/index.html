@@ -67,11 +67,20 @@
 .uc-count{margin:auto 0 0;padding-top:11px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .uc-count b{color:#3c4148;font-weight:600}
 
-/* ===== six styles side by side ===== */
-.uc-cmp{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden}
-.uc-cmp-row{display:grid;grid-template-columns:170px minmax(0,1fr) 158px 74px;gap:18px;align-items:center;padding:14px 22px;border-top:1px solid var(--border)}
+/* ===== seven styles side by side — site indigo palette ===== */
+.uc-cmp{background:#fff;border:1px solid var(--primary-border);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden}
+.uc-cmp-row{display:grid;grid-template-columns:190px minmax(0,1fr) 150px 74px;gap:18px;align-items:center;padding:12px 22px;border-top:1px solid #eeecfa}
 .uc-cmp-row:first-child{border-top:none}
-.uc-cmp-head{background:#f8f9fc;padding:10px 22px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9298a8}
+.uc-cmp-head + .uc-cmp-row{border-top:none}
+.uc-cmp-head{background:var(--primary-soft);padding:11px 22px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);border-bottom:1px solid var(--primary-border)}
+.uc-cmp-name{display:flex;align-items:center;gap:11px;min-width:0}
+.uc-cmp-name-txt{min-width:0}
+.uc-cmp-ico{
+  flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:var(--primary-soft);
+  border:1px solid var(--primary-border);color:var(--primary);font-style:normal;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;letter-spacing:-.04em;line-height:1;
+}
 .uc-cmp-name b{display:block;font-size:14px;font-weight:700;color:var(--ink);line-height:1.3}
 .uc-cmp-name b code{font-family:inherit}
 .uc-cmp-name span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
@@ -79,10 +88,10 @@
 .uc-cmp-prev.is-empty{color:#a3a9bd}
 .uc-cmp-use{font-size:12.5px;color:#5b6070;line-height:1.45}
 .uc-cmp-copy{
-  justify-self:end;border:1px solid var(--border);background:#fff;border-radius:8px;padding:6px 10px;
-  font-family:inherit;font-size:12px;font-weight:600;color:#4a5060;cursor:pointer;transition:.15s;white-space:nowrap;
+  justify-self:end;border:1px solid var(--primary-border);background:#fff;border-radius:8px;padding:6px 10px;
+  font-family:inherit;font-size:12px;font-weight:600;color:var(--primary);cursor:pointer;transition:.15s;white-space:nowrap;
 }
-.uc-cmp-copy:hover{border-color:var(--primary);color:var(--primary)}
+.uc-cmp-copy:hover{border-color:var(--primary);background:var(--primary-soft)}
 .uc-cmp-copy.done{border-color:#16a34a;color:#15803d;background:#f2fbf5}
 
 @media(max-width:900px){
@@ -247,43 +256,43 @@
     <div class="uc-cmp">
       <div class="uc-cmp-row uc-cmp-head"><span>Style</span><span>Your text in this style</span><span>Typical use</span><span></span></div>
       <div class="uc-cmp-row">
-        <div class="uc-cmp-name"><b>UPPERCASE</b><span>every letter capped</span></div>
+        <div class="uc-cmp-name"><i class="uc-cmp-ico" aria-hidden="true">AA</i><div class="uc-cmp-name-txt"><b>UPPERCASE</b><span>every letter capped</span></div></div>
         <div class="uc-cmp-prev" id="p-upper"></div>
         <div class="uc-cmp-use">Labels, banners</div>
         <button class="uc-cmp-copy" type="button" data-op="upper">Copy</button>
       </div>
       <div class="uc-cmp-row">
-        <div class="uc-cmp-name"><b>Capitalized Case</b><span>every word starts with a capital</span></div>
+        <div class="uc-cmp-name"><i class="uc-cmp-ico" aria-hidden="true">Aa</i><div class="uc-cmp-name-txt"><b>Capitalized Case</b><span>every word starts with a capital</span></div></div>
         <div class="uc-cmp-prev" id="p-capitalized"></div>
         <div class="uc-cmp-use">Names, form labels</div>
         <button class="uc-cmp-copy" type="button" data-op="capitalized">Copy</button>
       </div>
       <div class="uc-cmp-row">
-        <div class="uc-cmp-name"><b>lowercase</b><span>every letter small</span></div>
+        <div class="uc-cmp-name"><i class="uc-cmp-ico" aria-hidden="true">aa</i><div class="uc-cmp-name-txt"><b>lowercase</b><span>every letter small</span></div></div>
         <div class="uc-cmp-prev" id="p-lower"></div>
         <div class="uc-cmp-use">Handles, tags</div>
         <button class="uc-cmp-copy" type="button" data-op="lower">Copy</button>
       </div>
       <div class="uc-cmp-row">
-        <div class="uc-cmp-name"><b>Title Case</b><span>major words capitalised</span></div>
+        <div class="uc-cmp-name"><i class="uc-cmp-ico" aria-hidden="true">Aa</i><div class="uc-cmp-name-txt"><b>Title Case</b><span>major words capitalised</span></div></div>
         <div class="uc-cmp-prev" id="p-title"></div>
         <div class="uc-cmp-use">Headlines, titles</div>
         <button class="uc-cmp-copy" type="button" data-op="title">Copy</button>
       </div>
       <div class="uc-cmp-row">
-        <div class="uc-cmp-name"><b>Sentence case</b><span>first word of each sentence</span></div>
+        <div class="uc-cmp-name"><i class="uc-cmp-ico" aria-hidden="true">Ab</i><div class="uc-cmp-name-txt"><b>Sentence case</b><span>first word of each sentence</span></div></div>
         <div class="uc-cmp-prev" id="p-sentence"></div>
         <div class="uc-cmp-use">Body copy, UI text</div>
         <button class="uc-cmp-copy" type="button" data-op="sentence">Copy</button>
       </div>
       <div class="uc-cmp-row">
-        <div class="uc-cmp-name"><b>aLtErNaTiNg cAsE</b><span>letters alternate</span></div>
+        <div class="uc-cmp-name"><i class="uc-cmp-ico" aria-hidden="true">aA</i><div class="uc-cmp-name-txt"><b>aLtErNaTiNg cAsE</b><span>letters alternate</span></div></div>
         <div class="uc-cmp-prev" id="p-alt"></div>
         <div class="uc-cmp-use">Memes, social posts</div>
         <button class="uc-cmp-copy" type="button" data-op="alt">Copy</button>
       </div>
       <div class="uc-cmp-row">
-        <div class="uc-cmp-name"><b>iNVERSE cASE</b><span>caps flipped both ways</span></div>
+        <div class="uc-cmp-name"><i class="uc-cmp-ico" aria-hidden="true">aA</i><div class="uc-cmp-name-txt"><b>iNVERSE cASE</b><span>caps flipped both ways</span></div></div>
         <div class="uc-cmp-prev" id="p-inverse"></div>
         <div class="uc-cmp-use">Fixing caps lock</div>
         <button class="uc-cmp-copy" type="button" data-op="inverse">Copy</button>
