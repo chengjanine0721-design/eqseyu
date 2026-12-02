@@ -20,6 +20,12 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://eqseyu.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://eqseyu.com/tools/"},{"@type":"ListItem","position":3,"name":"Google Meta Counter","item":"https://eqseyu.com/tool/google-meta-counter/"}]}
 </script>
 <style>
+/* one continuous white canvas. the alternating grey bands that separate
+   sections elsewhere on the site read as hard cuts between modules here, so
+   they are switched off on this page only. every card, note, faq row and table
+   already carries its own border, so nothing loses its edge. the hero keeps its
+   purple gradient. */
+section.block.alt{background:transparent}
 .serp{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px 26px;font-family:Arial,sans-serif}
 .serp .site{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .serp .favicon{width:28px;height:28px;border-radius:50%;background:#f1f3f4;display:flex;align-items:center;justify-content:center;font-size:13px;color:#5f6368;flex:0 0 28px}
