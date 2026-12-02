@@ -193,6 +193,26 @@
    otherwise add 10px on top of the shared 56px section spacing */
 .wrap.prose details.faq:last-child{margin-bottom:0}
 
+/* ---- related tools: icon + title + description + Explore Tool link ---- */
+.rt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 40px}
+.rt{display:flex;flex-direction:column;color:inherit;text-align:center}
+.rt:hover{color:inherit}
+.rt-ico{display:flex;align-items:center;justify-content:center;height:32px;margin-bottom:19px;color:var(--primary)}
+.rt-ico svg{width:32px;height:32px;display:block;transition:transform .18s}
+.rt:hover .rt-ico svg{transform:translateY(-2px)}
+.rt h3{font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.35}
+.rt p{margin-top:9px;font-size:14.5px;line-height:1.62;color:#5b6070}
+.rt-link{display:inline-flex;align-items:center;gap:7px;align-self:center;margin-top:auto;padding-top:14px;font-size:13.5px;font-weight:600;color:#3f4557}
+.rt-link .arw{display:inline-block;transition:transform .18s}
+.rt:hover .rt-link{color:var(--primary)}
+.rt:hover .rt-link .arw{transform:translateX(3px)}
+@media(max-width:900px){
+  .rt-grid{grid-template-columns:1fr;gap:34px}
+  .rt{text-align:left}
+  .rt-ico{justify-content:flex-start;height:28px;margin-bottom:15px}
+  .rt-link{align-self:flex-start;margin-top:0}
+}
+
 /* no breadcrumb here: keep only an H1-font-height gap above the title */
 .page-hero{padding-top:clamp(26px,4vw,38px)}
 </style>
@@ -510,10 +530,31 @@
 <section class="block" style="padding:0 0 56px">
   <div class="wrap">
     <div class="sec-head"><h2 style="font-size:24px">Related tools</h2></div>
-    <div class="grid grid-3">
-      <div class="card"><div class="ico">🔡</div><h3><a href="/tool/lower-case-generator/" style="color:inherit">Lowercase Generator</a></h3><p>Convert text to lowercase, camelCase, snake_case and more.</p></div>
-      <div class="card"><div class="ico">✍️</div><h3><a href="/tool/character-counter/" style="color:inherit">Character Counter</a></h3><p>Check length limits before you post.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="#0f1419" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div><h3><a href="/tool/twitter-charactor-generator/" style="color:inherit">Twitter Character Counter</a></h3><p>Weighted 280 character counting for X posts.</p></div>
+    <div class="rt-grid">
+      <a class="rt" href="/tool/lower-case-generator/">
+        <span class="rt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.2 19.8 5.5 15.2 15.1 5.6a2.15 2.15 0 0 1 3.05 3.05L8.5 18.3 4.2 19.8Z"/><path d="m13.5 7.2 3.1 3.1"/>
+</svg></span>
+        <h3>Lowercase Generator</h3>
+        <p>Convert text to lowercase, Sentence case, camelCase and more.</p>
+        <span class="rt-link">Explore Tool <span class="arw" aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="rt" href="/tool/character-counter/">
+        <span class="rt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="3.1" y="3.1" width="17.8" height="17.8" rx="4.6"/><path d="M7.9 8.9h8.2M7.9 12.2h8.2M7.9 15.5h4.6"/>
+</svg></span>
+        <h3>Character Counter</h3>
+        <p>Get exact character, word, sentence, and paragraph counts from your text.</p>
+        <span class="rt-link">Explore Tool <span class="arw" aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="rt" href="/tool/text-compare/">
+        <span class="rt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 6h7M7.5 6v2M5.5 8h4M4 16h6.5M6 13.5l2.2 4.5 2.2-4.5M18.5 11h-5l2.5-2.5M13.5 11h5l-2.5 2.5"/>
+</svg></span>
+        <h3>Text Compare</h3>
+        <p>Compare two texts word by word and highlight the differences.</p>
+        <span class="rt-link">Explore Tool <span class="arw" aria-hidden="true">&rarr;</span></span>
+      </a>
     </div>
   </div>
 </section>
