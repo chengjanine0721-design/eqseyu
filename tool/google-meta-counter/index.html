@@ -26,6 +26,10 @@
    already carries its own border, so nothing loses its edge. the hero keeps its
    purple gradient. */
 section.block.alt{background:transparent}
+/* the breadcrumb is gone from this hero, so the default 60px top padding reads
+   as an empty band. shrink it to exactly one h1 line, using the same clamp as
+   the heading so the gap tracks its size at every width. */
+.page-hero{padding-top:clamp(26px,4vw,38px)}
 /* trust badges under the hero lead. the reference used green, this uses the
    site's primary family: a pale fill, a deeper ink for the label and a hairline
    border, so they sit inside the purple gradient instead of fighting it. */
@@ -309,7 +313,6 @@ section.block.alt{background:transparent}
 
 <section class="page-hero">
   <div class="wrap">
-          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Google Meta Counter</span></nav>
 <h1>Google Meta Counter</h1>
     <p>Check your title tag and meta description against Google limits, count characters and pixels, and preview the snippet as searchers see it.</p>
     <ul class="hero-badges">
