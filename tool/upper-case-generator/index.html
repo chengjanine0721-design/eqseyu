@@ -19,6 +19,109 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://eqseyu.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://eqseyu.com/tools/"},{"@type":"ListItem","position":3,"name":"Uppercase Generator","item":"https://eqseyu.com/tool/upper-case-generator/"}]}
 </script>
+<style>
+/* ===== hero detail line ===== */
+.uc-hero-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:16px}
+.uc-hero-meta span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:600;color:#4a5060}
+.uc-hero-meta span svg{width:13px;height:13px;color:var(--primary);display:block}
+.uc-hero-meta em{font-style:normal;font-size:12.5px;color:var(--muted)}
+
+/* ===== tool zone: input + style picker on the left, live result on the right ===== */
+.uc-tool{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:20px;align-items:stretch}
+.uc-pane{display:flex;flex-direction:column;padding:20px 20px 18px}
+.uc-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;min-height:24px}
+.uc-bar h2{font-size:16px;font-weight:700;margin:0;letter-spacing:-.01em}
+.uc-counts{display:flex;gap:12px;font-size:12px;color:var(--muted);white-space:nowrap}
+.uc-counts b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+
+#input{min-height:158px;font-size:15px;line-height:1.62}
+.uc-tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.uc-tools button{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:#fff;
+  border-radius:8px;padding:6px 11px;font-family:inherit;font-size:12.5px;font-weight:600;
+  color:#4a5060;cursor:pointer;transition:.15s;
+}
+.uc-tools button:hover{border-color:var(--primary-border);color:var(--primary)}
+.uc-tools button svg{width:13px;height:13px;display:block}
+
+.uc-pick{margin-top:auto;padding-top:16px}
+.uc-pick-h{display:flex;align-items:baseline;gap:9px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a90a3;margin-bottom:10px}
+.uc-pick-h span{font-weight:400;letter-spacing:0;text-transform:none;font-size:12px;color:var(--muted)}
+.uc-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.uc-opt{
+  display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--border);
+  background:#fff;border-radius:10px;cursor:pointer;font-family:inherit;text-align:left;transition:.15s;
+}
+.uc-opt:hover{border-color:var(--primary-border);background:#fbfbff}
+.uc-opt b{
+  flex:0 0 30px;width:30px;height:26px;border-radius:7px;background:#f3f4f8;color:#6b7185;
+  font-size:12.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;
+}
+.uc-opt span{font-size:12.5px;font-weight:600;color:#3c4148;line-height:1.25}
+.uc-opt.active{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 3px rgba(96,96,251,.09)}
+.uc-opt.active b{background:#fff;color:var(--primary)}
+.uc-opt.active span{color:var(--primary)}
+
+.uc-tag{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--primary);background:var(--primary-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.uc-result{
+  flex:1;min-height:158px;max-height:300px;overflow:auto;background:#f7f8fc;border:1px solid #eceef6;
+  border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.6;color:var(--ink);font-weight:500;
+  white-space:pre-wrap;overflow-wrap:break-word;
+}
+.uc-result:empty::before{content:"Your converted text appears here.";color:#a3a9bd;font-weight:400}
+.uc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.uc-stats div{background:#f7f8fc;border:1px solid #eef0f7;border-radius:10px;padding:8px 10px;text-align:center}
+.uc-stats b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.25}
+.uc-stats span{display:block;font-size:11px;color:var(--muted)}
+.uc-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.uc-actions .btn{flex:1 1 120px;padding:9px 12px;font-size:14px}
+.uc-actions .btn svg{width:15px;height:15px;flex:none;display:block}
+
+/* ===== six styles side by side ===== */
+.uc-cmp{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden}
+.uc-cmp-row{display:grid;grid-template-columns:170px minmax(0,1fr) 158px 74px;gap:18px;align-items:center;padding:14px 22px;border-top:1px solid var(--border)}
+.uc-cmp-row:first-child{border-top:none}
+.uc-cmp-head{background:#f8f9fc;padding:10px 22px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9298a8}
+.uc-cmp-name b{display:block;font-size:14px;font-weight:700;color:var(--ink);line-height:1.3}
+.uc-cmp-name b code{font-family:inherit}
+.uc-cmp-name span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.uc-cmp-prev{font-size:14.5px;color:#3c4148;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.uc-cmp-prev.is-empty{color:#a3a9bd}
+.uc-cmp-use{font-size:12.5px;color:#5b6070;line-height:1.45}
+.uc-cmp-copy{
+  justify-self:end;border:1px solid var(--border);background:#fff;border-radius:8px;padding:6px 10px;
+  font-family:inherit;font-size:12px;font-weight:600;color:#4a5060;cursor:pointer;transition:.15s;white-space:nowrap;
+}
+.uc-cmp-copy:hover{border-color:var(--primary);color:var(--primary)}
+.uc-cmp-copy.done{border-color:#16a34a;color:#15803d;background:#f2fbf5}
+
+@media(max-width:900px){
+  .uc-tool{grid-template-columns:1fr}
+  .uc-result{max-height:none}
+}
+@media(max-width:760px){
+  .uc-cmp-head{display:none}
+  .uc-cmp-row{grid-template-columns:1fr auto;gap:2px 14px;padding:14px 18px}
+  .uc-cmp-name{grid-column:1;grid-row:1}
+  .uc-cmp-use{display:none}
+  .uc-cmp-prev{grid-column:1/-1;grid-row:2;font-size:14px}
+  .uc-cmp-copy{grid-column:2;grid-row:1;align-self:center}
+}
+@media(max-width:560px){
+  .uc-opts{grid-template-columns:repeat(2,1fr)}
+  .uc-pane{padding:18px 16px 16px}
+  .uc-actions .btn{flex:1 1 100%}
+  .uc-cmp-prev{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* the pills stack into four rows on a phone, so drop their frames and let
+     the three claims sit on one or two text lines instead */
+  .uc-hero-meta{gap:2px 14px;margin-top:12px}
+  .uc-hero-meta span{background:none;border:0;padding:0;font-size:12px}
+  .uc-hero-meta span svg{width:12px;height:12px}
+  .uc-hero-meta em{width:100%;text-align:center;margin-top:4px}
+  .uc-pick-h{display:block;line-height:1.5}
+  .uc-pick-h span{display:block;margin-top:3px}
+}
+</style>
 </head>
 <body>
 
@@ -81,63 +184,109 @@
 
 <section class="page-hero">
   <div class="wrap">
-          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Uppercase Generator</span></nav>
-<h1>Uppercase Generator</h1>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Uppercase Generator</span></nav>
+    <h1>Uppercase Generator</h1>
     <p>Turn any text into UPPERCASE, Title Case, Sentence case, aLtErNaTiNg case or iNVERSE case, instantly, in your browser.</p>
+    <div class="uc-hero-meta">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free, no signup</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.4"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></svg>Text stays in your browser</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2v18M3.2 12h17.6"/></svg>Six case styles</span>
+      <em>Reviewed 2 December 2026</em>
+    </div>
   </div>
 </section>
 
 <div class="wrap" style="padding-bottom:36px">
-  <div class="tool-layout">
-    <div class="panel">
-      <h2>Input</h2>
-      <textarea id="input" class="tool-textarea" placeholder="Type or paste your text here…">hello world, this is a sample sentence for testing case conversion.</textarea>
-      <div class="btn-row">
-        <button class="btn btn-ghost btn-sm" id="clear">Clear</button>
-        <button class="btn btn-ghost btn-sm" id="paste">Paste</button>
-        <button class="btn btn-ghost btn-sm" id="swap">Use output as input</button>
+  <div class="uc-tool">
+    <div class="panel uc-pane">
+      <div class="uc-bar">
+        <h2>Your text</h2>
+        <div class="uc-counts"><span><b id="i-chars">0</b> chars</span><span><b id="i-words">0</b> words</span></div>
       </div>
-      <p style="font-size:13px;color:var(--muted);margin-top:12px"><span id="i-chars">0</span> characters · <span id="i-words">0</span> words</p>
+      <textarea id="input" class="tool-textarea" aria-label="Your text to convert" placeholder="Type or paste your text here…" spellcheck="false">hello world, this is a sample sentence for testing case conversion.</textarea>
+      <div class="uc-tools">
+        <button id="paste" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.6" y="3.4" width="6.8" height="3.4" rx="1.2"/><path d="M15.4 5.1h2.1A1.5 1.5 0 0 1 19 6.6v12.9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5V6.6a1.5 1.5 0 0 1 1.5-1.5h2.1"/></svg>Paste</button>
+        <button id="clear" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.6 7V5.2h4.8V7M6.4 7l.8 12.2h9.6L17.6 7"/></svg>Clear</button>
+        <button id="sample" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.6h16M4 12h11M4 17.4h7"/></svg>Sample text</button>
+      </div>
+
+      <div class="uc-pick">
+        <div class="uc-pick-h">Convert to <span>pick a style, the result updates as you type</span></div>
+        <div class="uc-opts" id="ops">
+          <button class="uc-opt active" type="button" data-op="upper" aria-pressed="true"><b>AA</b><span>UPPERCASE</span></button>
+          <button class="uc-opt" type="button" data-op="lower" aria-pressed="false"><b>aa</b><span>lowercase</span></button>
+          <button class="uc-opt" type="button" data-op="title" aria-pressed="false"><b>Aa</b><span>Title Case</span></button>
+          <button class="uc-opt" type="button" data-op="sentence" aria-pressed="false"><b>Ab</b><span>Sentence case</span></button>
+          <button class="uc-opt" type="button" data-op="alt" aria-pressed="false"><b>aA</b><span>aLtErNaTiNg</span></button>
+          <button class="uc-opt" type="button" data-op="inverse" aria-pressed="false"><b>aA</b><span>iNVERSE</span></button>
+        </div>
+      </div>
     </div>
 
-    <div class="panel">
-      <h2>Output</h2>
-      <div class="out-box" id="output">HELLO WORLD, THIS IS A SAMPLE SENTENCE FOR TESTING CASE CONVERSION.</div>
-      <div class="btn-row">
-        <button class="btn btn-primary btn-sm" id="copy">Copy result</button>
-        <button class="btn btn-ghost btn-sm" id="download">Download.txt</button>
+    <div class="panel uc-pane">
+      <div class="uc-bar">
+        <h2>Result</h2>
+        <span class="uc-tag" id="opTag">UPPERCASE</span>
       </div>
-      <p style="font-size:13px;color:var(--muted);margin-top:12px"><span id="o-chars">0</span> characters</p>
-    </div>
-  </div>
-
-  <div class="panel" style="margin-top:20px">
-    <h2>Conversion options</h2>
-    <div class="chip-row" id="ops">
-      <button class="chip active" data-op="upper">UPPERCASE</button>
-      <button class="chip" data-op="lower">lowercase</button>
-      <button class="chip" data-op="title">Title Case</button>
-      <button class="chip" data-op="sentence">Sentence case</button>
-      <button class="chip" data-op="alt">aLtErNaTiNg cAsE</button>
-      <button class="chip" data-op="inverse">iNVERSE cASE</button>
+      <div class="uc-result" id="output" aria-live="polite"></div>
+      <div class="uc-stats">
+        <div><b id="o-chars">0</b><span>characters</span></div>
+        <div><b id="o-words">0</b><span>words</span></div>
+        <div><b id="o-lines">0</b><span>lines</span></div>
+      </div>
+      <div class="uc-actions">
+        <button class="btn btn-primary" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.8" y="8.8" width="10.6" height="10.6" rx="2.2"/><path d="M5.6 15.2V5.6a2 2 0 0 1 2-2h6.6"/></svg><span>Copy result</span></button>
+        <button class="btn btn-ghost" id="download" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11.4l4 3.8 4-3.8M5 19.2h14"/></svg><span>Download .txt</span></button>
+      </div>
     </div>
   </div>
 </div>
 
-<section class="block alt" style="padding:56px 0">
+<section class="block" style="padding:0 0 56px">
   <div class="wrap">
-    <div class="sec-head" style="margin-bottom:26px"><h2 style="font-size:24px">Case styles at a glance</h2></div>
-    <table class="data-table">
-      <thead><tr><th>Style</th><th>Example</th><th>Typical use</th></tr></thead>
-      <tbody>
-        <tr><td>UPPERCASE</td><td>THE QUICK BROWN FOX</td><td>Headlines, labels, emphasis, legal notices</td></tr>
-        <tr><td>lowercase</td><td>the quick brown fox</td><td>Tags, handles, stylised branding</td></tr>
-        <tr><td>Title Case</td><td>The Quick Brown Fox</td><td>Article titles, headings, book names</td></tr>
-        <tr><td>Sentence case</td><td>The quick brown fox</td><td>Subtitles, UI copy, body text</td></tr>
-        <tr><td>aLtErNaTiNg cAsE</td><td>tHe QuIcK bRoWn FoX</td><td>Meme captions, playful social posts</td></tr>
-        <tr><td>iNVERSE cASE</td><td>THE QUICK BROWN FOX → the QUICK brown FOX</td><td>Swapping existing capitalisation</td></tr>
-      </tbody>
-    </table>
+    <div class="sec-head" style="max-width:720px;margin-bottom:26px">
+      <h2>All six styles, side by side</h2>
+      <p>Your own text, converted every way at once. Copy the one you need without switching modes.</p>
+    </div>
+    <div class="uc-cmp">
+      <div class="uc-cmp-row uc-cmp-head"><span>Style</span><span>Your text in this style</span><span>Typical use</span><span></span></div>
+      <div class="uc-cmp-row">
+        <div class="uc-cmp-name"><b>UPPERCASE</b><span>every letter capped</span></div>
+        <div class="uc-cmp-prev" id="p-upper"></div>
+        <div class="uc-cmp-use">Labels, banners</div>
+        <button class="uc-cmp-copy" type="button" data-op="upper">Copy</button>
+      </div>
+      <div class="uc-cmp-row">
+        <div class="uc-cmp-name"><b>lowercase</b><span>every letter small</span></div>
+        <div class="uc-cmp-prev" id="p-lower"></div>
+        <div class="uc-cmp-use">Handles, tags</div>
+        <button class="uc-cmp-copy" type="button" data-op="lower">Copy</button>
+      </div>
+      <div class="uc-cmp-row">
+        <div class="uc-cmp-name"><b>Title Case</b><span>major words capitalised</span></div>
+        <div class="uc-cmp-prev" id="p-title"></div>
+        <div class="uc-cmp-use">Headlines, titles</div>
+        <button class="uc-cmp-copy" type="button" data-op="title">Copy</button>
+      </div>
+      <div class="uc-cmp-row">
+        <div class="uc-cmp-name"><b>Sentence case</b><span>first word of each sentence</span></div>
+        <div class="uc-cmp-prev" id="p-sentence"></div>
+        <div class="uc-cmp-use">Body copy, UI text</div>
+        <button class="uc-cmp-copy" type="button" data-op="sentence">Copy</button>
+      </div>
+      <div class="uc-cmp-row">
+        <div class="uc-cmp-name"><b>aLtErNaTiNg cAsE</b><span>letters alternate</span></div>
+        <div class="uc-cmp-prev" id="p-alt"></div>
+        <div class="uc-cmp-use">Memes, social posts</div>
+        <button class="uc-cmp-copy" type="button" data-op="alt">Copy</button>
+      </div>
+      <div class="uc-cmp-row">
+        <div class="uc-cmp-name"><b>iNVERSE cASE</b><span>caps flipped both ways</span></div>
+        <div class="uc-cmp-prev" id="p-inverse"></div>
+        <div class="uc-cmp-use">Fixing caps lock</div>
+        <button class="uc-cmp-copy" type="button" data-op="inverse">Copy</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -145,9 +294,9 @@
   <div class="wrap prose">
     <h2>How to convert text to uppercase</h2>
     <ol>
-      <li>Paste or type your text in the <strong>Input</strong> box.</li>
-      <li>Click <strong>UPPERCASE</strong> (or any other case style) in the Conversion options row.</li>
-      <li>The result appears in the <strong>Output</strong> box immediately, click <strong>Copy result</strong> or download it as a.txt file.</li>
+      <li>Paste or type your text in the <strong>Your text</strong> box.</li>
+      <li>Pick a style under <strong>Convert to</strong>: UPPERCASE, lowercase, Title Case, Sentence case, alternating or inverse.</li>
+      <li>The result appears in the <strong>Result</strong> box immediately. Click <strong>Copy result</strong>, or download it as a .txt file.</li>
     </ol>
     <p>Everything happens locally: your text never leaves your browser, which is why this tool is safe for client copy, internal documents and anything else you'd rather not paste into a server side converter.</p>
 
@@ -169,18 +318,8 @@
     <details class="faq"><summary>Does converting to uppercase change the character count?</summary><div class="faq-body">No. Case conversion never adds or removes characters, only the letter case changes.</div></details>
     <details class="faq"><summary>Can I convert back to lowercase?</summary><div class="faq-body">Yes, click the <em>lowercase</em> option, or use our dedicated <a href="/tool/lower-case-generator/">lowercase generator</a>.</div></details>
     <details class="faq"><summary>Does it handle non English letters?</summary><div class="faq-body">Yes. Accented characters (é, ö, ñ), Greek and Cyrillic text convert correctly using the browser's built in Unicode case mapping.</div></details>
-    <details class="faq"><summary>Can I download the result?</summary><div class="faq-body">Yes, click <em>Download.txt</em> to save the converted text as a plain text file.</div></details>
+    <details class="faq"><summary>Can I download the result?</summary><div class="faq-body">Yes, click <em>Download .txt</em> to save the converted text as a plain text file.</div></details>
     <details class="faq"><summary>Is there a length limit?</summary><div class="faq-body">No practical limit. Text tens of thousands of characters long converts instantly.</div></details>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <div class="sec-head"><h2>Case questions</h2><p>Two things readers ask most.</p></div>
-    <div class="grid grid-3">
-      <div class="card"><h3>Does changing case change my character count?</h3><p>No. Uppercasing or lowercasing keeps the same number of characters, so a 280 character post stays at 280.</p></div>
-      <div class="card"><h3>When should I avoid all caps?</h3><p>Long passages in caps slow readers down. Keep uppercase for short labels and one or two words of emphasis.</p></div>
-    </div>
   </div>
 </section>
 
@@ -244,73 +383,181 @@
 
 <script>
 (function(){
-  var $=function(id){return document.getElementById(id)};
-  var SMALL=new Set("a an and as at but by for from in into nor of on onto or over per so the to up via vs with".split(" "));
+  var $ = function(id){ return document.getElementById(id); };
+  var OPNAME = { upper:'UPPERCASE', lower:'lowercase', title:'Title Case', sentence:'Sentence case', alt:'aLtErNaTiNg cAsE', inverse:'iNVERSE cASE' };
+  var SAMPLE = "hello world, this is a sample sentence for testing case conversion.";
+
+  /* words that stay lowercase inside a title, unless they open or close it */
+  var SMALL = new Set("a an and as at but by for from in into nor of on onto or over per so the to up via vs with yet".split(" "));
+
+  function cap(w){ return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }
+
   function toTitle(s){
-    var words=s.toLowerCase().split(/(\s+)/);
-    var real=words.filter(function(w){return w.trim()});
-    return words.map(function(w){
-      if(!w.trim())return w;
-      var bare=w.replace(/[^\w'’-]+$/,'');
-      var isFirst=real.indexOf(w)===0;
-      var isLast=real.indexOf(w)===real.length-1;
-      if(SMALL.has(bare)&&!isFirst&&!isLast)return w;
-      return w.charAt(0).toUpperCase()+w.slice(1);
+    /* split on whitespace but keep it, so line breaks survive the round trip */
+    var chunks = s.split(/(\s+)/);
+    var wordIdx = [], first, last;
+    chunks.forEach(function(c, i){ if (c.trim()) wordIdx.push(i); });
+    if (!wordIdx.length) return s;
+    first = wordIdx[0];
+    last = wordIdx[wordIdx.length - 1];
+
+    return chunks.map(function(chunk, ci){
+      if (!chunk.trim()) return chunk;
+      var segs = chunk.match(/[A-Za-z\u00C0-\u024F]+(?:['’][A-Za-z\u00C0-\u024F]+)?/g) || [];
+      var segI = -1;
+      return chunk.replace(/[A-Za-z\u00C0-\u024F]+(?:['’][A-Za-z\u00C0-\u024F]+)?/g, function(seg){
+        segI++;
+        var opening = (ci === first && segI === 0);
+        var closing = (ci === last && segI === segs.length - 1);
+        if (opening || closing) return cap(seg);
+        /* leave acronyms (API, USA) and camelCase brands (iPhone) as typed */
+        if (seg.length > 1 && (seg === seg.toUpperCase() || /[a-z][A-Z]/.test(seg))) return seg;
+        if (SMALL.has(seg.toLowerCase())) return seg.toLowerCase();
+        return cap(seg);
+      });
     }).join('');
   }
+
   function toSentence(s){
-    var out=s.toLowerCase();
-    out=out.replace(/(^\s*|[.!?…]\s+|\n\s*)([a-z])/g,function(m,p,c){return p+c.toUpperCase()});
-    out=out.replace(/\bi\b/g,'I');
+    var out = s.toLowerCase();
+    out = out.replace(/(^\s*|[.!?…:]\s+|\n\s*)([a-z\u00E0-\u024F])/g, function(m, p, c){ return p + c.toUpperCase(); });
+    out = out.replace(/\bi\b/g, 'I').replace(/\bi('|’)(m|ve|ll|d)\b/g, function(m){ return 'I' + m.slice(1); });
     return out;
   }
+
   function toAlt(s){
-    var i=0;
-    return s.replace(/[a-zA-Z]/g,function(c){var r=(i++%2===0)?c.toLowerCase():c.toUpperCase();return r});
+    var i = 0;
+    return s.replace(/[a-zA-Z\u00C0-\u024F]/g, function(c){
+      return (i++ % 2 === 0) ? c.toLowerCase() : c.toUpperCase();
+    });
   }
+
   function toInverse(s){
-    return s.replace(/[a-zA-Z]/g,function(c){return c===c.toUpperCase()?c.toLowerCase():c.toUpperCase()});
+    return s.replace(/[a-zA-Z\u00C0-\u024F]/g, function(c){
+      return c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase();
+    });
   }
-  function transform(op){
-    var v=$('input').value;
-    switch(op){
-      case 'upper':return v.toUpperCase();
-      case 'lower':return v.toLowerCase();
-      case 'title':return toTitle(v);
-      case 'sentence':return toSentence(v);
-      case 'alt':return toAlt(v);
-      case 'inverse':return toInverse(v);
-      default:return v;
+
+  function transform(op, v){
+    switch (op) {
+      case 'upper':    return v.toUpperCase();
+      case 'lower':    return v.toLowerCase();
+      case 'title':    return toTitle(v);
+      case 'sentence': return toSentence(v);
+      case 'alt':      return toAlt(v);
+      case 'inverse':  return toInverse(v);
+      default:         return v;
     }
   }
-  var curOp='upper';
+
+  var curOp = 'upper';
+  var cmps = document.querySelectorAll('.uc-cmp-prev');
+
+  function countWords(t){ return t.trim() ? t.trim().split(/\s+/).length : 0; }
+
   function run(){
-    var out=transform(curOp);
-    $('output').textContent=out;
-    var t=$('input').value;
-    $('i-chars').textContent=t.length.toLocaleString();
-    $('i-words').textContent=t.trim()?t.trim().split(/\s+/).length.toLocaleString():'0';
-    $('o-chars').textContent=out.length.toLocaleString();
+    var v = $('input').value;
+    var out = transform(curOp, v);
+
+    $('output').textContent = out;
+    $('opTag').textContent = OPNAME[curOp];
+    $('i-chars').textContent = v.length.toLocaleString();
+    $('i-words').textContent = countWords(v).toLocaleString();
+    $('o-chars').textContent = out.length.toLocaleString();
+    $('o-words').textContent = countWords(out).toLocaleString();
+    $('o-lines').textContent = (v ? out.split('\n').length : 0).toLocaleString();
+
+    for (var i = 0; i < cmps.length; i++) {
+      var op = cmps[i].id.replace('p-', '');
+      var t = transform(op, v);
+      cmps[i].textContent = t;
+      cmps[i].classList.toggle('is-empty', !t.trim());
+    }
   }
-  document.querySelectorAll('#ops .chip').forEach(function(b){
-    b.onclick=function(){
-      document.querySelectorAll('#ops .chip').forEach(function(x){x.classList.remove('active')});
+
+  document.querySelectorAll('#ops .uc-opt').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#ops .uc-opt').forEach(function(x){
+        x.classList.remove('active');
+        x.setAttribute('aria-pressed', 'false');
+      });
       b.classList.add('active');
-      curOp=b.dataset.op;
+      b.setAttribute('aria-pressed', 'true');
+      curOp = b.dataset.op;
       run();
-    };
+    });
   });
-  $('input').addEventListener('input',run);
-  $('clear').onclick=function(){$('input').value='';run();$('input').focus()};
-  $('paste').onclick=function(){var b=this;navigator.clipboard.readText().then(function(t){$('input').value=t;run()}).catch(function(){b.textContent='Use Ctrl+V';setTimeout(function(){b.textContent='Paste'},1800)})};
-  $('swap').onclick=function(){$('input').value=$('output').textContent;run()};
-  $('copy').onclick=function(){var b=this;navigator.clipboard.writeText($('output').textContent).then(function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy result'},1500)})};
-  $('download').onclick=function(){
-    var blob=new Blob([$('output').textContent],{type:'text/plain;charset=utf-8'});
-    var a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);a.download='uppercase-text.txt';a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-  };
+
+  $('input').addEventListener('input', run);
+
+  $('clear').addEventListener('click', function(){
+    $('input').value = '';
+    run();
+    $('input').focus();
+  });
+
+  $('sample').addEventListener('click', function(){
+    $('input').value = SAMPLE;
+    run();
+  });
+
+  $('paste').addEventListener('click', function(){
+    var b = this, label = b.querySelector('span') || b;
+    navigator.clipboard.readText().then(function(t){
+      $('input').value = t;
+      run();
+    }).catch(function(){
+      b.lastChild.textContent = 'Press Ctrl+V';
+      setTimeout(function(){ b.lastChild.textContent = 'Paste'; }, 1800);
+    });
+  });
+
+  function flash(btn, okText, idleText){
+    btn.textContent = okText;
+    btn.classList.add('done');
+    setTimeout(function(){ btn.textContent = idleText; btn.classList.remove('done'); }, 1400);
+  }
+
+  function copyText(text, done){
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function(){ done(); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+
+  $('copy').addEventListener('click', function(){
+    var b = this, span = b.querySelector('span');
+    copyText($('output').textContent, function(){
+      span.textContent = 'Copied!';
+      setTimeout(function(){ span.textContent = 'Copy result'; }, 1500);
+    });
+  });
+
+  document.querySelectorAll('.uc-cmp-copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var op = b.dataset.op;
+      copyText(transform(op, $('input').value), function(){ flash(b, 'Copied', 'Copy'); });
+    });
+  });
+
+  $('download').addEventListener('click', function(){
+    var blob = new Blob([$('output').textContent], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'uppercase-text.txt';
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+
   run();
 })();
 </script>
