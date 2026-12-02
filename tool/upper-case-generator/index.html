@@ -154,6 +154,39 @@
   /* single column: let all three hints take their natural width again */
   .howto-item p{max-width:none}
 }
+
+/* ---- hero trust badges ---- */
+.uc-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.uc-trust span{
+  display:inline-flex;align-items:center;gap:6px;background:var(--primary-soft);
+  color:var(--primary);border:1px solid var(--primary-border);border-radius:999px;
+  padding:6px 14px;font-size:12.5px;font-weight:600;
+}
+.uc-trust .check{font-size:13px;line-height:1}
+
+/* ---- when to use: 2x2 cards ---- */
+.uc-usecases{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.uc-usecase{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px;box-shadow:var(--shadow)}
+.uc-usecase .ico{width:34px;height:34px;border-radius:9px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.uc-usecase .ico svg{width:19px;height:19px;display:block}
+.uc-usecase h3{font-size:15.5px;font-weight:700;margin:0 0 5px;color:var(--ink)}
+.uc-usecase .sample{display:block;font-size:16px;font-weight:800;letter-spacing:.01em;color:var(--ink);margin:0 0 8px}
+.uc-usecase p{font-size:13.5px;color:var(--muted);line-height:1.6;margin:0}
+@media(max-width:760px){.uc-usecases{grid-template-columns:1fr}}
+
+/* ---- what to check: numbered checklist ---- */
+.uc-checks{max-width:900px;margin:0 auto}
+.uc-check{display:grid;grid-template-columns:32px 1fr;gap:14px;padding:20px 0;border-top:1px solid var(--border)}
+.uc-check:first-child{border-top:0}
+.uc-check .ico{width:30px;height:30px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.uc-check .ico svg{width:16px;height:16px;display:block}
+.uc-check h3{font-size:16px;font-weight:700;margin:0 0 7px;color:var(--ink)}
+.uc-check p{font-size:14px;color:#3c4148;line-height:1.65;margin:0}
+.uc-check .eg{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px}
+.uc-check .eg .from,.uc-check .eg .to{padding:3px 9px;border-radius:6px;font-weight:600}
+.uc-check .eg .from{background:#f3f4f8;color:#5b6070}
+.uc-check .eg .arrow{color:var(--muted)}
+.uc-check .eg .to{background:#fff0e8;color:#c2410c}
 </style>
 </head>
 <body>
@@ -220,6 +253,11 @@
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools/">Tools</a><span class="sep">/</span><span aria-current="page">Uppercase Generator</span></nav>
     <h1>Uppercase Generator</h1>
     <p>Turn any text into UPPERCASE, Title Case, Sentence case, aLtErNaTiNg case or iNVERSE case, instantly, in your browser.</p>
+    <div class="uc-trust">
+      <span><span class="check">&#10003;</span>100% free</span>
+      <span><span class="check">&#10003;</span>No sign-up</span>
+      <span><span class="check">&#10003;</span>Private: runs in your browser</span>
+    </div>
   </div>
 </section>
 
@@ -379,23 +417,79 @@
     </div>
   </div>
 
+  <div class="wrap" style="padding:56px 24px 0">
+    <div class="sec-head" style="margin-bottom:28px">
+      <h2>When to Use Uppercase Text</h2>
+      <p>Uppercase works best when short text needs a consistent, prominent format.</p>
+    </div>
+    <div class="uc-usecases">
+      <div class="uc-usecase">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V4M18 20V4M6 12h12"/></svg></div>
+        <h3>Headings and Labels</h3>
+        <b class="sample">NEW ARRIVALS</b>
+        <p>Format short headings, section labels, and banners for a consistent visual style.</p>
+      </div>
+      <div class="uc-usecase">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg></div>
+        <h3>Acronyms and Abbreviations</h3>
+        <b class="sample">API &bull; PDF &bull; NASA</b>
+        <p>Standardize abbreviations and initialisms when their uppercase form is required.</p>
+      </div>
+      <div class="uc-usecase">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2.2"/><path d="M9 4.5V3.2h6v1.3M9 11h6M9 15h4"/></svg></div>
+        <h3>Forms and Printed Labels</h3>
+        <b class="sample">FULL NAME</b>
+        <p>Prepare field labels, shipping details, and documents that require uppercase text.</p>
+      </div>
+      <div class="uc-usecase">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.6v5.2M12 16.2h.01"/></svg></div>
+        <h3>Short Alerts and Callouts</h3>
+        <b class="sample">ACTION REQUIRED</b>
+        <p>Make brief warnings, notices, and important messages stand out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap" style="padding-top:56px">
+    <div class="sec-head" style="margin-bottom:28px">
+      <h2>What to Check After Uppercase Conversion</h2>
+      <p>Review the converted text before copying, publishing, or using it elsewhere.</p>
+    </div>
+    <div class="uc-checks">
+      <div class="uc-check">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.4 12.2 2.4 2.4 4.8-5.2"/></svg></div>
+        <div><h3>1. Brand Names and Proper Nouns</h3>
+          <p>Names such as iPhone and YouTube may lose their original brand styling when converted to uppercase. Restore their official capitalization if needed.</p>
+          <div class="eg"><span class="from">iPhone</span><span class="arrow">&#8594;</span><span class="to">IPHONE</span></div>
+        </div>
+      </div>
+      <div class="uc-check">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 14.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14.5 9.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
+        <div><h3>2. Case-Sensitive Identifiers</h3>
+          <p>Avoid converting passwords, API keys, file paths, or identifiers when the receiving system requires their original letter case.</p>
+        </div>
+      </div>
+      <div class="uc-check">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7M7.5 6v2M5.5 8h4M4 16h6.5M6 13.5l2.2 4.5 2.2-4.5M18.5 11h-5l2.5-2.5M13.5 11h5l-2.5 2.5"/></svg></div>
+        <div><h3>3. Special Characters and Language Rules</h3>
+          <p>Some letters follow language-specific conversion rules. For example, German &szlig; may become SS, changing the character count.</p>
+          <div class="eg"><span class="from">stra&szlig;e</span><span class="arrow">&#8594;</span><span class="to">STRASSE</span></div>
+        </div>
+      </div>
+      <div class="uc-check">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 16h6"/></svg></div>
+        <div><h3>4. Character Count and Readability</h3>
+          <p>Check the final character count when working with a text limit. Use uppercase for short text and review longer passages for readability.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
   <div class="wrap prose" style="padding:56px 24px 0">
-    <p>Everything happens locally: your text never leaves your browser, which is why this tool is safe for client copy, internal documents and anything else you'd rather not paste into a server side converter.</p>
-
-    <h2>What "Title Case" actually does</h2>
-    <p>Title case capitalises the first letter of each significant word but leaves short articles, conjunctions and prepositions lowercase: <em>the</em>, <em>a</em>, <em>an</em>, <em>and</em>, <em>but</em>, <em>or</em>, <em>for</em>, <em>of</em>, <em>to</em>, <em>in</em>, <em>on</em>, <em>at</em>, <em>by</em>, <em>with</em>, <em>from</em>. The first and last words are always capitalised, and so is any word following a colon or dash.</p>
-
-    <h2>When uppercase hurts readability</h2>
-    <p>Long runs of ALL CAPS slow reading down because every letter occupies a uniform rectangular block, removing the word shape cues readers rely on. Best practice:</p>
-    <ul>
-      <li><strong>Keep uppercase phrases short</strong>, a few words at most, or a single headline.</li>
-      <li><strong>Never set a paragraph in caps</strong>. Screen readers may also spell out capitalised words letter by letter in some configurations.</li>
-      <li><strong>Use it for emphasis sparingly</strong>, one or two words, not whole sentences.</li>
-      <li><strong>Avoid it in URLs and email addresses</strong>: domains are case insensitive but people mistype capitals.</li>
-    </ul>
-
-    <div class="note"><strong>Writing to a character limit?</strong> Case changing doesn't alter the character count, a 280 character post stays 280. Check your limits with our <a href="/tool/twitter-charactor-generator/">Twitter character counter</a> or the <a href="/tool/character-counter/">character counter</a>.</div>
-
     <h2>Frequently asked questions</h2>
     <details class="faq"><summary>Does converting to uppercase change the character count?</summary><div class="faq-body">No. Case conversion never adds or removes characters, only the letter case changes.</div></details>
     <details class="faq"><summary>Can I convert back to lowercase?</summary><div class="faq-body">Yes, click the <em>lowercase</em> option, or use our dedicated <a href="/tool/lower-case-generator/">lowercase generator</a>.</div></details>
