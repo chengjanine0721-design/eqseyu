@@ -16,8 +16,8 @@
 <style>
 /* 全页统一白底：去掉区块之间的灰色切分（首屏 hero 的紫色渐变保留） */
 section.block.alt{background:transparent}
-/* 首屏不放面包屑，顶部留白只留一个 H1 字高 */
-.page-hero{padding-top:clamp(26px,4vw,38px)}
+/* 首屏不放面包屑，顶部留白只留一个 H1 字高（扣除行盒上方的空隙，视觉上约 38px） */
+.page-hero{padding-top:clamp(16px,2.2vw,22px)}
 /* ---- 首屏副文案下的三个信任标签（与 twitter-counter 同一套写法） ---- */
 .hero-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px;padding:0;list-style:none}
 .hero-badges li{
