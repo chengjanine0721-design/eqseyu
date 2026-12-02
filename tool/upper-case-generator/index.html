@@ -21,12 +21,9 @@
 </script>
 <style>
 
-/* the tool canvas runs wider than the reading column so both panels get room */
-.wrap.uc-stage{max-width:1216px}
-
 /* ===== case switcher: one full-width strip above both panels ===== */
 .uc-casebar{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:7px;margin-bottom:18px}
-.uc-case{display:flex;justify-content:center;gap:3px;flex-wrap:wrap}
+.uc-case{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
 .uc-pill{
   border:0;background:none;border-radius:9px;padding:9px 16px;font-family:inherit;font-size:13.5px;
   font-weight:600;color:#4a5060;cursor:pointer;transition:.15s;white-space:nowrap;
@@ -48,7 +45,7 @@
 .uc-phead p{font-size:12.5px;color:var(--muted);line-height:1.4;margin:1px 0 0}
 
 .uc-body{flex:1;display:flex;min-height:0}
-#input{flex:1;width:100%;min-height:214px;font-size:15px;line-height:1.62}
+#input{flex:1;width:100%;min-height:240px;font-size:15px;line-height:1.62}
 .uc-result{
   flex:1;background:#f7f8fc;border:1px solid #eceef6;border-radius:12px;padding:14px 16px;
   font-size:16px;line-height:1.6;color:var(--ink);font-weight:500;white-space:pre-wrap;
@@ -187,7 +184,7 @@
   </div>
 </section>
 
-<div class="wrap uc-stage" style="padding-bottom:36px">
+<div class="wrap" style="padding-bottom:36px">
   <div class="uc-casebar">
     <div class="uc-case" id="ops" role="group" aria-label="Choose a text case">
       <button class="uc-pill active" type="button" data-op="upper" aria-pressed="true">UPPERCASE</button>
@@ -242,7 +239,7 @@
 </div>
 
 <section class="block" style="padding:0 0 56px">
-  <div class="wrap uc-stage">
+  <div class="wrap">
     <div class="sec-head" style="max-width:720px;margin-bottom:26px">
       <h2>All seven styles, side by side</h2>
       <p>Your own text, converted every way at once. Copy the one you need without switching modes.</p>
