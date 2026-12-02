@@ -1,3 +1,7 @@
 # Character Counter moved under /tool/ — preserve indexed URL
 /character-counter  /tool/character-counter/  301
 /character-counter/  /tool/character-counter/  301
+
+# Twitter page slug typo fix (charactor -> character) — preserve indexed URL
+/tool/twitter-charactor-generator  /tool/twitter-character-generator/  301
+/tool/twitter-charactor-generator/  /tool/twitter-character-generator/  301
