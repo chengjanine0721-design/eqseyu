@@ -196,6 +196,17 @@
 @media(max-width:900px){
   .lc-use-grid{grid-template-columns:1fr}
 }
+
+/* ===== what to check after conversion ===== */
+.lc-chk .lc-use-top{align-items:center;margin-bottom:10px}
+.lc-chk .lc-use-ico .t{font-size:17px;letter-spacing:0}
+.lc-chk .lc-use-ico .t-glyph{font-size:26px;font-weight:700;line-height:1}
+.lc-chk-tip{
+  display:flex;align-items:flex-start;gap:9px;margin-top:14px;padding:10px 14px;
+  background:#f7f8fb;border:1px solid #eef0f5;border-radius:10px;
+  font-size:12.5px;color:#4a5060;line-height:1.5;
+}
+.lc-chk-tip svg{width:15px;height:15px;flex:0 0 15px;color:var(--primary);margin-top:1px}
 </style>
 </head>
 <body>
@@ -518,6 +529,69 @@
     </div>
   </div>
 
+  <div class="wrap" style="padding:56px 24px 0">
+    <div class="lc-use-head">
+      <h2>What to Check After Lowercase Conversion</h2>
+    </div>
+    <div class="lc-use-grid">
+      <div class="lc-use-card lc-chk">
+        <div class="lc-use-top">
+          <div class="lc-use-ico"><span class="t">Aa</span></div>
+          <div><h3>Brand Names and Proper Nouns</h3></div>
+        </div>
+        <p>Brand, product, and place names may lose their original capitalization after conversion.</p>
+        <div class="lc-use-ba">
+          <div class="lc-use-box lc-use-before"><b>Before</b><span>iPhone · YouTube · London</span></div>
+          <span class="lc-use-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19.5 12l-6 5.5"/></svg></span>
+          <div class="lc-use-box lc-use-after"><b>After</b><span>iphone · youtube · london</span></div>
+        </div>
+        <div class="lc-chk-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M8.3 12.3l2.6 2.6 4.7-5.1"/></svg><span>Check official spelling before publishing.</span></div>
+      </div>
+
+      <div class="lc-use-card lc-chk">
+        <div class="lc-use-top">
+          <div class="lc-use-ico"><span class="t">ABC</span></div>
+          <div><h3>Acronyms and Abbreviations</h3></div>
+        </div>
+        <p>Common abbreviations and technical terms also become lowercase.</p>
+        <div class="lc-use-ba">
+          <div class="lc-use-box lc-use-before"><b>Before</b><span>SEO · API · HTML</span></div>
+          <span class="lc-use-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19.5 12l-6 5.5"/></svg></span>
+          <div class="lc-use-box lc-use-after"><b>After</b><span>seo · api · html</span></div>
+        </div>
+        <div class="lc-chk-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M8.3 12.3l2.6 2.6 4.7-5.1"/></svg><span>Restore uppercase letters where standard formatting requires them.</span></div>
+      </div>
+
+      <div class="lc-use-card lc-chk">
+        <div class="lc-use-top">
+          <div class="lc-use-ico"><span class="t t-glyph">¶</span></div>
+          <div><h3>Sentence Beginnings</h3></div>
+        </div>
+        <p>Lowercase conversion removes capital letters at the beginning of sentences, which may affect readability.</p>
+        <div class="lc-use-ba">
+          <div class="lc-use-box lc-use-before"><b>Before</b><span>Please send the report.</span></div>
+          <span class="lc-use-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19.5 12l-6 5.5"/></svg></span>
+          <div class="lc-use-box lc-use-after"><b>After</b><span>please send the report.</span></div>
+        </div>
+        <div class="lc-chk-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M8.3 12.3l2.6 2.6 4.7-5.1"/></svg><span>Use Sentence case when preparing standard paragraphs or formal documents.</span></div>
+      </div>
+
+      <div class="lc-use-card lc-chk">
+        <div class="lc-use-top">
+          <div class="lc-use-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 5.4 5.8v5.6c0 4 2.8 7.4 6.6 8.6 3.8-1.2 6.6-4.6 6.6-8.6V5.8L12 3.2z"/><path d="M9 12.1l2.2 2.2 4-4.3"/></svg></div>
+          <div><h3>Case-Sensitive Identifiers</h3></div>
+        </div>
+        <p>Passwords, API keys, tokens, file paths, and IDs may distinguish uppercase from lowercase letters.</p>
+        <div class="lc-use-ba">
+          <div class="lc-use-box lc-use-before"><b>Before</b><span>FileName_A1</span></div>
+          <span class="lc-use-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19.5 12l-6 5.5"/></svg></span>
+          <div class="lc-use-box lc-use-after"><b>After</b><span>filename_a1</span></div>
+        </div>
+        <div class="lc-chk-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M8.3 12.3l2.6 2.6 4.7-5.1"/></svg><span>Keep original values unless the target system requires lowercase formatting.</span></div>
+      </div>
+    </div>
+  </div>
+
   <div class="wrap prose" style="padding:56px 24px 0">
     <h2>Frequently asked questions</h2>
     <details class="faq"><summary>Does lowercase conversion change the character count?</summary><div class="faq-body">No. Only letter case changes. Length stays identical.</div></details>
@@ -525,16 +599,6 @@
     <details class="faq"><summary>Why does my camelCase output lose punctuation?</summary><div class="faq-body">camelCase, snake_case and kebab case are identifier styles, so punctuation and extra spaces are collapsed into word boundaries, that's what makes the result usable as a variable, column name or URL slug.</div></details>
     <details class="faq"><summary>Does it work with Turkish or German characters?</summary><div class="faq-body">Yes, it uses the browser's Unicode case mapping. Note that Turkish dotted/dotless i follows standard Unicode rules, not Turkish locale rules.</div></details>
     <details class="faq"><summary>Is there a length limit?</summary><div class="faq-body">No practical limit, tens of thousands of characters convert instantly.</div></details>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <div class="sec-head"><h2>Case questions</h2><p>Two things readers ask most.</p></div>
-    <div class="grid grid-3">
-      <div class="card"><h3>What is camel case used for?</h3><p>Variable and function names in JavaScript, Java and Swift, where the first word stays lower and each later word is capitalized.</p></div>
-      <div class="card"><h3>Do accents and other scripts convert correctly?</h3><p>Yes. Accented letters keep their case mapping and scripts without case pass through unchanged.</p></div>
-    </div>
   </div>
 </section>
 
