@@ -30,6 +30,10 @@ section.block.alt{background:transparent}
    as an empty band. shrink it to exactly one h1 line, using the same clamp as
    the heading so the gap tracks its size at every width. */
 .page-hero{padding-top:clamp(26px,4vw,38px);padding-bottom:30px}
+/* on phones the lead wraps to four lines and leaves a single word on the last
+   one; balancing the lines keeps the centred block even. the desktop break
+   already lands on the sentence boundary, so this only applies to narrow screens. */
+@media(max-width:520px){.page-hero p{text-wrap:balance}}
 /* trust badges under the hero lead. the reference used green, this uses the
    site's primary family: a pale fill, a deeper ink for the label and a hairline
    border, so they sit inside the purple gradient instead of fighting it. */
@@ -331,7 +335,7 @@ section.block.alt{background:transparent}
 <section class="page-hero">
   <div class="wrap">
 <h1>Google Meta Counter</h1>
-    <p>Check your title tag and meta description against Google limits, count characters and pixels, and preview the snippet as searchers see it.</p>
+    <p>Measure your title tag and meta description in characters and pixels. Preview how they may appear in Google Search.</p>
     <ul class="hero-badges">
       <li>&#10003; 100% free</li>
       <li>&#10003; No sign-up</li>
@@ -453,38 +457,32 @@ section.block.alt{background:transparent}
       <p class="gmc-lead">Google does not set fixed character limits for titles or descriptions. The figures below are the ranges most pages still fit inside. Desktop and mobile results cut at different pixel widths, so it is worth checking both before you publish.</p>
       <table class="gmc-guide gmc-guide-4">
         <thead>
-          <tr><th>Element</th><th>Characters</th><th>Pixel width</th><th>If you exceed it</th></tr>
+          <tr><th>Element</th><th>Characters</th><th>Pixel width</th><th>Possible display changes</th></tr>
         </thead>
         <tbody>
           <tr>
             <td>Title tag<span class="sub">desktop</span></td>
             <td class="rng"><b>50&ndash;60</b></td>
             <td class="px" data-l="Pixel width"><b>600</b><span>px</span></td>
-            <td data-l="If exceeded">Google cuts the headline and adds an ellipsis.</td>
+            <td data-l="Possible display changes">Google may cut the headline and add an ellipsis.</td>
           </tr>
           <tr>
             <td>Title tag<span class="sub">mobile</span></td>
             <td class="rng"><b>55&ndash;65</b></td>
             <td class="px" data-l="Pixel width"><b>740</b><span>px</span></td>
-            <td data-l="If exceeded">Truncated the same way, slightly later.</td>
+            <td data-l="Possible display changes">May be cut the same way, only slightly later.</td>
           </tr>
           <tr>
             <td>Meta description<span class="sub">desktop</span></td>
             <td class="rng"><b>150&ndash;160</b></td>
             <td class="px" data-l="Pixel width"><b>990</b><span>px</span></td>
-            <td data-l="If exceeded">Google cuts the snippet mid-sentence.</td>
+            <td data-l="Possible display changes">Google may cut the snippet mid-sentence.</td>
           </tr>
           <tr>
             <td>Meta description<span class="sub">mobile</span></td>
             <td class="rng"><b>120&ndash;130</b></td>
             <td class="px" data-l="Pixel width"><b>920</b><span>px</span></td>
-            <td data-l="If exceeded">Truncated earlier than on desktop.</td>
-          </tr>
-          <tr>
-            <td>Meta description<span class="sub">very short</span></td>
-            <td class="rng"><b>&lt;70</b></td>
-            <td class="px" data-l="Pixel width"><span class="na">no limit</span></td>
-            <td data-l="If exceeded">Google may rewrite the snippet from page content.</td>
+            <td data-l="Possible display changes">May be cut earlier than on desktop.</td>
           </tr>
         </tbody>
       </table>
