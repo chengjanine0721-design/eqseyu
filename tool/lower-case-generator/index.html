@@ -156,6 +156,46 @@
   .howto-grid{grid-template-columns:1fr;gap:22px;margin-bottom:26px}
   .howto-item p{max-width:none}
 }
+
+/* ===== when to use: four scenarios ===== */
+.lc-use-head{text-align:center;max-width:760px;margin:0 auto 34px}
+.lc-use-head h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em}
+.lc-use-head p{color:var(--muted);font-size:15.5px;margin-top:12px;line-height:1.6}
+.lc-use-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.lc-use-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow);padding:24px 24px 22px;
+}
+.lc-use-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.lc-use-ico{
+  width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:var(--primary-soft);
+  display:flex;align-items:center;justify-content:center;color:var(--primary);
+}
+.lc-use-ico svg{width:24px;height:24px}
+.lc-use-ico .t{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.lc-use-pill{
+  display:inline-flex;align-items:center;gap:6px;background:var(--primary-soft);color:var(--primary);
+  border:1px solid var(--primary-border);border-radius:999px;padding:3px 11px;
+  font-size:11.5px;font-weight:700;margin-bottom:8px;
+}
+.lc-use-pill svg{width:12px;height:12px}
+.lc-use-card h3{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.lc-use-card>p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:6px}
+.lc-use-ba{display:flex;align-items:stretch;gap:12px;margin-top:16px}
+.lc-use-box{flex:1;border-radius:10px;padding:10px 14px;min-width:0}
+.lc-use-box b{display:block;font-size:11px;font-weight:700;letter-spacing:.02em;margin-bottom:3px}
+.lc-use-box span{display:block;font-size:13px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.lc-use-before{background:#f6f7f9;border:1px solid var(--border)}
+.lc-use-before b{color:var(--muted)}
+.lc-use-before span{color:#3c4148;font-weight:500}
+.lc-use-after{background:var(--primary-soft);border:1px solid var(--primary-border)}
+.lc-use-after b{color:var(--primary)}
+.lc-use-after span{color:var(--primary);font-weight:700}
+.lc-use-arrow{align-self:center;color:var(--muted);flex:0 0 auto;display:flex}
+.lc-use-arrow svg{width:18px;height:18px}
+@media(max-width:900px){
+  .lc-use-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -405,22 +445,79 @@
     </div>
   </div>
 
+  <div class="wrap" style="padding:56px 24px 0">
+    <div class="lc-use-head">
+      <h2>When to Use a Lowercase Generator</h2>
+      <p>Convert text to lowercase to fix capitalization issues, standardize data, and maintain consistent formatting across different tasks.</p>
+    </div>
+    <div class="lc-use-grid">
+      <div class="lc-use-card">
+        <div class="lc-use-top">
+          <div class="lc-use-ico"><span class="t">Aa</span></div>
+          <div>
+            <span class="lc-use-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg>Writers &amp; Students</span>
+            <h3>Fix Accidental All-Caps Text</h3>
+          </div>
+        </div>
+        <p>Convert text typed with Caps Lock on without retyping the entire passage.</p>
+        <div class="lc-use-ba">
+          <div class="lc-use-box lc-use-before"><b>Before</b><span>PLEASE REVIEW THE DOCUMENT</span></div>
+          <span class="lc-use-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19.5 12l-6 5.5"/></svg></span>
+          <div class="lc-use-box lc-use-after"><b>After</b><span>please review the document</span></div>
+        </div>
+      </div>
+
+      <div class="lc-use-card">
+        <div class="lc-use-top">
+          <div class="lc-use-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5.5"/><path d="M4.5 12v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V12"/></svg></div>
+          <div>
+            <span class="lc-use-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg>SEO Specialists &amp; Data Teams</span>
+            <h3>Standardize Keywords and Lists</h3>
+          </div>
+        </div>
+        <p>Unify capitalization in keywords, tags, and imported text before comparing entries or checking for duplicates.</p>
+        <div class="lc-use-ba">
+          <div class="lc-use-box lc-use-before"><b>Before</b><span>SEO Tips, Seo Tips, SEO TIPS</span></div>
+          <span class="lc-use-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19.5 12l-6 5.5"/></svg></span>
+          <div class="lc-use-box lc-use-after"><b>After</b><span>seo tips, seo tips, seo tips</span></div>
+        </div>
+      </div>
+
+      <div class="lc-use-card">
+        <div class="lc-use-top">
+          <div class="lc-use-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6a8.5 8.5 0 0 1-8.7 8.3 9.2 9.2 0 0 1-3.3-.6L4 20.4l1.1-4a8 8 0 0 1-1.6-4.8A8.5 8.5 0 0 1 12.3 3.2 8.5 8.5 0 0 1 21 11.6z"/><circle cx="8.7" cy="11.6" r=".9" fill="currentColor" stroke="none"/><circle cx="12.4" cy="11.6" r=".9" fill="currentColor" stroke="none"/><circle cx="16.1" cy="11.6" r=".9" fill="currentColor" stroke="none"/></svg></div>
+          <div>
+            <span class="lc-use-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg>Social Media &amp; Content Teams</span>
+            <h3>Maintain a Consistent Brand Style</h3>
+          </div>
+        </div>
+        <p>Apply a uniform lowercase style to social media captions, hashtags, headlines, and short-form content.</p>
+        <div class="lc-use-ba">
+          <div class="lc-use-box lc-use-before"><b>Before</b><span>New Collection Is Here</span></div>
+          <span class="lc-use-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19.5 12l-6 5.5"/></svg></span>
+          <div class="lc-use-box lc-use-after"><b>After</b><span>new collection is here</span></div>
+        </div>
+      </div>
+
+      <div class="lc-use-card">
+        <div class="lc-use-top">
+          <div class="lc-use-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7.5 4 12l4.5 4.5"/><path d="M15.5 7.5 20 12l-4.5 4.5"/><path d="M13.2 5.5l-2.4 13"/></svg></div>
+          <div>
+            <span class="lc-use-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg>Developers &amp; Website Managers</span>
+            <h3>Standardize File Names and Labels</h3>
+          </div>
+        </div>
+        <p>Convert mixed-case file names, labels, and text identifiers when a project requires lowercase formatting.</p>
+        <div class="lc-use-ba">
+          <div class="lc-use-box lc-use-before"><b>Before</b><span>ProductPage_V2</span></div>
+          <span class="lc-use-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19.5 12l-6 5.5"/></svg></span>
+          <div class="lc-use-box lc-use-after"><b>After</b><span>productpage_v2</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="wrap prose" style="padding:56px 24px 0">
-    <p>Nothing is uploaded. The conversion uses your browser's native Unicode case mapping, so accented characters (Ä → ä, İ → i̇) and non Latin scripts convert correctly.</p>
-
-    <h2>Which case should a URL slug use?</h2>
-    <p><strong>kebab case</strong> is the safest choice for URLs: lowercase letters, words joined by hyphens, no spaces. That's exactly the pattern this site uses (<code>/tool/lower case generator/</code>). Avoid camelCase in URLs, some servers treat capital letters inconsistently, and underscores in URLs can be misread as spaces when underlined in a link.</p>
-
-    <h2>camelCase vs snake_case vs kebab case</h2>
-    <table>
-      <tr><th>Convention</th><th>Best for</th><th>Watch out for</th></tr>
-      <tr><td>camelCase</td><td>JS/TS variables, React props, JSON keys</td><td>Not readable in long names. Poor fit for URLs</td></tr>
-      <tr><td>snake_case</td><td>Python, SQL, environment variables</td><td>Can look cramped in prose</td></tr>
-      <tr><td>kebab case</td><td>URLs, CSS classes, file names</td><td>Not valid in most programming languages as identifiers</td></tr>
-    </table>
-
-    <div class="note"><strong>Note:</strong> case conversion doesn't change length, so character limits stay the same. If you're writing to a limit, verify with the <a href="/tool/character-counter/">character counter</a>.</div>
-
     <h2>Frequently asked questions</h2>
     <details class="faq"><summary>Does lowercase conversion change the character count?</summary><div class="faq-body">No. Only letter case changes. Length stays identical.</div></details>
     <details class="faq"><summary>What's the difference between lowercase and Sentence case?</summary><div class="faq-body">lowercase makes every letter small. Sentence case keeps the first letter of each sentence (and the pronoun "I") capitalised while lowercasing everything else.</div></details>
