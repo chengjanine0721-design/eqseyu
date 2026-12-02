@@ -29,13 +29,11 @@ section.block.alt{background:transparent}
 /* trust badges under the hero lead. the reference used green, this uses the
    site's primary family: a pale fill, a deeper ink for the label and a hairline
    border, so they sit inside the purple gradient instead of fighting it. */
-.hero-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;margin-top:24px;padding:0;list-style:none}
-.hero-badges li{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;border:1px solid #ded9fa;border-radius:999px;background:#eeedff;color:#4a44d6;font-size:16px;font-weight:600;line-height:1.3}
-.hero-badges svg{flex:0 0 15px;width:15px;height:15px;margin-top:-1px}
-@media(max-width:520px){
-  .hero-badges{gap:12px;margin-top:20px}
-  .hero-badges li{font-size:14px;padding:5px 14px}
-  .hero-badges svg{flex-basis:14px;width:14px;height:14px}
+.hero-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px;padding:0;list-style:none}
+.hero-badges li{display:inline-flex;align-items:center;padding:6px 15px;border:1px solid #ded9fa;border-radius:999px;background:#eeedff;color:#4a44d6;font-size:13.5px;font-weight:600;line-height:1.5;white-space:nowrap}
+@media(max-width:430px){
+  .hero-badges{gap:8px;margin-top:16px}
+  .hero-badges li{font-size:13px;padding:5px 13px}
 }
 .serp{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px 26px;font-family:Arial,sans-serif}
 .serp .site{display:flex;align-items:center;gap:10px;margin-bottom:8px}
@@ -315,9 +313,9 @@ section.block.alt{background:transparent}
 <h1>Google Meta Counter</h1>
     <p>Check your title tag and meta description against Google search limits. Count characters and pixels, and see your snippet exactly the way searchers will see it.</p>
     <ul class="hero-badges">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 12.6 9.4 17.4 19.4 7.4"/></svg>100% free</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 12.6 9.4 17.4 19.4 7.4"/></svg>No sign-up</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 12.6 9.4 17.4 19.4 7.4"/></svg>Private: runs in your browser</li>
+      <li>&#10003; 100% free</li>
+      <li>&#10003; No sign-up</li>
+      <li>&#10003; Private: runs in your browser</li>
     </ul>
   </div>
 </section>
