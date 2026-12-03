@@ -235,6 +235,9 @@
   .rt-ico{justify-content:flex-start;height:28px;margin-bottom:15px}
   .rt-link{align-self:flex-start;margin-top:0}
 }
+
+/* FAQ questions are h3 so the page outline shows them under the FAQ h2; keep the summary look */
+details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter-spacing:inherit}
 </style>
 </head>
 <body>
@@ -624,12 +627,12 @@
       <h2>Frequently asked questions</h2>
     </div>
     <div class="lc-faq">
-    <details class="faq"><summary>Does lowercase conversion change the character count?</summary><div class="faq-body">Most text, including standard English letters, keeps the same character count. A few Unicode characters, such as İ, expand into more than one code point during conversion, which can add characters.</div></details>
-    <details class="faq"><summary>What's the difference between lowercase and Sentence case?</summary><div class="faq-body">Lowercase converts all letters to lowercase. Sentence case capitalizes the first letter of each sentence and the pronoun "I" while keeping other letters lowercase.</div></details>
-    <details class="faq"><summary>Does lowercase conversion preserve punctuation, numbers, and line breaks?</summary><div class="faq-body">Yes. Lowercase conversion changes letter case only, preserving punctuation, numbers, spaces, and line breaks.</div></details>
-    <details class="faq"><summary>Why does my CamelCase output lose punctuation?</summary><div class="faq-body">In camelCase mode, spaces and punctuation separate words. The converter removes those separators and capitalizes the first letter of each following word.</div></details>
-    <details class="faq"><summary>Does the lowercase generator support accented and non-English characters?</summary><div class="faq-body">Yes. Accented letters such as É convert to lowercase (é). Unicode case conversion also covers other scripts with letter case. Turkish dotted and dotless i follow standard Unicode rules rather than Turkish-specific rules.</div></details>
-    <details class="faq"><summary>Is there a length limit?</summary><div class="faq-body">There is no fixed character limit. Processing time depends on your browser and device.</div></details>
+    <details class="faq"><summary><h3>Does lowercase conversion change the character count?</h3></summary><div class="faq-body">Most text, including standard English letters, keeps the same character count. A few Unicode characters, such as İ, expand into more than one code point during conversion, which can add characters.</div></details>
+    <details class="faq"><summary><h3>What's the difference between lowercase and Sentence case?</h3></summary><div class="faq-body">Lowercase converts all letters to lowercase. Sentence case capitalizes the first letter of each sentence and the pronoun "I" while keeping other letters lowercase.</div></details>
+    <details class="faq"><summary><h3>Does lowercase conversion preserve punctuation, numbers, and line breaks?</h3></summary><div class="faq-body">Yes. Lowercase conversion changes letter case only, preserving punctuation, numbers, spaces, and line breaks.</div></details>
+    <details class="faq"><summary><h3>Why does my CamelCase output lose punctuation?</h3></summary><div class="faq-body">In camelCase mode, spaces and punctuation separate words. The converter removes those separators and capitalizes the first letter of each following word.</div></details>
+    <details class="faq"><summary><h3>Does the lowercase generator support accented and non-English characters?</h3></summary><div class="faq-body">Yes. Accented letters such as É convert to lowercase (é). Unicode case conversion also covers other scripts with letter case. Turkish dotted and dotless i follow standard Unicode rules rather than Turkish-specific rules.</div></details>
+    <details class="faq"><summary><h3>Is there a length limit?</h3></summary><div class="faq-body">There is no fixed character limit. Processing time depends on your browser and device.</div></details>
     </div>
   </div>
 </section>

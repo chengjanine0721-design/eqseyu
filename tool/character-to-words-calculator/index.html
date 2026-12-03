@@ -242,6 +242,9 @@ section.block.alt{background:transparent}
 @media(max-width:820px){
   .howto-grid{grid-template-columns:1fr;gap:22px;margin-bottom:26px}
 }
+
+/* FAQ questions are h3 so the page outline shows them under the FAQ h2; keep the summary look */
+details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter-spacing:inherit}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Characters to Words Calculator","url":"https://eqseyu.com/tool/character-to-words-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert character counts to word counts and back, based on average word length, or count pasted text exactly."}
@@ -623,13 +626,13 @@ section.block.alt{background:transparent}
   <div class="wrap">
     <div class="sec-head" style="margin-bottom:32px"><h2>Frequently asked questions</h2></div>
     <div class="faq-list">
-      <details class="faq"><summary>How many words are in 1,000 characters?</summary><div class="faq-body">About 196 words on average, based on 5.1 characters per word including spaces. Depending on the text, 1,000 characters may contain roughly 171 to 220 words.</div></details>
-      <details class="faq"><summary>How can I convert characters to words?</summary><div class="faq-body">Enter your character count in the <em>Characters to Words</em> tab and select an average word length. For an exact count, switch to <em>Paste Text</em> and enter your original text to see the actual number of words and characters.</div></details>
-      <details class="faq"><summary>How many words are in 500 characters?</summary><div class="faq-body">500 characters equal approximately 98 words in typical English text, using an average of 5.1 characters per word including spaces. The actual word count depends on the length of the words in your text.</div></details>
-      <details class="faq"><summary>How many characters are in 500 words?</summary><div class="faq-body">At the default average of 5.1 characters per word, 500 words is about 2,550 characters including spaces. Paste your text to count characters without spaces.</div></details>
-      <details class="faq"><summary>Is 1,000 characters the same as 1,000 words?</summary><div class="faq-body">No. Characters count individual letters, numbers, punctuation marks, and spaces, while words count complete words. As a general estimate, 1,000 characters correspond to about 196 English words.</div></details>
-      <details class="faq"><summary>Do spaces count as characters?</summary><div class="faq-body">Yes. A space is a character in a text count. This calculator’s default average of 5.1 characters per word includes the space, and the reference table also shows an estimate for limits that are measured without spaces.</div></details>
-      <details class="faq"><summary>Is my text sent anywhere?</summary><div class="faq-body">No. All text counting and conversion happen locally in your browser using JavaScript. Eqseyu does not receive, transmit, store, or log the text entered or pasted into its tools.</div></details>
+      <details class="faq"><summary><h3>How many words are in 1,000 characters?</h3></summary><div class="faq-body">About 196 words on average, based on 5.1 characters per word including spaces. Depending on the text, 1,000 characters may contain roughly 171 to 220 words.</div></details>
+      <details class="faq"><summary><h3>How can I convert characters to words?</h3></summary><div class="faq-body">Enter your character count in the <em>Characters to Words</em> tab and select an average word length. For an exact count, switch to <em>Paste Text</em> and enter your original text to see the actual number of words and characters.</div></details>
+      <details class="faq"><summary><h3>How many words are in 500 characters?</h3></summary><div class="faq-body">500 characters equal approximately 98 words in typical English text, using an average of 5.1 characters per word including spaces. The actual word count depends on the length of the words in your text.</div></details>
+      <details class="faq"><summary><h3>How many characters are in 500 words?</h3></summary><div class="faq-body">At the default average of 5.1 characters per word, 500 words is about 2,550 characters including spaces. Paste your text to count characters without spaces.</div></details>
+      <details class="faq"><summary><h3>Is 1,000 characters the same as 1,000 words?</h3></summary><div class="faq-body">No. Characters count individual letters, numbers, punctuation marks, and spaces, while words count complete words. As a general estimate, 1,000 characters correspond to about 196 English words.</div></details>
+      <details class="faq"><summary><h3>Do spaces count as characters?</h3></summary><div class="faq-body">Yes. A space is a character in a text count. This calculator’s default average of 5.1 characters per word includes the space, and the reference table also shows an estimate for limits that are measured without spaces.</div></details>
+      <details class="faq"><summary><h3>Is my text sent anywhere?</h3></summary><div class="faq-body">No. All text counting and conversion happen locally in your browser using JavaScript. Eqseyu does not receive, transmit, store, or log the text entered or pasted into its tools.</div></details>
     </div>
   </div>
 </section>
