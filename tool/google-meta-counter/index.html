@@ -43,7 +43,7 @@ section.block.alt{background:transparent}
   .hero-badges{gap:8px;margin-top:16px}
   .hero-badges li{font-size:13px;padding:5px 13px}
 }
-.serp{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px 26px;font-family:Arial,sans-serif}
+.serp{background:#fff;border:1px solid #ebecf3;border-radius:16px;padding:24px 26px;font-family:Arial,sans-serif}
 .serp .site{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .serp .favicon{width:28px;height:28px;border-radius:50%;background:#f1f3f4;display:flex;align-items:center;justify-content:center;font-size:13px;color:#5f6368;flex:0 0 28px}
 .serp .site .line{min-width:0}
@@ -59,31 +59,46 @@ section.block.alt{background:transparent}
 .meter .track i{display:block;height:100%;border-radius:99px;background:var(--primary);transition:width .15s,background .15s}
 .meter .track.warn i{background:#f59e0b}
 .meter .track.over i{background:#dc2626}
-.status{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:8px}
+/* status pill: a pale tint, a coloured label and either an info glyph (nothing
+   typed yet) or a small dot in the state colour, so the chip reads the same
+   weight as the counter line beside it */
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;line-height:1.25;padding:5px 11px;border-radius:999px;margin-top:8px}
+.status svg{width:13px;height:13px;flex:0 0 13px}
+.status.idle{background:#e7edf9;color:#2c3548}
 .status.good{background:#e7f6ec;color:#15803d}
 .status.warn{background:#fdf3e0;color:#b45309}
 .status.over{background:#fdeaea;color:#b91c1c}
-.status.idle{background:#f2f3f7;color:#6b7280}
-.serp .stitle.empty,.serp .sdesc.empty{color:#a3a9bd}
+.status:not(.idle)::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 6px}
+.status:not(.idle) svg{display:none}
+/* placeholders in the preview use the same ink as real copy, so the card shows
+   the shape of a result instead of an empty box */
+.serp .stitle.empty{color:#1a0dab;-webkit-line-clamp:2}
+.serp .sdesc.empty{color:#5f6368}
 
 /* tool panel: edit on the left, live preview on the right, so the snippet stays
    visible while typing instead of sitting two screens below the inputs. the
    measuring row moves under its own textarea rather than into a step card. */
-.gmc-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
-.gmc-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.gmc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-.gmc-head h2{font-size:19px;font-weight:800;letter-spacing:-.01em}
-/* the device label is already carried by the active chip */
+.gmc-grid{display:grid;grid-template-columns:minmax(0,.97fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.gmc-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.gmc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.gmc-head h2{font-size:20px;font-weight:800;letter-spacing:-.015em}
+/* the device label is already carried by the active segment */
 .gmc-head h2 small{display:none}
-.gmc-head-act{margin-left:auto;display:flex;align-items:center;gap:16px}
+.gmc-head-act{margin-left:auto;display:flex;align-items:center;gap:6px}
 .gmc-dev{margin:0 0 0 auto;margin-top:0}
-.gmc-ex{background:none;border:0;padding:0;font-family:inherit;font-size:13px;font-weight:600;color:var(--primary);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.gmc-ex:hover{color:var(--primary-hover)}
+/* header actions: the sample loader is an outlined pill, clearing is quiet text,
+   both carry a glyph so they read as controls rather than underlined links */
+.gmc-act{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1.5px solid transparent;border-radius:999px;background:none;font-family:inherit;font-size:14px;font-weight:700;line-height:1.1;color:#2b3040;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.gmc-act svg{width:16px;height:16px;flex:0 0 16px}
+.gmc-act:hover{background:#f3f4f9}
+.gmc-act.outline{border-color:var(--primary);background:#fff;color:var(--primary)}
+.gmc-act.outline:hover{background:var(--primary-soft)}
 .gmc-field+.gmc-field{margin-top:14px}
-.gmc-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:7px}
+.gmc-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .gmc-label label{font-size:14.5px;font-weight:700}
-.gmc-copy{background:none;border:0;padding:0;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--primary);cursor:pointer;text-decoration:underline;text-underline-offset:3px;flex:0 0 auto}
-.gmc-copy:hover{color:var(--primary-hover)}
+.gmc-copy{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:0;border-radius:9px;background:#f0f1f6;color:#2b3040;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.2;cursor:pointer;flex:0 0 auto;transition:background .15s,color .15s}
+.gmc-copy svg{width:14px;height:14px;flex:0 0 14px}
+.gmc-copy:hover{background:#e7e9f1;color:var(--primary)}
 #mtitle{min-height:58px}
 #mdesc{min-height:86px}
 .gmc-meter{margin-top:10px}
@@ -92,9 +107,15 @@ section.block.alt{background:transparent}
 .gmc-count{font-size:12px;color:var(--muted);margin:0}
 .gmc-count b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .gmc-count span{font-variant-numeric:tabular-nums}
-.gmc-meta .status{margin-top:0;margin-left:auto;font-size:11.5px;padding:2px 9px;white-space:nowrap}
+.gmc-meta .status{margin-top:0;margin-left:auto;white-space:nowrap}
 .gmc-serp{margin:0}
 .gmc-serp.mob{max-width:420px;margin:0 auto}
+/* segmented device switch: a tinted track with the live option filled in ink */
+.gmc-dev{gap:2px;padding:4px;background:#efeff7;border-radius:999px;flex-wrap:nowrap}
+.gmc-dev .chip{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border:0;border-radius:999px;background:none;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.1;color:#2f3446}
+.gmc-dev .chip svg{width:15px;height:15px;flex:0 0 15px}
+.gmc-dev .chip:hover{color:var(--primary);border:0}
+.gmc-dev .chip.active{background:#1a2447;color:#fff;box-shadow:0 2px 6px rgba(9,14,40,.22)}
 /* let the snippet card take the height the edit column dictates, so the two
    panels end on the same line instead of leaving a gap above the footnote */
 .gmc-prev .serp{flex:1;display:flex;flex-direction:column;justify-content:center}
@@ -104,18 +125,32 @@ section.block.alt{background:transparent}
   .gmc-card{padding:20px 18px}
   .gmc-note{margin-top:14px}
 }
+/* between 921 and 1060 the two columns get narrow: step the header type down so
+   the title and its two actions still share one line */
+@media(min-width:921px) and (max-width:1060px){
+  .gmc-head h2{font-size:18px}
+  .gmc-act{font-size:13px;padding:7px 11px}
+  .gmc-act svg{width:15px;height:15px;flex:0 0 15px}
+}
+@media(min-width:921px) and (max-width:960px){
+  .gmc-head h2{font-size:17px}
+  .gmc-act{font-size:12.5px;padding:7px 10px;gap:5px}
+}
 @media(max-width:720px){
   /* narrow screens wrap the placeholder over three lines, keep it visible */
   #mtitle{min-height:104px}
   #mdesc{min-height:118px}
 }
 @media(max-width:520px){
-  /* keep the card title and its two text actions on one line */
+  /* keep the card title and its two actions on one line */
   .gmc-head h2{font-size:17px}
-  .gmc-head-act{gap:12px}
-  .gmc-ex{font-size:12.5px}
+  .gmc-head-act{gap:4px}
+  .gmc-act{font-size:13px;padding:7px 11px;gap:5px}
+  .gmc-act svg{width:15px;height:15px;flex:0 0 15px}
   .gmc-count{font-size:11.5px}
-  .gmc-meta .status{font-size:11px;padding:2px 8px}
+  .gmc-meta .status{font-size:11px;padding:4px 9px}
+  .gmc-dev .chip{font-size:12.5px;padding:7px 12px;gap:5px}
+  .gmc-dev .chip svg{width:14px;height:14px;flex:0 0 14px}
 }
 
 /* ---- How to use: three steps + demo ---- */
@@ -376,34 +411,46 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
     <div class="gmc-head">
       <h2>Edit metadata</h2>
       <div class="gmc-head-act">
-        <button class="gmc-ex" id="loadEx" type="button">Load example</button>
-        <button class="gmc-ex" id="clear" type="button">Clear both</button>
+        <button class="gmc-act outline" id="loadEx" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.4V4.4"/><path d="M7.7 8.7 12 4.4l4.3 4.3"/><path d="M4.8 15.8v2.4a1.9 1.9 0 0 0 1.9 1.9h10.6a1.9 1.9 0 0 0 1.9-1.9v-2.4"/></svg>
+          Load example
+        </button>
+        <button class="gmc-act" id="clear" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.4 6.7h15.2"/><path d="M9.5 6.7V4.9A1.4 1.4 0 0 1 10.9 3.5h2.2a1.4 1.4 0 0 1 1.4 1.4v1.8"/><path d="M6.6 6.7 7.4 19a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5l.8-12.3"/><path d="M10.4 10.5v6.3M13.6 10.5v6.3"/></svg>
+          Clear both
+        </button>
       </div>
     </div>
 
     <div class="gmc-field">
       <div class="gmc-label">
         <label for="mtitle">Title tag</label>
-        <button class="gmc-copy" id="copyT" type="button">Copy title</button>
+        <button class="gmc-copy" id="copyT" type="button" aria-label="Copy the title tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.8" y="8.8" width="10.8" height="10.8" rx="2.4"/><path d="M6.4 15.4h-.8a1.8 1.8 0 0 1-1.8-1.8V5.6a1.8 1.8 0 0 1 1.8-1.8h8a1.8 1.8 0 0 1 1.8 1.8v.8"/></svg>
+          <span class="lbl">Copy</span>
+        </button>
       </div>
       <textarea id="mtitle" class="tool-textarea" rows="2" placeholder="Enter your page title here, e.g. Free Word Counter Online and Text Tools | eqseyu.com"></textarea>
       <div class="meter gmc-meter"><div class="track" id="tTrack"><i id="tFill"></i></div></div>
       <div class="gmc-meta">
         <p class="gmc-count"><b id="tChars">0</b> characters &middot; <b id="tPix">0</b> / <span id="tLimit">600</span> px &middot; <b id="tWords">0</b> words</p>
-        <span class="status good" id="tStatus">Good length</span>
+        <span class="status idle" id="tStatus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11.2v5.2M12 7.8h.01"/></svg><span class="st">Waiting for your text</span></span>
       </div>
     </div>
 
     <div class="gmc-field">
       <div class="gmc-label">
         <label for="mdesc">Meta description</label>
-        <button class="gmc-copy" id="copyD" type="button">Copy description</button>
+        <button class="gmc-copy" id="copyD" type="button" aria-label="Copy the meta description">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.8" y="8.8" width="10.8" height="10.8" rx="2.4"/><path d="M6.4 15.4h-.8a1.8 1.8 0 0 1-1.8-1.8V5.6a1.8 1.8 0 0 1 1.8-1.8h8a1.8 1.8 0 0 1 1.8 1.8v.8"/></svg>
+          <span class="lbl">Copy</span>
+        </button>
       </div>
       <textarea id="mdesc" class="tool-textarea" rows="3" placeholder="Enter your meta description here, e.g. A free word counter online for characters, words and sentences."></textarea>
       <div class="meter gmc-meter"><div class="track" id="dTrack"><i id="dFill"></i></div></div>
       <div class="gmc-meta">
         <p class="gmc-count"><b id="dChars">0</b> characters &middot; <b id="dPix">0</b> / <span id="dLimit">990</span> px &middot; <b id="dWords">0</b> words</p>
-        <span class="status good" id="dStatus">Good length</span>
+        <span class="status idle" id="dStatus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11.2v5.2M12 7.8h.01"/></svg><span class="st">Waiting for your text</span></span>
       </div>
     </div>
   </section>
@@ -412,8 +459,8 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
     <div class="gmc-head">
       <h2>Google preview <small id="devLabel">desktop result</small></h2>
       <div class="chip-row gmc-dev" id="device">
-        <button class="chip active" data-d="desktop">Desktop</button>
-        <button class="chip" data-d="mobile">Mobile</button>
+        <button class="chip active" data-d="desktop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.6" width="18" height="12.4" rx="2"/><path d="M12 17v3.4M9.2 20.4h5.6"/></svg><span>Desktop</span></button>
+        <button class="chip" data-d="mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.2" y="3" width="9.6" height="18" rx="2.2"/><path d="M10.8 18.1h2.4"/></svg><span>Mobile</span></button>
       </div>
     </div>
     <div class="serp gmc-serp" id="serpBox">
@@ -752,7 +799,7 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
     fill.style.width=pct+'%';
     track.className='track'+(cls==='over'?' over':(cls==='warn'?' warn':''));
     status.className='status '+cls;
-    status.textContent=st;
+    status.querySelector('.st').textContent=st;
   }
   function render(){
     var T=$('mtitle').value, D=$('mdesc').value;
@@ -793,8 +840,8 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
     $('mdesc').value='A free word counter online for characters, words and sentences. Check a word count, convert words to pages or change letter case. Nothing is uploaded.';
     render();
   };
-  $('copyT').onclick=function(){navigator.clipboard.writeText($('mtitle').value);var b=this;b.textContent='Copied!';setTimeout(function(){b.textContent='Copy title'},1500)};
-  $('copyD').onclick=function(){navigator.clipboard.writeText($('mdesc').value);var b=this;b.textContent='Copied!';setTimeout(function(){b.textContent='Copy description'},1500)};
+  $('copyT').onclick=function(){navigator.clipboard.writeText($('mtitle').value);var l=this.querySelector('.lbl');l.textContent='Copied!';setTimeout(function(){l.textContent='Copy'},1500)};
+  $('copyD').onclick=function(){navigator.clipboard.writeText($('mdesc').value);var l=this.querySelector('.lbl');l.textContent='Copied!';setTimeout(function(){l.textContent='Copy'},1500)};
   render();
 })();
 </script>
