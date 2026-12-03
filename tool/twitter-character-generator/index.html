@@ -48,8 +48,18 @@
 .tcc-ico-sm{width:32px;height:32px;border-radius:9px;background:#f2f0ff}
 .tcc-ico-sm svg{width:16px;height:16px}
 .tcc-ico-glyph{font-size:15px;font-weight:700;line-height:1}
-.tcc-limit{appearance:none;-webkit-appearance:none;height:34px;border:1px solid var(--border);border-radius:10px;padding:0 34px 0 12px;font-size:14px;font-family:inherit;color:var(--ink);cursor:pointer;outline:none;min-width:0;max-width:230px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23646a73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/15px}
-.tcc-limit:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+/* ===== post limit: one full-width strip above both panels ===== */
+.tcc-limitbar{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:7px;margin-bottom:18px}
+.tcc-limits{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.tcc-pill{
+  border:0;background:none;border-radius:9px;padding:9px 16px;font-family:inherit;font-size:13.5px;
+  font-weight:600;color:#4a5060;cursor:pointer;transition:.15s;white-space:nowrap;
+  display:inline-flex;align-items:baseline;gap:6px;
+}
+.tcc-pill b{font-weight:800;color:inherit;font-variant-numeric:tabular-nums}
+.tcc-pill:hover{background:var(--primary-soft);color:var(--primary)}
+.tcc-pill.active{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(96,96,251,.26)}
+.tcc-pill:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .tcc-editor{display:flex;flex-direction:column}
 .tcc-editor .tool-textarea{flex:1;min-height:225px;border-radius:12px}
 .tcc-editor .btn-row{margin-top:12px}
@@ -78,10 +88,13 @@
 .tcc-editor .tool-textarea{min-height:190px}
 .tcc-statgrid{grid-template-rows:repeat(2,minmax(76px,auto))}
 }
+@media(max-width:640px){
+.tcc-limits{justify-content:flex-start}
+.tcc-pill{padding:8px 12px;font-size:13px;flex:none}
+}
 @media(max-width:520px){
 .tcc-head{flex-wrap:wrap;align-items:flex-start}
 .tcc-head h2 small{display:block;margin-left:0;margin-top:2px}
-.tcc-limit{max-width:100%}
 }
 
 /* ---- How to use: three steps + demo ---- */
@@ -302,6 +315,15 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
 </section>
 
 <div class="wrap tcc-wrap">
+  <div class="tcc-limitbar">
+    <div class="tcc-limits" id="limits" role="group" aria-label="Count against">
+      <button class="tcc-pill active" type="button" data-limit="280" aria-pressed="true"><b>280</b> Standard post</button>
+      <button class="tcc-pill" type="button" data-limit="25000" aria-pressed="false"><b>25,000</b> X Premium long post</button>
+      <button class="tcc-pill" type="button" data-limit="160" aria-pressed="false"><b>160</b> Profile bio</button>
+      <button class="tcc-pill" type="button" data-limit="160" aria-pressed="false"><b>160</b> One SMS segment</button>
+    </div>
+  </div>
+
   <div class="tool-layout tcc-grid">
     <div class="panel tcc-editor">
       <div class="tcc-head">
@@ -309,12 +331,6 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
           <div class="tcc-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></svg></div>
           <h2>Your post <small>type or paste</small></h2>
         </div>
-        <select id="limit" class="tcc-limit" aria-label="Post limit">
-          <option value="280" selected>280, standard post</option>
-          <option value="25000">25,000, X Premium long post</option>
-          <option value="160">160, profile bio</option>
-          <option value="160">160, one SMS segment</option>
-        </select>
       </div>
       <textarea id="input" class="tool-textarea" placeholder="What's happening?"></textarea>
       <div class="btn-row">
@@ -671,7 +687,8 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
     var stripped=text.replace(URL_RE,'');
     return {total:scanWidth(stripped)+links.length*23,links:links.length};
   }
-  function limitVal(){return parseInt($('limit').value,10)}
+  var LIM=280;
+  function limitVal(){return LIM}
 
   function stats(){
     var t=$('input').value;
@@ -727,7 +744,16 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
     window.__thread=parts.map(function(p,i){return (i+1)+'/'+parts.length+'\n'+p}).join('\n\n');
   }
   $('input').addEventListener('input',stats);
-  $('limit').addEventListener('change',stats);
+  document.querySelectorAll('#limits .tcc-pill').forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll('#limits .tcc-pill').forEach(function(x){
+        x.classList.remove('active');x.setAttribute('aria-pressed','false');
+      });
+      b.classList.add('active');b.setAttribute('aria-pressed','true');
+      LIM=parseInt(b.dataset.limit,10);
+      stats();
+    };
+  });
   $('clear').onclick=function(){$('input').value='';stats();$('input').focus()};
   $('paste').onclick=function(){var b=this;navigator.clipboard.readText().then(function(t){$('input').value=t;stats()}).catch(function(){b.textContent='Use Ctrl+V';setTimeout(function(){b.textContent='Paste'},1800)})};
   $('copy').onclick=function(){var b=this;navigator.clipboard.writeText($('input').value).then(function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy post'},1500)})};
