@@ -208,32 +208,33 @@
 }
 
 /* ---- How to shorten a Twitter post ---- */
+.sh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .sh-card{
-  max-width:960px;margin:0 auto;background:#fff;border:1px solid var(--border);
-  border-radius:16px;box-shadow:0 10px 28px rgba(5,10,39,.055);padding:28px 32px 24px;
+  display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);
+  border-radius:14px;padding:20px 22px 18px;box-shadow:0 8px 22px rgba(5,10,39,.045);transition:.18s;
 }
-.sh-list{list-style:none;counter-reset:sh;margin:0;padding:0}
-.sh-list li{
-  counter-increment:sh;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;
-  padding:14px 0;border-bottom:1px solid #f1f2f8;
-  font-size:14.5px;line-height:1.7;color:#5b6070;
+.sh-card:hover{box-shadow:0 12px 26px rgba(5,10,39,.08);border-color:#dfdefb;transform:translateY(-2px)}
+.sh-n{
+  width:28px;height:28px;border-radius:9px;background:var(--primary-soft);color:var(--primary);
+  display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+  font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;
 }
-.sh-list li:first-child{padding-top:0}
-.sh-list li:last-child{border-bottom:none;padding-bottom:0}
-.sh-list li::before{
-  content:counter(sh) ".";color:var(--primary);font-weight:800;font-size:17px;
-  line-height:1.55;font-variant-numeric:tabular-nums;
-}
-.sh-list li strong{color:var(--ink);font-weight:700}
+.sh-card h3{margin:0 0 8px;font-size:17px;font-weight:700;color:var(--ink);line-height:1.3;letter-spacing:-.01em}
+.sh-card p{margin:0;font-size:13.5px;line-height:1.65;color:#5b6070}
 .sh-tag{
-  display:inline-block;padding:1px 7px;border-radius:6px;background:var(--primary-soft);
+  display:inline-block;padding:1px 6px;border-radius:5px;background:var(--primary-soft);
   color:#4a44d6;font-weight:600;font-size:.92em;white-space:nowrap;
 }
-.sh-foot{margin:20px 0 0;font-size:14.5px;line-height:1.7;color:#5b6070}
-.sh-foot strong{color:var(--ink);font-weight:700}
-@media(max-width:600px){
-.sh-card{padding:20px 18px 18px;border-radius:14px}
-.sh-list li{grid-template-columns:22px minmax(0,1fr);gap:9px;font-size:14px;padding:12px 0}
+.sh-note{
+  display:flex;align-items:flex-start;gap:10px;margin-top:18px;
+  padding:13px 18px;border-radius:8px;background:#f5f3ff;border-left:3px solid #a9a3f5;
+  font-size:14px;line-height:1.6;color:#313945;
+}
+.sh-note svg{width:17px;height:17px;flex:none;color:var(--primary);margin-top:3px;display:block}
+.sh-note strong{color:var(--ink);font-weight:700}
+@media(max-width:860px){
+.sh-grid{grid-template-columns:1fr;gap:14px}
+.sh-card{padding:18px 18px 16px}
 }
 
 /* ---- FAQ ---- */
@@ -537,13 +538,27 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
       <p>If your draft exceeds the 280-character limit for standard X posts, these three edits can make room for the details readers need.</p>
     </div>
 
-    <div class="sh-card">
-      <ol class="sh-list">
-        <li><span class="sh-txt"><strong>Lead with the main point.</strong> Trim “Just a quick reminder that registration closes Friday” to “Registration closes Friday.”</span></li>
-        <li><span class="sh-txt"><strong>Use shorter phrases.</strong> Replacing “in order to” with “to” saves 9 characters. “At this point in time” can usually become “now.”</span></li>
-        <li><span class="sh-txt"><strong>Remove repeated hashtags.</strong> If <span class="sh-tag">#WritingWorkshop</span> is your event tag, keep it and drop the extra <span class="sh-tag">#Writing</span> and <span class="sh-tag">#Workshop</span>.</span></li>
-      </ol>
-      <p class="sh-foot">If the key details still need more room, use the <strong>Thread splitter</strong> above to divide your draft into a series of posts.</p>
+    <div class="sh-grid">
+      <div class="sh-card">
+        <div class="sh-n">1</div>
+        <h3>Lead with the main point.</h3>
+        <p>Trim “Just a quick reminder that registration closes Friday” to “Registration closes Friday.”</p>
+      </div>
+      <div class="sh-card">
+        <div class="sh-n">2</div>
+        <h3>Use shorter phrases.</h3>
+        <p>Replacing “in order to” with “to” saves 9 characters. “At this point in time” can usually become “now.”</p>
+      </div>
+      <div class="sh-card">
+        <div class="sh-n">3</div>
+        <h3>Remove repeated hashtags.</h3>
+        <p>If <span class="sh-tag">#WritingWorkshop</span> is your event tag, keep it and drop the extra <span class="sh-tag">#Writing</span> and <span class="sh-tag">#Workshop</span>.</p>
+      </div>
+    </div>
+
+    <div class="sh-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11.5v5M12 8h.01"/></svg>
+      <div>If the key details still need more room, use the <strong>Thread splitter</strong> above to divide your draft into a series of posts.</div>
     </div>
   </div>
 </section>
