@@ -135,7 +135,7 @@
 
 /* ---- How to use: three step cards, each with a small UI replica ---- */
 .lc-how-grid{
-  --hp1:#ac67ea;--hp2:#8d46d8;
+  --hp1:#6060fb;--hp2:#4758eb;
   display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:stretch;
 }
 .lc-how-card{
@@ -148,7 +148,7 @@
   display:flex;align-items:center;justify-content:center;
   background:linear-gradient(150deg,var(--hp1),var(--hp2));
   color:#fff;font-size:13.5px;font-weight:800;letter-spacing:.02em;
-  box-shadow:0 4px 10px rgba(146,70,216,.28);
+  box-shadow:0 4px 10px rgba(96,96,251,.28);
 }
 .lc-how-card h3{font-size:17px;font-weight:800;margin:0 0 6px;line-height:1.35;color:var(--ink)}
 .lc-how-card>p{
@@ -158,19 +158,19 @@
 .lc-how-mock{text-align:left;position:relative;display:flex;flex-direction:column;flex:1}
 .lc-how-lab{display:flex;align-items:center;gap:9px;margin-bottom:9px}
 .lc-how-lab .ic{
-  width:26px;height:26px;border-radius:8px;background:#f4eeff;color:#9b53e2;flex:none;
+  width:26px;height:26px;border-radius:8px;background:var(--primary-soft);color:var(--primary);flex:none;
   display:flex;align-items:center;justify-content:center;
 }
 .lc-how-lab .ic svg{width:13px;height:13px;display:block}
 .lc-how-lab b{display:block;font-size:12.5px;font-weight:700;line-height:1.3}
 .lc-how-lab em{display:block;font-size:10.5px;font-style:normal;color:var(--muted);line-height:1.4}
 .lc-how-box{
-  border:1.5px solid #dbcbf8;border-radius:9px;background:#fff;
+  border:1.5px solid var(--primary-border);border-radius:9px;background:#fff;
   padding:9px 11px;min-height:78px;
   font-size:12.5px;font-weight:600;line-height:1.5;color:var(--ink);
 }
 .lc-how-caret{display:inline-block;width:1.5px;height:12px;margin-left:1px;vertical-align:-1px;
-  background:#8d46d8;animation:lccaret 1.1s steps(1) infinite}
+  background:var(--primary);animation:lccaret 1.1s steps(1) infinite}
 @keyframes lccaret{0%,49%{opacity:1}50%,100%{opacity:0}}
 .lc-how-btns{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
 .lc-how-btn{
@@ -181,13 +181,13 @@
 .lc-how-btn svg{width:11px;height:11px;flex:none;color:#5c6270}
 .lc-how-btn.is-primary{
   background:linear-gradient(150deg,var(--hp1),var(--hp2));border-color:transparent;color:#fff;
-  box-shadow:0 3px 8px rgba(146,70,216,.26);
+  box-shadow:0 3px 8px rgba(96,96,251,.26);
 }
 .lc-how-btn.is-primary svg{color:#fff}
-.lc-how-btn.is-text{border-color:transparent;background:none;color:#8b4fd8;padding:5px 1px}
-.lc-how-btn.is-text svg{color:#8b4fd8}
+.lc-how-btn.is-text{border-color:transparent;background:none;color:#4d45d6;padding:5px 1px}
+.lc-how-btn.is-text svg{color:#4d45d6}
 .lc-how-count{font-size:10.5px;color:var(--muted);margin-top:9px}
-.lc-how-box.is-out{background:#f8f5fe;border-color:transparent;min-height:64px}
+.lc-how-box.is-out{background:var(--primary-soft);border-color:transparent;min-height:64px}
 /* step 2 mock: style pills + before/after preview */
 .lc-how-pills{
   position:relative;background:#fff;border-radius:10px;padding:13px 8px;
@@ -196,9 +196,9 @@
 .lc-how-pill{font-size:9px;font-weight:700;padding:5px 4px;border-radius:6px;white-space:nowrap;color:#141a37;letter-spacing:-.01em}
 .lc-how-pill.on{background:linear-gradient(150deg,var(--hp1),var(--hp2));color:#fff}
 .lc-how-cmp{display:flex;align-items:center;gap:6px;margin-top:16px}
-.lc-how-cmp .b{flex:1;min-width:0;min-height:84px;background:#f8f5fe;border-radius:9px;padding:12px 9px;display:flex;flex-direction:column;justify-content:center}
+.lc-how-cmp .b{flex:1;min-width:0;min-height:84px;background:var(--primary-soft);border-radius:9px;padding:12px 9px;display:flex;flex-direction:column;justify-content:center}
 .lc-how-cmp .b b{display:block;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lc-how-cmp .b i{display:block;height:5px;border-radius:2px;background:#e9e2f8;margin-top:6px}
+.lc-how-cmp .b i{display:block;height:5px;border-radius:2px;background:#dedcfb;margin-top:6px}
 .lc-how-cmp .b i.s{width:62%}
 .lc-how-cmp .to{
   width:24px;height:24px;border-radius:50%;flex:none;color:#fff;
@@ -214,7 +214,7 @@
   width:26px;height:26px;border-radius:50%;color:#fff;
   background:linear-gradient(150deg,var(--hp1),var(--hp2));
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 3px 8px rgba(146,70,216,.28);
+  box-shadow:0 3px 8px rgba(96,96,251,.28);
 }
 .lc-how-arrow svg{width:13px;height:13px}
 @media(max-width:900px){
@@ -584,7 +584,7 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
           <div class="lc-how-cmp">
             <div class="b"><b>HELLO WORLD!</b><i></i><i class="s"></i></div>
             <span class="to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19.5 12l-6 5.5"/></svg></span>
-            <div class="b"><b style="color:#8b4fd8">hello world!</b><i></i><i class="s"></i></div>
+            <div class="b"><b style="color:#4d45d6">hello world!</b><i></i><i class="s"></i></div>
           </div>
         </div>
       </article>
