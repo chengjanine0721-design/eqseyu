@@ -81,54 +81,61 @@ section.block.alt{background:transparent}
 .stat.wide span{margin-top:0;font-size:12.5px}
 
 /* ---- How to use：三步卡片（编号徽标 + 迷你界面） ---- */
-.howto-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin:0}
+.howto-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:0}
 .howto-card{
   position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
-  padding:36px 18px 20px;background:#fff;border:1px solid #e8e7f6;border-radius:18px;
-  box-shadow:0 6px 24px rgba(5,10,39,.05);
+  padding:38px 14px 20px;background:#fff;border:1px solid #eeecf9;border-radius:20px;
+  box-shadow:0 10px 28px rgba(5,10,39,.055);
 }
 .howto-card .num{
-  position:absolute;top:-22px;left:50%;transform:translateX(-50%);
-  width:44px;height:44px;border-radius:50%;
-  background:linear-gradient(180deg,#6f6ffd,#4f4ff0);color:#fff;
-  font-size:13px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+  position:absolute;top:-21px;left:50%;transform:translateX(-50%);
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(180deg,#7b7bff,#5b5bf4);color:#fff;
+  font-size:13.5px;font-weight:700;letter-spacing:.01em;font-variant-numeric:tabular-nums;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 6px 14px rgba(96,96,251,.34);
+  box-shadow:0 6px 14px rgba(96,96,251,.32);
 }
-.howto-card h3{margin:0 0 8px;font-size:17px;font-weight:700;color:var(--ink);line-height:1.4}
-.howto-card p{margin:0 auto;max-width:252px;font-size:13.5px;color:#5b6070;line-height:1.62}
+.howto-card h3{margin:0 0 9px;font-size:17px;font-weight:700;color:var(--ink);line-height:1.4}
+.howto-card p{margin:0 auto;max-width:268px;font-size:14.5px;color:#5b6070;line-height:1.58}
 .howto-card:not(:last-child)::after{
-  content:"\2192";position:absolute;top:50%;right:-22px;transform:translate(50%,-50%);
+  content:"\2192";position:absolute;top:50%;right:-20px;transform:translate(50%,-50%);
   width:32px;height:32px;line-height:30px;text-align:center;border-radius:50%;
-  background:linear-gradient(180deg,#6f6ffd,#4f4ff0);color:#fff;
+  background:linear-gradient(180deg,#7b7bff,#5b5bf4);color:#fff;
   font-size:15px;font-weight:700;box-shadow:0 4px 12px rgba(96,96,251,.3);
 }
-.howto-mini{margin-top:auto;padding-top:24px;width:100%}
-.d-tabs{display:flex;gap:2px;padding:4px;background:#f7f7fc;border:1px solid #e8e7f6;border-radius:10px}
+.howto-mini{margin-top:auto;padding-top:22px;width:100%}
+.d-tabs{
+  position:relative;display:flex;gap:3px;padding:6px;margin:0 -4px;
+  background:#f6f6fb;border:1px solid #eaeaf6;border-radius:12px;
+}
 .d-tabs span{
-  flex:1 1 auto;min-width:0;padding:7px 4px;border:1px solid transparent;border-radius:7px;
-  text-align:center;font-size:10px;font-weight:600;line-height:1.25;color:#8a90a2;white-space:nowrap;
+  flex:1 1 auto;min-width:0;padding:8px 2px;border:1px solid transparent;border-radius:8px;
+  text-align:center;font-size:11px;font-weight:600;line-height:1.2;letter-spacing:-.01em;
+  color:#8a90a2;white-space:nowrap;
 }
-.d-tabs .on{background:#fff;border-color:#dcd7f8;color:var(--primary);font-weight:700;box-shadow:0 1px 3px rgba(5,10,39,.08)}
+.d-tabs .on{
+  position:relative;background:#fff;border-color:#cdc6f6;color:var(--primary);font-weight:700;
+  box-shadow:0 2px 6px rgba(76,60,180,.12);
+}
+.d-cursor{position:absolute;right:-7px;bottom:-11px;width:19px;height:23px;filter:drop-shadow(0 1px 1px rgba(5,10,39,.22))}
 .d-input{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;height:46px;padding:0 13px 0 16px;
-  border:2px solid #c9c2f7;border-radius:10px;background:#fff;box-shadow:0 0 0 3px rgba(96,96,251,.09);
-  font-size:14px;font-weight:600;color:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  height:54px;padding:0 12px 0 16px;border:2px solid #c5bdf6;border-radius:12px;background:#fff;
+  box-shadow:0 0 0 3px rgba(96,96,251,.10);font-size:15px;font-weight:600;color:var(--ink);
 }
-.d-input svg{width:15px;height:15px;flex:none;color:#8a90a2}
+.d-step{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}
+.d-step svg{width:14px;height:14px;display:block;color:#5f6577}
 .d-result{
   display:grid;grid-template-columns:1fr 1fr;align-items:center;
-  padding:14px 16px;background:var(--primary-soft);border:1px solid #e2ddfb;border-radius:12px;
+  padding:15px 17px;background:#f2f0fe;border:1px solid #e4dffb;border-radius:14px;
 }
-.d-main{padding-right:14px}
-.d-main b{display:block;font-size:34px;font-weight:800;color:var(--primary);line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.d-main span{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:#4a4780}
-.d-split{border-left:1px solid #dcd6f9;padding-left:14px;display:grid;gap:9px}
+.d-main{padding-right:12px}
+.d-main b{display:block;font-size:40px;font-weight:800;color:var(--primary);line-height:1.02;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.d-main span{display:block;margin-top:4px;font-size:11px;font-weight:700;color:#413e75}
+.d-split{border-left:1px solid #d9d2f8;padding-left:13px;display:grid;gap:10px}
 .d-split div{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-.d-split b{font-size:14px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
-.d-split span{font-size:10px;color:#6b6f85}
-.h2-swoosh{display:block;width:104px;height:10px;margin:-4px auto 0;color:var(--primary);opacity:.85}
-
+.d-split b{font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.d-split span{font-size:10.5px;color:#6b6f85}
 
 /* ---- Reference block：换算对照 + 平台限制 ---- */
 .ref-card{
@@ -471,7 +478,6 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
   <div class="wrap">
     <div class="sec-head" style="margin-bottom:32px;text-align:center;max-width:900px">
       <h2>How to Use the Characters to Words Calculator</h2>
-      <svg class="h2-swoosh" viewBox="0 0 120 10" fill="none" aria-hidden="true"><path d="M3 7.3c24-5.4 74-6.2 114-2.7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
     </div>
 
     <div class="howto-steps">
@@ -481,7 +487,7 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
         <p>Characters to words, words to characters, or paste a full draft.</p>
         <div class="howto-mini">
           <div class="d-tabs">
-            <span class="on">Characters → Words</span>
+            <span class="on">Characters → Words<svg class="d-cursor" viewBox="0 0 20 24"><path d="M3.2 2.4 16.9 11.5l-6.1 1.2-2.4 6.2z" fill="#fff" stroke="#1b2333" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
             <span>Words → Characters</span>
             <span>Paste text</span>
           </div>
@@ -492,7 +498,7 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
         <h3>Enter Your Content</h3>
         <p>Type a number or paste text. The count updates as you go.</p>
         <div class="howto-mini">
-          <div class="d-input">100<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10.2 12 5.2l5 5M7 13.8l5 5 5-5"/></svg></div>
+          <div class="d-input">100<span class="d-step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15.5 12 9.5l6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5 12 14.5l6-6"/></svg></span></div>
         </div>
       </div>
       <div class="howto-card">
