@@ -26,6 +26,12 @@
    already carries its own border, so nothing loses its edge. the hero keeps its
    purple gradient. */
 section.block.alt{background:transparent}
+/* one rhythm for the whole page: every block above the footer is padded 48px
+   top and bottom, so each gap between modules measures 96px. the two shapes
+   that need a different split are handled where they occur: the hero keeps its
+   30px floor (the gradient would otherwise run long) and the last block sits
+   16px above the footer's own 80px margin. */
+section.block{padding:48px 0}
 /* the breadcrumb is gone from this hero, so the default 60px top padding reads
    as an empty band. shrink it to exactly one h1 line, using the same clamp as
    the heading so the gap tracks its size at every width. */
@@ -78,7 +84,8 @@ section.block.alt{background:transparent}
 /* tool panel: edit on the left, live preview on the right, so the snippet stays
    visible while typing instead of sitting two screens below the inputs. the
    measuring row moves under its own textarea rather than into a step card. */
-.gmc-grid{display:grid;grid-template-columns:minmax(0,.97fr) minmax(0,1fr);gap:18px;align-items:stretch}
+/* 66px + the hero's 30px floor = the same 96px gap the sections below use */
+.gmc-grid{display:grid;grid-template-columns:minmax(0,.97fr) minmax(0,1fr);gap:18px;align-items:stretch;margin-top:66px;padding-bottom:48px}
 .gmc-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .gmc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)}
 .gmc-head h2{font-size:20px;font-weight:800;letter-spacing:-.015em}
@@ -268,6 +275,9 @@ section.block.alt{background:transparent}
    rather than fine print: 17px questions, 15px answers. */
 .gmc-faq details.faq summary{font-size:17px}
 .gmc-faq details.faq .faq-body{font-size:15px}
+/* the shared rule leaves 10px under every row; the last one would add it on top
+   of the section padding and make this gap 10px wider than the rest */
+.gmc-faq details.faq:last-child{margin-bottom:0}
 .gmc-lead{max-width:880px;margin:0 auto 28px;text-align:center;font-size:15.5px;line-height:1.72;color:#3c4148}
 
 /* guidelines table: hairline rules, no outer frame */
@@ -487,7 +497,7 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
   </div>
 </section>
 
-<div class="wrap gmc-grid" style="padding-bottom:36px">
+<div class="wrap gmc-grid">
 
   <section class="gmc-card">
     <div class="gmc-head">
@@ -558,7 +568,7 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
 
 </div>
 
-<section class="block alt" style="padding:56px 0">
+<section class="block alt">
   <div class="wrap">
     <div class="sec-head" style="margin-bottom:32px;text-align:center">
       <h2>How to Use the Google Meta Counter</h2>
@@ -769,7 +779,7 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
   </div>
 </section>
 
-<section class="block" style="padding:60px 0 0">
+<section class="block" style="padding:48px 0 16px">
   <div class="wrap">
     <div class="sec-head rt-head"><h2>Explore More Word and Character Tools</h2></div>
     <div class="rt-grid">
