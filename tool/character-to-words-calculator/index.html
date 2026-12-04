@@ -80,8 +80,8 @@ section.block.alt{background:transparent}
 .stat.wide b{font-size:30px;color:var(--primary)}
 .stat.wide span{margin-top:0;font-size:12.5px}
 
-/* ---- How to use：三步卡片（编号徽标 + 迷你界面） ---- */
-.howto-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:0}
+/* ---- How to use: three equal steps with a uniform interface window ---- */
+.howto-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:0}
 .howto-card{
   position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
   padding:38px 14px 20px;background:#fff;border:1px solid #eeecf9;border-radius:20px;
@@ -96,28 +96,58 @@ section.block.alt{background:transparent}
   box-shadow:0 6px 14px rgba(96,96,251,.32);
 }
 .howto-card h3{margin:0 0 9px;font-size:17px;font-weight:700;color:var(--ink);line-height:1.4}
-.howto-card p{margin:0 auto;max-width:268px;font-size:14.5px;color:#5b6070;line-height:1.58}
+.howto-card p{margin:0 auto;max-width:100%;min-height:46px;font-size:14px;color:#5b6070;line-height:1.6}
 .howto-card:not(:last-child)::after{
   content:"\2192";position:absolute;top:50%;right:-20px;transform:translate(50%,-50%);
   width:32px;height:32px;line-height:30px;text-align:center;border-radius:50%;
   background:linear-gradient(180deg,#7b7bff,#5b5bf4);color:#fff;
   font-size:15px;font-weight:700;box-shadow:0 4px 12px rgba(96,96,251,.3);
 }
-.howto-mini{margin-top:auto;padding-top:22px;width:100%}
+.howto-mini{margin-top:18px;width:100%;flex:1;display:flex;min-height:0}
+
+/* Each step shows the same sized window: head, centred body, foot */
+.hw-win{
+  flex:1;min-width:0;min-height:196px;display:flex;flex-direction:column;gap:10px;width:100%;
+  padding:12px;background:#f8f8fd;border:1px solid #eae9f7;border-radius:13px;
+  box-shadow:inset 0 1px 2px rgba(5,10,39,.025);
+}
+.hw-head{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--ink)}
+.hw-ico{
+  width:22px;height:22px;border-radius:7px;background:#eeedff;color:var(--primary);
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.hw-ico svg{width:13px;height:13px;display:block}
+.hw-state{margin-left:auto;padding:2px 8px;border-radius:20px;background:#eeedff;color:#5751d8;font-size:10px;font-weight:700}
+.hw-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.hw-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-top:9px;border-top:1px solid #e7e6f5;font-size:10.5px;color:#7a7f92;
+}
+.hw-foot b{color:var(--primary);font-weight:700;font-variant-numeric:tabular-nums}
+.hw-field{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;background:#fff;border:1px solid #e6e5f4;border-radius:9px;font-size:10.5px;color:#7a7f92;
+}
+.hw-field b{color:var(--ink);font-size:11px;font-weight:700}
+.hw-btnrow{display:flex;gap:7px}
+.hw-btn{flex:1;min-width:0;padding:7px 6px;border:1px solid #e2e1f2;border-radius:8px;background:#fff;font-size:10.5px;font-weight:600;color:#5b6070;text-align:center}
+.hw-btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* Mini UI pieces inside the windows */
 .d-tabs{
-  position:relative;display:flex;gap:3px;padding:6px;margin:0 -4px;
+  position:relative;display:flex;gap:3px;padding:6px;margin:0;
   background:#f6f6fb;border:1px solid #eaeaf6;border-radius:12px;
 }
 .d-tabs span{
-  flex:1 1 auto;min-width:0;padding:8px 2px;border:1px solid transparent;border-radius:8px;
-  text-align:center;font-size:11px;font-weight:600;line-height:1.2;letter-spacing:-.01em;
-  color:#8a90a2;white-space:nowrap;
+  flex:1 1 0;min-width:0;padding:7px 3px;border:1px solid transparent;border-radius:8px;
+  text-align:center;font-size:10px;font-weight:600;line-height:1.3;letter-spacing:-.01em;
+  color:#8a90a2;white-space:normal;
 }
 .d-tabs .on{
   position:relative;background:#fff;border-color:#cdc6f6;color:var(--primary);font-weight:700;
   box-shadow:0 2px 6px rgba(76,60,180,.12);
 }
-.d-cursor{position:absolute;right:-7px;bottom:-11px;width:19px;height:23px;filter:drop-shadow(0 1px 1px rgba(5,10,39,.22))}
+.d-cursor{position:absolute;right:3px;bottom:-8px;width:15px;height:18px;filter:drop-shadow(0 1px 1px rgba(5,10,39,.22))}
 .d-input{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   height:54px;padding:0 12px 0 16px;border:2px solid #c5bdf6;border-radius:12px;background:#fff;
@@ -127,15 +157,15 @@ section.block.alt{background:transparent}
 .d-step svg{width:14px;height:14px;display:block;color:#5f6577}
 .d-result{
   display:grid;grid-template-columns:1fr 1fr;align-items:center;
-  padding:15px 17px;background:#f2f0fe;border:1px solid #e4dffb;border-radius:14px;
+  padding:12px 13px;background:#f2f0fe;border:1px solid #e4dffb;border-radius:14px;
 }
-.d-main{padding-right:12px}
-.d-main b{display:block;font-size:40px;font-weight:800;color:var(--primary);line-height:1.02;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.d-main span{display:block;margin-top:4px;font-size:11px;font-weight:700;color:#413e75}
-.d-split{border-left:1px solid #d9d2f8;padding-left:13px;display:grid;gap:10px}
+.d-main{padding-right:10px}
+.d-main b{display:block;font-size:34px;font-weight:800;color:var(--primary);line-height:1.02;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.d-main span{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:#413e75}
+.d-split{border-left:1px solid #d9d2f8;padding-left:11px;display:grid;gap:8px}
 .d-split div{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-.d-split b{font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
-.d-split span{font-size:10.5px;color:#6b6f85}
+.d-split b{font-size:14px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.d-split span{font-size:10px;color:#6b6f85}
 
 /* ---- Reference block：换算对照 + 平台限制 ---- */
 .ref-card{
@@ -311,11 +341,11 @@ footer.site-footer{margin-top:0}
 }
 
 @media(max-width:1100px){
-  .howto-steps{grid-template-columns:1fr;gap:44px;max-width:560px;margin:0 auto}
+  .howto-steps{grid-template-columns:minmax(0,1fr);gap:44px;max-width:560px;margin:0 auto}
   .howto-card{padding:38px 24px 24px}
   .howto-card:not(:last-child)::after{display:none}
   .howto-card p{max-width:330px}
-  .howto-mini{max-width:320px;margin:auto auto 0}
+  .howto-mini{max-width:360px;margin:18px auto 0}
 }
 
 /* FAQ questions are h3 so the page outline shows them under the FAQ h2; keep the summary look */
@@ -496,10 +526,20 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
         <h3>Choose a Mode</h3>
         <p>Characters to words, words to characters, or paste a full draft.</p>
         <div class="howto-mini">
-          <div class="d-tabs">
-            <span class="on">Characters → Words<svg class="d-cursor" viewBox="0 0 20 24"><path d="M3.2 2.4 16.9 11.5l-6.1 1.2-2.4 6.2z" fill="#fff" stroke="#1b2333" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
-            <span>Words → Characters</span>
-            <span>Paste text</span>
+          <div class="hw-win">
+            <div class="hw-head">
+              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span>
+              Mode<span class="hw-state">Active</span>
+            </div>
+            <div class="hw-body">
+              <div class="d-tabs">
+                <span class="on">Characters → Words<svg class="d-cursor" viewBox="0 0 20 24"><path d="M3.2 2.4 16.9 11.5l-6.1 1.2-2.4 6.2z" fill="#fff" stroke="#1b2333" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+                <span>Words → Characters</span>
+                <span>Paste text</span>
+              </div>
+              <div class="hw-field"><span>Average word length</span><b>5.1</b></div>
+            </div>
+            <div class="hw-foot"><span>Selected</span><b>Characters → Words</b></div>
           </div>
         </div>
       </div>
@@ -508,7 +548,17 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
         <h3>Enter Your Content</h3>
         <p>Type a number or paste text. The count updates as you go.</p>
         <div class="howto-mini">
-          <div class="d-input">100<span class="d-step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15.5 12 9.5l6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5 12 14.5l6-6"/></svg></span></div>
+          <div class="hw-win">
+            <div class="hw-head">
+              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M7.5 12h9"/></svg></span>
+              Your input<span class="hw-state">Live</span>
+            </div>
+            <div class="hw-body">
+              <div class="d-input">100<span class="d-step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15.5 12 9.5l6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5 12 14.5l6-6"/></svg></span></div>
+              <div class="hw-btnrow"><span class="hw-btn">Clear</span><span class="hw-btn pri">Copy text</span></div>
+            </div>
+            <div class="hw-foot"><span>Input</span><b>100 characters</b></div>
+          </div>
         </div>
       </div>
       <div class="howto-card">
@@ -516,12 +566,21 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
         <h3>View the Results</h3>
         <p>Enter a number to see an estimated range, or paste text for exact counts.</p>
         <div class="howto-mini">
-          <div class="d-result">
-            <div class="d-main"><b>20</b><span>estimated words</span></div>
-            <div class="d-split">
-              <div><b>17</b><span>low estimate</span></div>
-              <div><b>22</b><span>high estimate</span></div>
+          <div class="hw-win">
+            <div class="hw-head">
+              <span class="hw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg></span>
+              Results<span class="hw-state">Estimate</span>
             </div>
+            <div class="hw-body">
+              <div class="d-result">
+                <div class="d-main"><b>20</b><span>estimated words</span></div>
+                <div class="d-split">
+                  <div><b>17</b><span>low estimate</span></div>
+                  <div><b>22</b><span>high estimate</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="hw-foot"><span>Result</span><b>20 estimated words</b></div>
           </div>
         </div>
       </div>
