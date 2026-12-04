@@ -81,7 +81,7 @@ section.block.alt{background:transparent}
 .stat.wide span{margin-top:0;font-size:12.5px}
 
 /* ---- How to use：三步卡片（编号徽标 + 迷你界面） ---- */
-.howto-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin:0 0 40px}
+.howto-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin:0}
 .howto-card{
   position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
   padding:36px 18px 20px;background:#fff;border:1px solid #e8e7f6;border-radius:18px;
@@ -129,12 +129,6 @@ section.block.alt{background:transparent}
 .d-split span{font-size:10px;color:#6b6f85}
 .h2-swoosh{display:block;width:104px;height:10px;margin:-4px auto 0;color:var(--primary);opacity:.85}
 
-.howto-demo{max-width:1032px;margin:0 auto}
-.howto-demo .frame{
-  border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff;
-  box-shadow:0 6px 22px rgba(5,10,39,.06);line-height:0;
-}
-.howto-demo img{display:block;width:100%;height:auto}
 
 /* ---- Reference block：换算对照 + 平台限制 ---- */
 .ref-card{
@@ -300,7 +294,7 @@ section.block.alt{background:transparent}
 }
 
 @media(max-width:1100px){
-  .howto-steps{grid-template-columns:1fr;gap:44px;max-width:560px;margin:0 auto 30px}
+  .howto-steps{grid-template-columns:1fr;gap:44px;max-width:560px;margin:0 auto}
   .howto-card{padding:38px 24px 24px}
   .howto-card:not(:last-child)::after{display:none}
   .howto-card p{max-width:330px}
@@ -514,14 +508,6 @@ details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter
             </div>
           </div>
         </div>
-      </div>
-    </div>
-
-    <div class="howto-demo">
-      <div class="frame">
-        <img src="/assets/demo/eqseyu-characters-to-words-calculator-demo.gif"
-             alt="Eqseyu Characters to Words Calculator Demo"
-             width="1052" height="456" loading="lazy">
       </div>
     </div>
   </div>
