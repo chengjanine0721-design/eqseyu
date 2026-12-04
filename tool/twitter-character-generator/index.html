@@ -49,12 +49,12 @@
 .tcc-ico-sm svg{width:16px;height:16px}
 .tcc-ico-glyph{font-size:15px;font-weight:700;line-height:1}
 /* ===== post limit: one full-width strip above both panels ===== */
-.tcc-limitbar{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:7px;margin-bottom:18px}
-.tcc-limits{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.tcc-limitbar{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:6px;margin-bottom:18px}
+.tcc-limits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .tcc-pill{
-  border:0;background:none;border-radius:9px;padding:9px 16px;font-family:inherit;font-size:13.5px;
+  border:0;background:none;border-radius:9px;padding:9px 12px;font-family:inherit;font-size:13.5px;
   font-weight:600;color:#4a5060;cursor:pointer;transition:.15s;white-space:nowrap;
-  display:inline-flex;align-items:baseline;gap:6px;
+  display:inline-flex;align-items:baseline;justify-content:center;gap:6px;min-width:0;
 }
 .tcc-pill b{font-weight:800;color:inherit;font-variant-numeric:tabular-nums}
 .tcc-pill:hover{background:var(--primary-soft);color:var(--primary)}
@@ -88,9 +88,10 @@
 .tcc-editor .tool-textarea{min-height:190px}
 .tcc-statgrid{grid-template-rows:repeat(2,minmax(76px,auto))}
 }
-@media(max-width:640px){
-.tcc-limits{justify-content:flex-start}
-.tcc-pill{padding:8px 12px;font-size:13px;flex:none}
+@media(max-width:840px){
+.tcc-limits{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tcc-pill{padding:8px 10px;font-size:13px;white-space:normal;display:block;text-align:center;line-height:1.35}
+.tcc-pill b{margin-right:4px}
 }
 @media(max-width:520px){
 .tcc-head{flex-wrap:wrap;align-items:flex-start}
