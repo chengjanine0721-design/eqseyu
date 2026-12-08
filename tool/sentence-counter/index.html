@@ -16,6 +16,18 @@
 <style>
 /* Keep the hero's top gap equal to one H1 line after removing the breadcrumb. */
 .page-hero{padding-top:clamp(26px,4vw,38px)}
+.hero-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px;padding:0;list-style:none}
+.hero-badges li{
+  list-style:none;display:inline-flex;align-items:center;
+  padding:6px 15px;border-radius:999px;
+  background:var(--primary-soft);border:1px solid #ded9fa;
+  color:#4a44d6;font-size:13.5px;font-weight:600;line-height:1.5;
+  white-space:nowrap;letter-spacing:0;
+}
+@media(max-width:430px){
+  .hero-badges{gap:8px;margin-top:16px}
+  .hero-badges li{font-size:13px;padding:5px 13px}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Sentence Counter","url":"https://eqseyu.com/tool/sentence-counter/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free sentence counter to count sentences in any paragraph. Also a sentences counter and online sentence counter with word and average-length stats."}
@@ -87,6 +99,11 @@
   <div class="wrap">
 <h1>Sentence Counter</h1>
     <p class="hero-description">Read your paragraph one sentence at a time.<br>The numbered list helps you verify the count and spot a long sentence you might want to split as you revise.</p>
+    <ul class="hero-badges">
+      <li>&#10003; 100% free</li>
+      <li>&#10003; No sign-up</li>
+      <li>&#10003; Private: runs in your browser</li>
+    </ul>
   </div>
 </section>
 
