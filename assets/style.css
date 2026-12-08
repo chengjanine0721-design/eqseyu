@@ -87,6 +87,7 @@ section.block.alt{background:var(--bg-alt)}
 .page-hero{background:linear-gradient(180deg,#f1f0ff 0%,#fff 100%);padding:60px 0 44px;text-align:center}
 .page-hero h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.02em}
 .page-hero p{color:var(--muted);margin-top:12px;max-width:600px;margin-left:auto;margin-right:auto}
+.page-hero p.hero-description{max-width:520px}
 .prose{max-width:760px;margin:0 auto;padding:48px 24px 80px}
 .prose h2{font-size:22px;margin:34px 0 12px;letter-spacing:-.01em}
 .prose h2:first-child{margin-top:0}
