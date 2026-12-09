@@ -82,7 +82,36 @@ section.block.alt{background:#fff}
 .cc-density .kw-table td{padding-top:11px;padding-bottom:11px}
 .cc-density .kw-table td:last-child{font-variant-numeric:tabular-nums}
 .cc-density .kw-table td:last-child .bar{margin-left:8px;max-width:90px}
+
+/* Popular-platform limits module — intentionally scoped to this article section. */
+.platform-limits{margin-top:44px}
+.platform-limits-head{margin-bottom:20px}
+.platform-limits-head h2{margin:0;color:var(--ink);font-size:clamp(24px,3vw,30px);letter-spacing:-.025em;line-height:1.2}
+.platform-limits-subtitle{max-width:680px;margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.65}
+.platform-limits-scroll{overflow-x:auto;border:1px solid #e3e0f4;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(48,43,120,.06);-webkit-overflow-scrolling:touch}
+.platform-limits-table{width:100%;min-width:720px;border:0;border-collapse:separate;border-spacing:0;background:#fff;font-size:14px;text-align:left}
+.platform-limits-table th{padding:14px 18px;background:#f4f2ff;border:0;border-bottom:1px solid #e3e0f4;color:#69658d;font-size:11px;font-weight:700;letter-spacing:.075em;line-height:1.35;text-transform:uppercase;white-space:nowrap}
+.platform-limits-table th:first-child{border-top-left-radius:15px}
+.platform-limits-table th:last-child{border-top-right-radius:15px}
+.platform-limits-table td{padding:15px 18px;border:0;border-bottom:1px solid #eeeef5;color:var(--ink);line-height:1.5;vertical-align:middle}
+.platform-limits-table tr:last-child td{border-bottom:0}
+.platform-limits-table tbody tr:hover{background:#fcfbff}
+.platform-limits-table .platform-name{display:flex;align-items:center;gap:10px;min-width:200px;font-weight:600;white-space:nowrap}
+.platform-limits-table .platform-icon{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;flex:none;border-radius:8px;background:#eeedff;color:#5149cf;font-size:13px;font-weight:800;line-height:1}
+.platform-limits-table .platform-icon-youtube{font-size:11px}
+.platform-limits-table .platform-icon-linkedin{font-size:11px;letter-spacing:-.06em}
+.platform-limits-table .platform-icon-seo{font-size:12px;font-weight:700}
+.platform-limits-table .limit-pill{display:inline-flex;align-items:center;min-height:28px;padding:5px 11px;border-radius:999px;background:#eeedff;color:#5149cf;font-size:12px;font-weight:700;line-height:1.4;white-space:nowrap}
+.platform-limits-table .notes{color:var(--muted);font-size:13px}
+.platform-limits-table .notes-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:7px;border-radius:50%;background:#eeedff;color:#9b95e8;font-size:11px;font-weight:800;vertical-align:-3px}
 @media(max-width:900px){.cc-workspace{grid-template-columns:1fr}.cc-editor textarea{min-height:270px}}
+@media(max-width:520px){
+  .platform-limits{margin-top:36px}
+  .platform-limits-head{margin-bottom:16px}
+  .platform-limits-subtitle{font-size:14px;line-height:1.6}
+  .platform-limits-scroll{border-radius:13px}
+  .platform-limits-table th,.platform-limits-table td{padding:13px 14px}
+}
 @media(max-width:520px){
   .cc-panel,.cc-density{padding:18px}
   .cc-primary-stats{gap:7px}
@@ -240,19 +269,28 @@ section.block.alt{background:#fff}
     <h2>What is a character counter?</h2>
     <p>A character counter is a tool that counts the number of characters, words, sentences and paragraphs in a piece of text in real time. Writers, students, marketers and social media managers use it to keep their text within platform limits without counting by hand.</p>
 
-    <h2>Character limits on popular platforms (2026)</h2>
-    <table>
-      <tr><th>Platform / Field</th><th>Limit</th></tr>
-      <tr><td>X (Twitter) post</td><td>280 characters</td></tr>
-      <tr><td>Instagram caption</td><td>2,200 characters</td></tr>
-      <tr><td>Meta / Facebook post</td><td>63,206 characters</td></tr>
-      <tr><td>LinkedIn post</td><td>3,000 characters</td></tr>
-      <tr><td>YouTube title</td><td>100 characters</td></tr>
-      <tr><td>YouTube description</td><td>5,000 characters</td></tr>
-      <tr><td>Meta title (SEO)</td><td>~60 characters</td></tr>
-      <tr><td>Meta description (SEO)</td><td>~160 characters</td></tr>
-      <tr><td>SMS message</td><td>160 characters</td></tr>
-    </table>
+    <section class="platform-limits" aria-labelledby="platform-limits-heading">
+      <div class="platform-limits-head">
+        <h2 id="platform-limits-heading">Character Limits for Popular Platforms</h2>
+        <p class="platform-limits-subtitle">Check character limits for social media posts, video titles and descriptions, SEO metadata, and SMS messages.</p>
+      </div>
+      <div class="platform-limits-scroll">
+        <table class="platform-limits-table">
+          <thead><tr><th>Platform / Field</th><th>Character Limit</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><span class="platform-name"><span class="platform-icon" aria-hidden="true">X</span>X (Twitter) Post</span></td><td><span class="limit-pill">280 weighted characters</span></td><td class="notes"><span class="notes-icon" aria-hidden="true">i</span>URLs count as 23. Emojis and CJK characters may count as 2.</td></tr>
+            <tr><td><span class="platform-name"><span class="platform-icon" aria-hidden="true">◎</span>Instagram Caption</span></td><td><span class="limit-pill">2,200 characters</span></td><td class="notes"><span class="notes-icon" aria-hidden="true">i</span>Maximum caption length.</td></tr>
+            <tr><td><span class="platform-name"><span class="platform-icon" aria-hidden="true">f</span>Facebook Post</span></td><td><span class="limit-pill">No official limit published</span></td><td class="notes"><span class="notes-icon" aria-hidden="true">i</span>Platform guidance varies by post type.</td></tr>
+            <tr><td><span class="platform-name"><span class="platform-icon platform-icon-linkedin" aria-hidden="true">in</span>LinkedIn Post</span></td><td><span class="limit-pill">3,000 characters</span></td><td class="notes"><span class="notes-icon" aria-hidden="true">i</span>Maximum post length.</td></tr>
+            <tr><td><span class="platform-name"><span class="platform-icon platform-icon-youtube" aria-hidden="true">▶</span>YouTube Video Title</span></td><td><span class="limit-pill">100 characters</span></td><td class="notes"><span class="notes-icon" aria-hidden="true">i</span>Maximum title length.</td></tr>
+            <tr><td><span class="platform-name"><span class="platform-icon platform-icon-youtube" aria-hidden="true">▶</span>YouTube Video Description</span></td><td><span class="limit-pill">5,000 characters</span></td><td class="notes"><span class="notes-icon" aria-hidden="true">i</span>Maximum description length.</td></tr>
+            <tr><td><span class="platform-name"><span class="platform-icon platform-icon-seo" aria-hidden="true">G</span>SEO Title (Google)</span></td><td><span class="limit-pill">~50–60 characters</span></td><td class="notes"><span class="notes-icon" aria-hidden="true">i</span>Recommended length, not a fixed limit.</td></tr>
+            <tr><td><span class="platform-name"><span class="platform-icon platform-icon-seo" aria-hidden="true">G</span>Meta Description (Google)</span></td><td><span class="limit-pill">~150–160 characters</span></td><td class="notes"><span class="notes-icon" aria-hidden="true">i</span>Recommended length, not a fixed limit.</td></tr>
+            <tr><td><span class="platform-name"><span class="platform-icon" aria-hidden="true">SMS</span>SMS Message</span></td><td><span class="limit-pill">160 (GSM-7) / 70 (UCS-2)</span></td><td class="notes"><span class="notes-icon" aria-hidden="true">i</span>Single-message limit depends on encoding.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <h3>How is reading time calculated?</h3>
     <p>Reading time uses an average silent reading speed of 238 words per minute. Speaking time uses 140 words per minute. Both are estimates, so adjust mentally if your text is technical or your audience reads slowly.</p>
