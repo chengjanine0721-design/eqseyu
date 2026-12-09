@@ -102,6 +102,10 @@ section.block.alt{background:#fff}
   .lc-metrics{grid-template-columns:1fr}
   .lc-behaviours{grid-template-columns:1fr}
 }
+/* FAQ full width like other sections; larger, better-balanced type (matches upper-case-generator). */
+.faq-summary-wrap details.faq summary{font-size:17px;padding:16px 20px}
+.faq-summary-wrap details.faq .faq-body{font-size:15px;padding:0 20px 18px}
+details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter-spacing:inherit}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Line Counter","url":"https://eqseyu.com/tool/line-counter/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free line counter to count lines in text. See total lines, non-empty lines, blank lines and the longest line with this line count tool."}
@@ -316,12 +320,18 @@ Third line</pre>
   </div>
 </section>
 
-    <h2>Frequently asked questions</h2>
-<details class="faq"><summary>How does a line counter work?</summary><div class="faq-body">It splits your text at every line break and counts the resulting lines, then separates empty lines from lines that contain characters.</div></details>
-<details class="faq"><summary>Does it count blank lines?</summary><div class="faq-body">Yes. The line counter shows total lines plus non-empty and blank lines separately, so you can include or ignore empty lines as needed.</div></details>
-<details class="faq"><summary>Can I count lines and words at once?</summary><div class="faq-body">You can. This tool shows the line count and word count together, which is handy when you need a line count word summary for an assignment.</div></details>
-<details class="faq"><summary>Is there a limit to how many lines I can count?</summary><div class="faq-body">No practical limit. The line counter works on pasted text of any size, from a few lines to thousands.</div></details>
-<details class="faq"><summary>Is my text uploaded when I count lines?</summary><div class="faq-body">No. The linecounter runs entirely in your browser, so nothing is uploaded or stored.</div></details>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap faq-summary-wrap" style="max-width:948px;padding:0 24px">
+    <h2 style="text-align:center;font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em">Frequently Asked Questions</h2>
+    <details class="faq"><summary><h3>Does a Final Line Break Add an Extra Line?</h3></summary><div class="faq-body">This depends on how the line counter handles trailing newlines. EQSEYU counts lines according to its defined line-break rules.</div></details>
+    <details class="faq"><summary><h3>Do Lines Containing Only Spaces or Tabs Count as Blank?</h3></summary><div class="faq-body">The result depends on how whitespace-only lines are classified. Check whether spaces and tabs are treated as blank or non-empty lines.</div></details>
+    <details class="faq"><summary><h3>Why Does My Line Count Differ from wc -l?</h3></summary><div class="faq-body">The wc -l command counts newline characters rather than all text lines. A file without a final newline can produce a different result.</div></details>
+    <details class="faq"><summary><h3>Can I Count Lines in a Text File?</h3></summary><div class="faq-body">Yes. Open your text file, copy its contents, and paste them into the Line Counter to see the results.</div></details>
+    <details class="faq"><summary><h3>Is There a Limit to How Much Text I Can Count?</h3></summary><div class="faq-body">The tool processes pasted text directly in your browser. Processing very large amounts of text may depend on your browser and device performance.</div></details>
+    <details class="faq"><summary><h3>Is My Text Uploaded When I Use the Line Counter?</h3></summary><div class="faq-body">No. The Line Counter runs directly in your browser. Your text is not uploaded to or stored on EQSEYU's servers.</div></details>
   </div>
 </section>
 
