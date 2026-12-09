@@ -39,8 +39,8 @@ section.block.alt{background:#fff}
 .lc-action svg{width:17px;height:17px;flex:0 0 17px}
 .lc-action:hover,.lc-action:focus-visible{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
 .lc-action:active{background:#e2dffd;border-color:var(--primary-hover);color:var(--primary-hover)}
-/* Stat box icon (map-pin) between the number and the label. */
-.stat-box .stat-icon{display:flex;justify-content:center;margin:6px 0 3px;color:var(--ink)}
+/* Stat box icon between the number and the label, one distinct icon per metric. */
+.stat-box .stat-icon{display:flex;justify-content:center;margin:6px 0 3px;color:var(--primary)}
 .stat-box .stat-icon svg{width:20px;height:20px}
 </style>
 <script type="application/ld+json">
@@ -232,13 +232,20 @@ function fmt(n){return n.toLocaleString()}
     var blank=lines.length-non;
     var longest=lines.reduce(function(a,l){return l.length>a.length?l:a},'');
     var words=(t.match(/\b\w+\b/g)||[]).length;
-    var icon='<span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>';
+    function iconFor(inner){
+      return '<span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg></span>';
+    }
+    var icLines=iconFor('<line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/>');
+    var icNonEmpty=iconFor('<path d="m3 17 2 2 4-4M3 7l2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/>');
+    var icBlank=iconFor('<path d="M5 12h14"/>');
+    var icWords=iconFor('<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/>');
+    var icLongest=iconFor('<path d="m18 8 4 4-4 4M6 8l-4 4 4 4"/><line x1="2" x2="22" y1="12" y2="12"/>');
     $('stats').innerHTML=
-      '<div class="stat-box"><b>'+fmt(lines.length)+'</b>'+icon+'<span>Total lines</span></div>'+
-      '<div class="stat-box"><b>'+fmt(non)+'</b>'+icon+'<span>Non-empty lines</span></div>'+
-      '<div class="stat-box"><b>'+fmt(blank)+'</b>'+icon+'<span>Blank lines</span></div>'+
-      '<div class="stat-box"><b>'+fmt(words)+'</b>'+icon+'<span>Words</span></div>'+
-      '<div class="stat-box"><b>'+fmt(longest.length)+'</b>'+icon+'<span>Longest line (chars)</span></div>';
+      '<div class="stat-box"><b>'+fmt(lines.length)+'</b>'+icLines+'<span>Total lines</span></div>'+
+      '<div class="stat-box"><b>'+fmt(non)+'</b>'+icNonEmpty+'<span>Non-empty lines</span></div>'+
+      '<div class="stat-box"><b>'+fmt(blank)+'</b>'+icBlank+'<span>Blank lines</span></div>'+
+      '<div class="stat-box"><b>'+fmt(words)+'</b>'+icWords+'<span>Words</span></div>'+
+      '<div class="stat-box"><b>'+fmt(longest.length)+'</b>'+icLongest+'<span>Longest line (chars)</span></div>';
   }
   $('in').addEventListener('input',run);run();
   var copyBtn=$('copy'),clearBtn=$('clear');
