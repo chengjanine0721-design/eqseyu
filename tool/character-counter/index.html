@@ -50,11 +50,13 @@
 .cc-primary-stat{padding:14px 12px;border:1px solid var(--primary-border);border-radius:12px;background:linear-gradient(180deg,#f4f3ff,#fff);min-width:0}
 .cc-primary-stat b{display:block;color:var(--primary);font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 .cc-primary-stat span{display:block;margin-top:5px;color:var(--muted);font-size:12px;white-space:nowrap}
-.cc-detail-stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:18px}
-.cc-detail{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 2px;color:var(--muted);font-size:13px}
-.cc-detail:nth-child(odd){padding-right:14px;border-right:1px solid var(--border)}
-.cc-detail:nth-child(even){padding-left:14px}
+.cc-detail-stats{display:grid;grid-template-columns:1fr;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:18px}
+.cc-detail{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px;color:var(--muted);font-size:13px}
+.cc-detail-label{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.cc-inline-icon{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:4px;border-radius:7px;background:var(--primary-soft);color:var(--primary)}
 .cc-detail b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.cc-limit-title{display:inline-flex;align-items:center;gap:7px}
+.cc-limit-title .cc-inline-icon{width:21px;height:21px}
 .cc-limit{padding-top:1px}
 .cc-limit-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
 .cc-limit-head strong{font-size:13px}
@@ -86,8 +88,6 @@
   .cc-primary-stat span{font-size:11px}
   .cc-detail{font-size:12px}
   .cc-detail b{font-size:13px}
-  .cc-detail:nth-child(odd){padding-right:9px}
-  .cc-detail:nth-child(even){padding-left:9px}
   .cc-density-head{display:block}
   .cc-density-note{display:block;margin-top:3px}
 }
@@ -206,21 +206,20 @@
         <div class="cc-primary-stat"><b id="s-words">0</b><span>Words</span></div>
       </div>
       <div class="cc-detail-stats">
-        <div class="cc-detail"><span>Sentences</span><b id="s-sent">0</b></div>
-        <div class="cc-detail"><span>Paragraphs</span><b id="s-para">0</b></div>
-        <div class="cc-detail"><span>Lines</span><b id="s-lines">0</b></div>
-        <div class="cc-detail"><span>Reading Time</span><b id="s-read">0s</b></div>
-        <div class="cc-detail"><span>Speaking Time</span><b id="s-speak">0s</b></div>
+        <div class="cc-detail"><span class="cc-detail-label"><span class="cc-inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h12M6 9h12M6 13h8M6 17h6"/></svg></span>Sentences</span><b id="s-sent">0</b></div>
+        <div class="cc-detail"><span class="cc-detail-label"><span class="cc-inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h12M6 9h12M6 13h12M6 17h8"/></svg></span>Paragraphs</span><b id="s-para">0</b></div>
+        <div class="cc-detail"><span class="cc-detail-label"><span class="cc-inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h12M6 10h12M6 15h12"/></svg></span>Lines</span><b id="s-lines">0</b></div>
+        <div class="cc-detail"><span class="cc-detail-label"><span class="cc-inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>Reading Time</span><b id="s-read">0s</b></div>
+        <div class="cc-detail"><span class="cc-detail-label"><span class="cc-inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9 10c.5-1 1.5-1.5 3-1.5s2.5.5 3 1.5M9 15c.5-1 1.5-1.5 3-1.5s2.5.5 3 1.5"/></svg></span>Speaking Time</span><b id="s-speak">0s</b></div>
       </div>
       <div class="cc-limit">
-        <div class="cc-limit-head"><strong>Character Limit <span>(optional)</span></strong><span id="limit-count"></span></div>
+        <div class="cc-limit-head"><strong class="cc-limit-title"><span class="cc-inline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h12M6 9h12M6 13h12M6 17h8"/></svg></span>Character Limit <span>(optional)</span></strong><span id="limit-count"></span></div>
         <div class="cc-limit-options" role="group" aria-label="Character limit presets">
           <button type="button" data-limit="280">280</button><button type="button" data-limit="500">500</button><button type="button" data-limit="1000">1000</button><button type="button" data-limit="">Custom</button>
         </div>
         <input class="cc-limit-input" id="character-limit" type="number" min="1" inputmode="numeric" placeholder="Enter a custom limit">
         <div class="cc-limit-status" id="limit-status"></div>
       </div>
-      <div class="cc-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Your text stays private — everything runs in your browser.</span></div>
     </section>
   </div>
 
