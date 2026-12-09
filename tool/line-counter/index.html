@@ -81,11 +81,11 @@ section.block.alt{background:#fff}
 .lc-metric{min-width:0;padding:16px 14px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
 .lc-metric .lc-metric-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--primary-soft);color:var(--primary);margin-bottom:11px}
 .lc-metric .lc-metric-icon svg{width:19px;height:19px}
-.lc-metric h4{margin:0 0 6px;color:var(--ink);font-size:15px;line-height:1.35;letter-spacing:-.01em}
+.lc-metric .lc-metric-name{display:block;margin:0 0 6px;color:var(--ink);font-size:15px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
 .lc-metric p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.55}
 .lc-behaviours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
 .lc-behaviour{min-width:0;padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.lc-behaviour h4{margin:0 0 7px;color:var(--ink);font-size:15px;line-height:1.35;letter-spacing:-.01em}
+.lc-behaviour .lc-behaviour-name{display:block;margin:0 0 7px;color:var(--ink);font-size:15px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
 .lc-behaviour>p{margin:0 0 13px;color:var(--muted);font-size:12.5px;line-height:1.55}
 .lc-behaviour-example{margin-top:auto;padding:10px 11px;border:1px solid #e5e2f6;border-radius:10px;background:#fbfaff}
 .lc-behaviour-example pre{margin:0;color:#625e7d;font:10.5px/1.5 Galano,ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -309,27 +309,27 @@ Fourth line</textarea>
     <div class="lc-metrics">
       <article class="lc-metric">
         <span class="lc-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg></span>
-        <h4>Total Lines</h4>
+        <span class="lc-metric-name">Total Lines</span>
         <p>All lines, including blank lines.</p>
       </article>
       <article class="lc-metric">
         <span class="lc-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4M3 7l2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg></span>
-        <h4>Non-Empty Lines</h4>
+        <span class="lc-metric-name">Non-Empty Lines</span>
         <p>Lines containing text.</p>
       </article>
       <article class="lc-metric">
         <span class="lc-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></span>
-        <h4>Blank Lines</h4>
+        <span class="lc-metric-name">Blank Lines</span>
         <p>Lines without text.</p>
       </article>
       <article class="lc-metric">
         <span class="lc-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg></span>
-        <h4>Words</h4>
+        <span class="lc-metric-name">Words</span>
         <p>Total words in your text.</p>
       </article>
       <article class="lc-metric">
         <span class="lc-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 8 4 4-4 4M6 8l-4 4 4 4"/><line x1="2" x2="22" y1="12" y2="12"/></svg></span>
-        <h4>Longest Line</h4>
+        <span class="lc-metric-name">Longest Line</span>
         <p>Characters in the longest line.</p>
       </article>
     </div>
@@ -340,7 +340,7 @@ Fourth line</textarea>
     <p class="lc-understand-lead">See how the Line Counter handles common cases.</p>
     <div class="lc-behaviours">
       <article class="lc-behaviour">
-        <h4>Actual Line Breaks</h4>
+        <span class="lc-behaviour-name">Actual Line Breaks</span>
         <p>Pressing Enter starts a new line.</p>
         <div class="lc-behaviour-example">
           <pre>First line
@@ -349,7 +349,7 @@ Second line</pre>
         </div>
       </article>
       <article class="lc-behaviour">
-        <h4>Automatic Wrapping</h4>
+        <span class="lc-behaviour-name">Automatic Wrapping</span>
         <p>Visual wrapping does not add a new line.</p>
         <div class="lc-behaviour-example">
           <pre>This is a long sentence that wraps in the input box.</pre>
@@ -357,7 +357,7 @@ Second line</pre>
         </div>
       </article>
       <article class="lc-behaviour">
-        <h4>Blank Lines</h4>
+        <span class="lc-behaviour-name">Blank Lines</span>
         <p>Empty lines are included in the total.</p>
         <div class="lc-behaviour-example">
           <pre>First line
