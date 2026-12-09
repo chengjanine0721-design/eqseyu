@@ -42,6 +42,34 @@ section.block.alt{background:#fff}
 /* Stat box icon between the number and the label, one distinct icon per metric. */
 .stat-box .stat-icon{display:flex;justify-content:center;margin:6px 0 3px;color:var(--primary)}
 .stat-box .stat-icon svg{width:20px;height:20px}
+/* How to use the line counter — three-step guide (breaks out of the 760px prose). */
+.lc-howto{width:min(1032px,calc(100vw - 48px));margin:0 0 0 50%;transform:translateX(-50%);padding-top:8px}
+.lc-howto-head{text-align:center;margin:0 auto 26px}
+.lc-howto-head h2{margin:0;color:var(--ink);font-size:clamp(24px,3vw,30px);letter-spacing:-.025em;line-height:1.2}
+.lc-howto-subtitle{max-width:680px;margin:9px auto 0;color:var(--muted);font-size:15px;line-height:1.65}
+.lc-howto-flow{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr) 36px minmax(0,1fr);align-items:stretch}
+.lc-howto-card{min-width:0;padding:22px;border:1px solid var(--border);border-radius:var(--radius-lg);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.lc-howto-card-head{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.lc-howto-number{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;flex:none;border-radius:10px;background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:800;letter-spacing:.04em}
+.lc-howto-card h3{margin:0;color:var(--ink);font-size:17px;line-height:1.3;letter-spacing:-.015em}
+.lc-howto-card>p{margin:0 0 17px;color:var(--muted);font-size:13px;line-height:1.6}
+.lc-howto-preview{margin-top:auto;padding:14px;border:1px solid #e5e2f6;border-radius:12px;background:#fbfaff}
+.lc-howto-preview-head{display:flex;align-items:center;gap:7px;margin-bottom:10px;color:var(--ink);font-size:11px;font-weight:700}
+.lc-howto-preview-head svg{width:16px;height:16px;color:var(--primary);flex:none}
+.lc-howto-textarea{display:block;width:100%;min-height:57px;box-sizing:border-box;resize:none;border:1px solid #ddd9f1;border-radius:7px;background:#fff;color:#625e7d;padding:8px;font:11px/1.45 Galano,inherit;outline:0}
+.lc-howto-counts{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.lc-howto-count{padding:9px 4px;border:1px solid #e5e2f6;border-radius:8px;background:#fff;text-align:center}
+.lc-howto-count strong{display:block;color:var(--primary);font-size:14px;line-height:1.15;font-variant-numeric:tabular-nums}
+.lc-howto-count span{display:block;margin-top:3px;color:var(--muted);font-size:9px;line-height:1.2}
+.lc-howto-actions{display:flex;gap:6px;justify-content:center}
+.lc-howto-btn{padding:8px 10px;border:1px solid #ddd9f1;border-radius:7px;background:#fff;color:var(--primary);font:600 11px Galano,inherit;flex:1}
+.lc-howto-arrow{display:flex;align-items:center;justify-content:center;color:var(--primary)}
+.lc-howto-arrow svg{width:26px;height:26px;padding:5px;border-radius:50%;background:var(--primary);color:#fff;box-sizing:border-box}
+@media(max-width:900px){
+  .lc-howto-flow{grid-template-columns:1fr;gap:12px}
+  .lc-howto-arrow{height:24px;transform:rotate(90deg)}
+  .lc-howto{width:calc(100vw - 48px)}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Line Counter","url":"https://eqseyu.com/tool/line-counter/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free line counter to count lines in text. See total lines, non-empty lines, blank lines and the longest line with this line count tool."}
@@ -137,14 +165,52 @@ section.block.alt{background:#fff}
 
 <section class="block alt">
   <div class="wrap prose">
-<h2>What is a line counter?</h2>
-    <p>A <strong>line counter</strong> counts how many lines are in a block of text. This free <strong>linecounter</strong> also reports non-empty lines, blank lines, word count and the length of the longest line, giving you a complete <strong>line count</strong> at a glance.</p>
+<section class="lc-howto" aria-labelledby="lc-howto-heading">
+  <div class="lc-howto-head">
+    <h2 id="lc-howto-heading">How to Use the Line Counter</h2>
+    <p class="lc-howto-subtitle">Count lines, review the results, and copy or clear your text in three simple steps.</p>
+  </div>
+  <div class="lc-howto-flow">
+    <article class="lc-howto-card">
+      <div class="lc-howto-card-head"><span class="lc-howto-number">01</span><h3>Enter Your Text</h3></div>
+      <p>Type or paste your text into the input box.</p>
+      <div class="lc-howto-preview">
+        <div class="lc-howto-preview-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6 4 4M5 19l3.5-.8L18.5 8.2a2.1 2.1 0 0 0-3-3L5.5 15.2 5 19Z"/><path d="M13 7l4 4"/></svg><span>Text Input</span></div>
+        <textarea class="lc-howto-textarea" readonly aria-label="Sample text">First line
+Second line
 
-    <h2>Count lines in any text</h2>
-    <p>Paste your content and the tool will <strong>count lines</strong> instantly, including empty ones if you want them. Writers use it to check script formatting, developers use it to <strong>count line</strong> entries in a list, and teachers use it to measure answer lengths.</p>
-
-    <h2>Line count plus word count</h2>
-    <p>Need a <strong>line count word</strong> breakdown too? This tool shows both, so you can see how many lines and words your text has without switching between utilities. Everything updates live as you type.</p>
+Fourth line</textarea>
+      </div>
+    </article>
+    <div class="lc-howto-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+    <article class="lc-howto-card">
+      <div class="lc-howto-card-head"><span class="lc-howto-number">02</span><h3>Review the Results</h3></div>
+      <p>Check total lines, non-empty lines, blank lines, words, and the longest line instantly.</p>
+      <div class="lc-howto-preview">
+        <div class="lc-howto-preview-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 15 3-4 3 2 5-7"/></svg><span>Live Counts</span></div>
+        <div class="lc-howto-counts">
+          <div class="lc-howto-count"><strong>4</strong><span>Total lines</span></div>
+          <div class="lc-howto-count"><strong>3</strong><span>Non-empty</span></div>
+          <div class="lc-howto-count"><strong>1</strong><span>Blank</span></div>
+          <div class="lc-howto-count"><strong>6</strong><span>Words</span></div>
+          <div class="lc-howto-count"><strong>11</strong><span>Longest (chars)</span></div>
+        </div>
+      </div>
+    </article>
+    <div class="lc-howto-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+    <article class="lc-howto-card">
+      <div class="lc-howto-card-head"><span class="lc-howto-number">03</span><h3>Copy or Clear</h3></div>
+      <p>Copy your text or clear the input to start another count.</p>
+      <div class="lc-howto-preview">
+        <div class="lc-howto-preview-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Actions</span></div>
+        <div class="lc-howto-actions">
+          <button class="lc-howto-btn" type="button">Copy</button>
+          <button class="lc-howto-btn" type="button">Clear</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
 
     <h2>Frequently asked questions</h2>
 <details class="faq"><summary>How does a line counter work?</summary><div class="faq-body">It splits your text at every line break and counts the resulting lines, then separates empty lines from lines that contain characters.</div></details>
