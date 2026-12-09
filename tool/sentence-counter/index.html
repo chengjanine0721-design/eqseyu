@@ -14,6 +14,39 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/tool.css?v=20261130">
 <style>
+/* Screenshot-inspired sentence counter workspace. */
+.sc-workspace{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:24px}
+.sc-actions{display:flex;justify-content:flex-end;gap:8px;margin-bottom:14px}
+.sc-action{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--primary);font:600 14px Galano,inherit;cursor:pointer}
+.sc-action:hover,.sc-action:focus-visible{background:var(--primary-soft);border-color:var(--primary-border)}
+.sc-action.sc-clear{color:#4f5870}
+.sc-action svg{width:17px;height:17px;flex:none}
+.sc-input{display:block;width:100%;min-height:142px;border:1px solid #e3e0f4;border-radius:14px;background:#fcfcff;padding:16px 18px;font:15px/1.7 Galano,inherit;color:var(--ink);resize:vertical;outline:0;box-shadow:0 0 0 3px rgba(238,237,255,.45)}
+.sc-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.sc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 10px 14px;color:var(--muted);font-size:14px}
+.sc-sample{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--primary);font:700 14px Galano,inherit;cursor:pointer;padding:0}
+.sc-sample svg{width:17px;height:17px}
+.sc-live{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.sc-live i{width:10px;height:10px;border-radius:50%;background:#2bb673;box-shadow:0 0 0 3px rgba(43,182,115,.12)}
+.sc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sc-stat{display:flex;align-items:center;gap:12px;min-width:0;padding:18px 16px;border:1px solid #e3e0f4;border-radius:14px;background:linear-gradient(180deg,#faf9ff,#f6f5fd)}
+.sc-stat-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;color:var(--primary)}
+.sc-stat-icon svg{width:27px;height:27px}
+.sc-stat b{display:block;font-size:27px;line-height:1.05;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.sc-stat span{display:block;margin-top:4px;color:#4f5870;font-size:14px;line-height:1.2;white-space:nowrap}
+.sc-list{margin-top:20px;border:1px solid #e3e0f4;border-radius:14px;background:#fff;padding:17px 16px 12px}
+.sc-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sc-list-head h2{margin:0;font-size:18px;line-height:1.25}
+.sc-list-copy{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--primary);font:700 14px Galano,inherit;cursor:pointer;padding:4px}
+.sc-list-copy svg{width:17px;height:17px}
+.sc-sentence{display:flex;align-items:center;gap:12px;min-width:0;padding:9px 10px;border-radius:9px;font-size:15px;line-height:1.45}
+.sc-sentence:nth-child(odd){background:var(--primary-soft)}
+.sc-number{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none;border-radius:8px;background:#f0efff;color:var(--primary);font-weight:800}
+.sc-text{min-width:0;flex:1}
+.sc-word-count{flex:none;padding:4px 9px;border-radius:8px;background:#f0efff;color:var(--primary);font-size:12px;font-weight:700;white-space:nowrap}
+@media(max-width:760px){.sc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sc-workspace{padding:16px}.sc-toolbar{margin-left:2px;margin-right:2px}}
+@media(max-width:430px){.sc-stats{grid-template-columns:1fr}.sc-stat{padding:14px}.sc-sentence{align-items:flex-start;flex-wrap:wrap}.sc-word-count{margin-left:38px}}
+
 /* Keep the hero's top gap equal to one H1 line after removing the breadcrumb. */
 .page-hero{padding-top:clamp(26px,4vw,38px)}
 .page-hero p.hero-description{max-width:100%}
@@ -112,14 +145,23 @@ section.block.alt{background:#fff}
 </section>
 
 <div class="wrap" style="padding-bottom:24px">
-  <div class="panel">
-
-    <textarea class="tool-textarea" id="in" placeholder="Paste a paragraph to count sentences…">
-The quick brown fox jumps over the lazy dog. She waited, and then she left. Was anyone watching?</textarea>
-    <div class="btn-row"><button class="btn btn-primary" id="run">Count sentences</button></div>
-    <div class="stat-grid" id="stats"></div>
-    <div class="out-box"><span class="unit">Sentence list</span><div class="result" id="out"></div></div>
-
+  <div class="sc-workspace">
+    <div class="sc-actions">
+      <button class="sc-action" id="copy-input" type="button" title="Copy text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
+      <button class="sc-action sc-clear" id="clear-input" type="button" title="Clear text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7l1-3h4l1 3"/></svg><span>Clear</span></button>
+    </div>
+    <textarea class="sc-input" id="in" placeholder="Paste a paragraph to count sentences…">EQSEYU offers free online text tools.
+Visitors can count words, characters, and sentences.
+Each tool works directly in the browser.</textarea>
+    <div class="sc-toolbar">
+      <button class="sc-sample" id="sample-input" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg><span>Sample Text</span></button>
+      <span class="sc-live"><i aria-hidden="true"></i>Real-time counting</span>
+    </div>
+    <div class="sc-stats" id="stats"></div>
+    <section class="sc-list" aria-labelledby="sentence-list-heading">
+      <div class="sc-list-head"><h2 id="sentence-list-heading">Sentence List</h2><button class="sc-list-copy" id="copy-list" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button></div>
+      <div id="out"></div>
+    </section>
   </div>
 </div>
 
@@ -210,26 +252,30 @@ The quick brown fox jumps over the lazy dog. She waited, and then she left. Was 
 <script>
 
 function $(id){return document.getElementById(id)}
-function setOut(txt){$('out').textContent=txt}
-function copyOut(){
-  var b=$('copy');navigator.clipboard.writeText($('out').textContent)
-    .then(function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy result'},1500)});
-}
 function fmt(n){return n.toLocaleString()}
-
-
+function escapeHtml(s){return s.replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]})}
+function copyText(text,button){
+  navigator.clipboard.writeText(text).then(function(){var old=button.textContent;button.textContent='Copied!';setTimeout(function(){button.textContent=old},1200)})
+}
 (function(){
+  var sample='EQSEYU offers free online text tools.\nVisitors can count words, characters, and sentences.\nEach tool works directly in the browser.';
   function run(){
     var t=$('in').value.trim();
     var sents=t?t.split(/(?<=[.!?])\s+(?=[A-Z"'(])|(?<=[.!?])$/gm).map(function(s){return s.trim()}).filter(Boolean):[];
-    if(!sents.length && t) sents=[t];
-    var words=(t.match(/\b\w+\b/g)||[]).length;
-    $('stats').innerHTML='<div class="stat-box"><b>'+fmt(sents.length)+'</b><span>Sentences</span></div>'+
-      '<div class="stat-box"><b>'+fmt(words)+'</b><span>Words</span></div>'+
-      '<div class="stat-box"><b>'+(sents.length?(words/sents.length).toFixed(1):'0')+'</b><span>Words / sentence</span></div>';
-    $('out').innerHTML=sents.map(function(s,i){return (i+1)+'. '+s}).join('<br>') || 'Start typing to count sentences…';
+    if(!sents.length&&t)sents=[t];
+    var counts=sents.map(function(s){return (s.match(/\b\w+\b/g)||[]).length});
+    var words=counts.reduce(function(a,b){return a+b},0);
+    var longest=counts.length?Math.max.apply(null,counts):0;
+    var icons=['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5a7 7 0 0 1 14 0c0 4.5-3.5 7.5-7 7.5H8l-3 3v-4.2a7.2 7.2 0 0 1 0-6.3Z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 10h7M4 14h10M4 18h7"/><path d="M17 5v14M14 8l3-3 3 3"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V11M10 19V6M16 19v-9M22 19V4"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>'];
+    $('stats').innerHTML='<div class="sc-stat"><span class="sc-stat-icon">'+icons[0]+'</span><div><b>'+fmt(sents.length)+'</b><span>Sentences</span></div></div><div class="sc-stat"><span class="sc-stat-icon">'+icons[1]+'</span><div><b>'+fmt(words)+'</b><span>Words</span></div></div><div class="sc-stat"><span class="sc-stat-icon">'+icons[2]+'</span><div><b>'+(sents.length?(words/sents.length).toFixed(1):'0')+'</b><span>Avg. Sentence Length</span></div></div><div class="sc-stat"><span class="sc-stat-icon">'+icons[3]+'</span><div><b>'+fmt(longest)+'</b><span>Longest Sentence</span></div></div>';
+    $('out').innerHTML=sents.map(function(s,i){return '<div class="sc-sentence"><span class="sc-number">'+(i+1)+'</span><span class="sc-text">'+escapeHtml(s)+'</span><span class="sc-word-count">'+counts[i]+' words</span></div>'}).join('')||'<div class="sc-sentence"><span class="sc-text">Start typing to count sentences…</span></div>';
   }
-  $('run').onclick=run;$('in').addEventListener('input',run);run();
+  $('in').addEventListener('input',run);
+  $('clear-input').onclick=function(){$('in').value='';run();$('in').focus()};
+  $('sample-input').onclick=function(){$('in').value=sample;run()};
+  $('copy-input').onclick=function(){copyText($('in').value,this)};
+  $('copy-list').onclick=function(){copyText(Array.from(document.querySelectorAll('.sc-text')).map(function(e){return e.textContent}).join('\n'),this)};
+  run();
 })();
 
 </script>
