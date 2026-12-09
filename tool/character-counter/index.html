@@ -32,9 +32,12 @@ section.block.alt{background:#fff}
 }
 
 /* Character Counter operation module — scoped to this page only. */
+/* The page H1 inherits body line-height: 1.65 (38px desktop = 62.7px); 80px is >=1.25x that line-height. */
+:root{--cc-module-gap:80px}
+@media(max-width:760px){:root{--cc-module-gap:64px}}
 .cc-wrap{padding-bottom:0}
 section.cc-platform-section{padding-top:0;padding-bottom:0}
-.cc-platform-section > .wrap.prose{padding-top:17px;padding-bottom:0}
+.cc-platform-section > .wrap.prose{padding-top:var(--cc-module-gap);padding-bottom:0}
 .cc-platform-section .platform-limits{margin-top:0}
 .cc-workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(350px,.92fr);gap:18px;align-items:stretch}
 .cc-panel,.cc-density{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
@@ -76,7 +79,7 @@ section.cc-platform-section{padding-top:0;padding-bottom:0}
 .cc-limit-status.over{color:var(--danger);font-weight:600}
 .cc-privacy{display:flex;gap:8px;margin-top:12px;padding:10px 11px;border-radius:9px;background:#f8f9fa;color:var(--muted);font-size:11.5px;line-height:1.45}
 .cc-privacy svg{width:15px;height:15px;color:var(--primary);flex:none;margin-top:1px}
-.cc-density{margin-top:18px;padding:22px 24px;box-shadow:var(--shadow)}
+.cc-density{margin-top:var(--cc-module-gap);padding:22px 24px;box-shadow:var(--shadow)}
 .cc-density-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .cc-density h2{font-size:17px;letter-spacing:-.015em}
 .cc-density-note{color:var(--muted);font-size:12px}
@@ -111,7 +114,7 @@ section.cc-platform-section{padding-top:0;padding-bottom:0}
 .platform-limits-table .notes-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:7px;border-radius:50%;background:#eeedff;color:#9b95e8;font-size:11px;font-weight:800;vertical-align:-3px}
 
 /* How-to section — scoped to this character-counter page and kept aligned with the table above. */
-.cc-howto{width:min(1032px,calc(100vw - 48px));margin:0;padding-top:17px;margin-left:50%;transform:translateX(-50%)}
+.cc-howto{width:min(1032px,calc(100vw - 48px));margin:0;padding-top:var(--cc-module-gap);margin-left:50%;transform:translateX(-50%)}
 .cc-howto-head{text-align:center;margin:0 auto 24px}
 .cc-howto-head h2{margin:0;color:var(--ink);font-size:clamp(24px,3vw,30px);letter-spacing:-.025em;line-height:1.2}
 .cc-howto-subtitle{max-width:680px;margin:9px auto 0;color:var(--muted);font-size:15px;line-height:1.65}
@@ -169,7 +172,7 @@ section.cc-platform-section{padding-top:0;padding-bottom:0}
 }
 
 /* FAQ module — matched to the Google Meta Counter reference, scoped to this page. */
-section.cc-faq-section{padding:17px 0 48px}
+section.cc-faq-section{padding:var(--cc-module-gap) 0 48px}
 .cc-faq-head{max-width:880px;margin:0 auto 16px;text-align:center}
 .cc-faq-head h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.22}
 .cc-faq{max-width:880px;margin:0 auto}
