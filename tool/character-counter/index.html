@@ -109,7 +109,46 @@ section.block.alt{background:#fff}
 .platform-limits-table .limit-pill{display:inline-flex;align-items:center;min-height:28px;padding:5px 11px;border-radius:999px;background:#eeedff;color:#5149cf;font-size:12px;font-weight:700;line-height:1.4;white-space:nowrap}
 .platform-limits-table .notes{color:var(--muted);font-size:13px}
 .platform-limits-table .notes-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:7px;border-radius:50%;background:#eeedff;color:#9b95e8;font-size:11px;font-weight:800;vertical-align:-3px}
+
+/* How-to section — scoped to this character-counter page and kept aligned with the table above. */
+.cc-howto{width:min(1032px,calc(100vw - 48px));margin:17px 0 0;margin-left:50%;transform:translateX(-50%)}
+.cc-howto-head{text-align:center;margin:0 auto 24px}
+.cc-howto-head h2{margin:0;color:var(--ink);font-size:clamp(24px,3vw,30px);letter-spacing:-.025em;line-height:1.2}
+.cc-howto-subtitle{max-width:680px;margin:9px auto 0;color:var(--muted);font-size:15px;line-height:1.65}
+.cc-howto-flow{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr) 36px minmax(0,1fr);align-items:stretch;gap:0}
+.cc-howto-card{min-width:0;padding:22px;border:1px solid var(--border);border-radius:var(--radius-lg);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.cc-howto-card-head{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.cc-howto-number{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;flex:none;border-radius:10px;background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:800;letter-spacing:.04em}
+.cc-howto-card h3{margin:0;color:var(--ink);font-size:17px;line-height:1.3;letter-spacing:-.015em}
+.cc-howto-card > p{margin:0 0 17px;color:var(--muted);font-size:13px;line-height:1.6}
+.cc-howto-preview{margin-top:auto;padding:14px;border:1px solid #e5e2f6;border-radius:12px;background:#fbfaff}
+.cc-howto-preview-head{display:flex;align-items:center;gap:7px;margin-bottom:10px;color:var(--ink);font-size:11px;font-weight:700}
+.cc-howto-preview-head svg{width:16px;height:16px;color:var(--primary);flex:none}
+.cc-howto-textarea{display:block;width:100%;min-height:57px;box-sizing:border-box;resize:none;border:1px solid #ddd9f1;border-radius:7px;background:#fff;color:#625e7d;padding:8px;font:11px/1.45 Galano,inherit;outline:0}
+.cc-howto-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cc-howto-count{padding:9px 5px;border:1px solid #e5e2f6;border-radius:8px;background:#fff;text-align:center}
+.cc-howto-count strong{display:block;color:var(--primary);font-size:16px;line-height:1.15;font-variant-numeric:tabular-nums}
+.cc-howto-count span{display:block;margin-top:4px;color:var(--muted);font-size:10px;line-height:1.2;white-space:nowrap}
+.cc-howto-live{display:flex;justify-content:flex-end;margin-bottom:9px}
+.cc-howto-live span{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;background:#eaf7ef;color:#25824a;font-size:10px;font-weight:700}
+.cc-howto-live i{width:5px;height:5px;border-radius:50%;background:#39a963}
+.cc-howto-presets{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.cc-howto-presets span{padding:5px 7px;border:1px solid #ddd9f1;border-radius:6px;background:#fff;color:var(--muted);font-size:10px;line-height:1}
+.cc-howto-presets span.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary);font-weight:700}
+.cc-howto-copy{display:block;width:100%;border:0;border-radius:7px;background:var(--primary);color:#fff;padding:8px 10px;font:600 11px Galano,inherit;text-align:center}
+.cc-howto-arrow{display:flex;align-items:center;justify-content:center;color:var(--primary)}
+.cc-howto-arrow svg{width:26px;height:26px;padding:5px;border-radius:50%;background:var(--primary);color:#fff;box-sizing:border-box}
 @media(max-width:900px){.cc-workspace{grid-template-columns:1fr}.cc-editor{display:block}.cc-editor textarea{min-height:270px}}
+@media(max-width:760px){
+  .cc-howto-flow{grid-template-columns:1fr;gap:10px}
+  .cc-howto-arrow{height:24px;transform:rotate(90deg)}
+  .cc-howto-card{padding:18px}
+}
+@media(max-width:520px){
+  .cc-howto{width:calc(100vw - 36px)}
+  .cc-howto-head{margin-bottom:18px}
+  .cc-howto-subtitle{font-size:14px;line-height:1.6}
+}
 @media(max-width:520px){
   .platform-limits{margin-top:36px}
   .platform-limits-head{margin-bottom:16px}
@@ -291,6 +330,43 @@ section.block.alt{background:#fff}
             <tr><td><span class="platform-name"><span class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 5.5h8M8 9h8M8 13h5M8 17h3"/></svg></span>SMS Message</span></td><td><span class="limit-pill">160 (GSM-7) / 70 (UCS-2)</span></td><td class="notes"><span class="notes-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></svg></span>Single-message limit depends on encoding.</td></tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <section class="cc-howto" aria-labelledby="cc-howto-heading">
+      <div class="cc-howto-head">
+        <h2 id="cc-howto-heading">How to Use the Character Counter</h2>
+        <p class="cc-howto-subtitle">Count characters, check text length, and copy your content in three simple steps.</p>
+      </div>
+      <div class="cc-howto-flow">
+        <article class="cc-howto-card">
+          <div class="cc-howto-card-head"><span class="cc-howto-number">01</span><h3>Enter Your Text</h3></div>
+          <p>Type or paste your content into the text box to start counting instantly.</p>
+          <div class="cc-howto-preview">
+            <div class="cc-howto-preview-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6 4 4M5 19l3.5-.8L18.5 8.2a2.1 2.1 0 0 0-3-3L5.5 15.2 5 19Z"/><path d="M13 7l4 4"/></svg><span>Text Input</span></div>
+            <textarea class="cc-howto-textarea" readonly aria-label="Sample text">This is a sample text for counting characters.</textarea>
+          </div>
+        </article>
+        <div class="cc-howto-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+        <article class="cc-howto-card">
+          <div class="cc-howto-card-head"><span class="cc-howto-number">02</span><h3>Check Live Counts</h3></div>
+          <p>View characters, no spaces, words, and other text stats as the numbers update in real time.</p>
+          <div class="cc-howto-preview">
+            <div class="cc-howto-live"><span><i></i>Updates live</span></div>
+            <div class="cc-howto-preview-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 15 3-4 3 2 5-7"/></svg><span>Live Counts</span></div>
+            <div class="cc-howto-counts"><div class="cc-howto-count"><strong>41</strong><span>Characters</span></div><div class="cc-howto-count"><strong>35</strong><span>No Spaces</span></div><div class="cc-howto-count"><strong>7</strong><span>Words</span></div></div>
+          </div>
+        </article>
+        <div class="cc-howto-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+        <article class="cc-howto-card">
+          <div class="cc-howto-card-head"><span class="cc-howto-number">03</span><h3>Set a Limit and Copy</h3></div>
+          <p>Choose a preset or custom character limit, adjust your text if needed, then copy it.</p>
+          <div class="cc-howto-preview">
+            <div class="cc-howto-preview-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg><span>Character Limit (optional)</span></div>
+            <div class="cc-howto-presets"><span>280</span><span class="active">500</span><span>1000</span><span>Custom</span></div>
+            <button class="cc-howto-copy" type="button">Copy Text</button>
+          </div>
+        </article>
       </div>
     </section>
 
