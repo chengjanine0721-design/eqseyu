@@ -107,6 +107,47 @@ section.block.alt{background:#fff}
 .faq-summary-wrap details.faq summary{font-size:17px;padding:16px 20px}
 .faq-summary-wrap details.faq .faq-body{font-size:15px;padding:0 20px 18px}
 details.faq summary h3{display:inline;margin:0;font-size:17px;font-weight:700;color:inherit;letter-spacing:inherit}
+/* ---- Related tools: one card per tool, mini window art plus an explore button ---- */
+.rt-head{margin-bottom:34px}
+.rt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rt{display:flex;flex-direction:column;padding:16px 16px 18px;border:1px solid var(--border);border-radius:18px;background:#fff;color:inherit;text-align:left;text-decoration:none;box-shadow:0 1px 2px rgba(5,10,39,.04);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.rt-art{position:relative;display:flex;align-items:center;justify-content:center;height:150px;margin-bottom:16px;border-radius:13px;overflow:hidden;background:radial-gradient(120% 130% at 20% 8%,#f6f3ff 0%,#ede8ff 58%,#e6dfff 100%)}
+.rt-win{position:relative;display:block;width:76%;padding:11px 12px 13px;background:#fff;border-radius:11px;box-shadow:0 8px 20px rgba(76,60,180,.13)}
+.rt-dots{display:flex;gap:4px;margin-bottom:10px}
+.rt-dots i{display:block;width:6px;height:6px;border-radius:50%}
+.rt-dots i:nth-child(1){background:#ff6a5e}
+.rt-dots i:nth-child(2){background:#ffbd2e}
+.rt-dots i:nth-child(3){background:#2ec860}
+.rt-line{display:block;height:5px;border-radius:3px;background:#eeecf7}
+.rt-line+.rt-line{margin-top:6px}
+.rt-line.m{width:76%}
+.rt-line.s{width:54%}
+.rt-badge{position:absolute;right:13%;bottom:12px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:13px;background:linear-gradient(150deg,#7b6cff,#5b4bf0);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.02em;box-shadow:0 6px 14px rgba(91,75,240,.26)}
+.rt-badge svg{display:block;width:20px;height:20px}
+.rt-stage{display:flex;align-items:center;gap:6px;margin-bottom:9px}
+.rt-stage em{font-style:normal;line-height:1}
+.rt-lg{font-weight:800;font-size:20px;letter-spacing:-.03em;color:var(--primary)}
+.rt-lg.xl{font-size:25px}
+.rt-val{font-weight:800;font-size:15px;color:#8f8bb3;font-variant-numeric:tabular-nums}
+.rt-unit{font-size:11.5px;font-weight:600;color:#a8a4c4}
+.rt-arw{font-size:12px;color:#b6b2d4}
+.rt-pill{position:absolute;top:-10px;right:-7px;padding:3px 8px;border-radius:9px;background:#fff;border:1px solid #e9e5ff;color:var(--primary);font-size:11px;font-weight:800;line-height:1.35;box-shadow:0 5px 12px rgba(76,60,180,.14);white-space:nowrap}
+.rt-badge.rt-round{border-radius:50%}
+.rt-xmark{display:block;color:#050a27}
+.rt-xmark svg{display:block;width:22px;height:22px}
+.rt-line.hi{width:86%;background:#dcd4ff}
+.rt h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35;color:var(--ink)}
+.rt p{margin:6px 0 16px;font-size:13.5px;line-height:1.55;color:#5b6070}
+.rt-btn{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;margin-top:auto;border-radius:10px;background:var(--primary-soft);color:var(--primary);font-size:13.5px;font-weight:700;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+.rt-btn .arw{display:inline-block;transition:transform .2s ease}
+.rt:hover{transform:translateY(-3px);border-color:#c9c2ff;box-shadow:0 16px 34px rgba(76,60,180,.16)}
+.rt:hover .rt-btn{background:var(--primary);color:#fff;box-shadow:0 6px 14px rgba(96,96,251,.28)}
+.rt:hover .rt-btn .arw{transform:translateX(3px)}
+.rt:active{transform:translateY(-1px);box-shadow:0 8px 18px rgba(76,60,180,.14)}
+.rt:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+@media(max-width:900px){
+.rt-grid{grid-template-columns:1fr;gap:14px}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Line Counter","url":"https://eqseyu.com/tool/line-counter/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free line counter to count lines in text. See total lines, non-empty lines, blank lines and the longest line with this line count tool."}
@@ -338,11 +379,53 @@ Third line</pre>
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><h2 style="font-size:24px">Related tools</h2></div>
-    <div class="grid grid-3">
-      <div class="card"><div class="ico">🎲</div><h3><a href="/tool/random-noun-generator/" style="color:inherit">Random Noun Generator</a></h3><p>Open the random noun generator tool.</p></div>
-      <div class="card"><div class="ico">#️⃣</div><h3><a href="/tool/hashtag-counter/" style="color:inherit">Hashtag Counter</a></h3><p>Open the hashtag counter tool.</p></div>
-      <div class="card"><div class="ico">🔁</div><h3><a href="/tool/text-repeater/" style="color:inherit">Text Repeater</a></h3><p>Open the text repeater tool.</p></div>
+    <div class="sec-head rt-head"><h2>Explore More Text Tools</h2></div>
+    <div class="rt-grid">
+      <a class="rt" href="/tool/remove-line-breaks/">
+        <span class="rt-art">
+          <span class="rt-win">
+            <span class="rt-dots"><i></i><i></i><i></i></span>
+            <span class="rt-stage"><em class="rt-lg xl">¶</em><em class="rt-arw">&rarr;</em><em class="rt-val">···</em></span>
+            <span class="rt-line m"></span>
+            <span class="rt-line s"></span>
+            <span class="rt-line s"></span>
+          </span>
+          <span class="rt-badge">⏎</span>
+        </span>
+        <h3>Remove Line Breaks</h3>
+        <p>Remove unwanted line breaks and format text into continuous lines.</p>
+        <span class="rt-btn">Explore Tool <span class="arw" aria-hidden="true">&rarr;</span></span>
+      </a>
+
+      <a class="rt" href="/tool/paragraph-counter/">
+        <span class="rt-art">
+          <span class="rt-win">
+            <span class="rt-dots"><i></i><i></i><i></i></span>
+            <span class="rt-stage"><em class="rt-val">3</em><em class="rt-unit">paragraphs</em></span>
+            <span class="rt-line m"></span>
+            <span class="rt-line s"></span>
+          </span>
+          <span class="rt-badge rt-round">¶</span>
+        </span>
+        <h3>Paragraph Counter</h3>
+        <p>Count paragraphs and check the word count of each paragraph.</p>
+        <span class="rt-btn">Explore Tool <span class="arw" aria-hidden="true">&rarr;</span></span>
+      </a>
+
+      <a class="rt" href="/tool/character-counter/">
+        <span class="rt-art">
+          <span class="rt-win">
+            <span class="rt-dots"><i></i><i></i><i></i></span>
+            <span class="rt-stage"><em class="rt-lg">Aa</em><em class="rt-val">398</em></span>
+            <span class="rt-line m"></span>
+            <span class="rt-line s"></span>
+          </span>
+          <span class="rt-badge rt-round">#</span>
+        </span>
+        <h3>Character Counter</h3>
+        <p>Count characters, words, sentences, and paragraphs in your text.</p>
+        <span class="rt-btn">Explore Tool <span class="arw" aria-hidden="true">&rarr;</span></span>
+      </a>
     </div>
   </div>
 </section>
