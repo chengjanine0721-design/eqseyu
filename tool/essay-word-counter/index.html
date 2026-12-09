@@ -15,8 +15,8 @@
 <link rel="stylesheet" href="/assets/tool.css?v=20261130">
 <style>
 /* Essay tool workspace: keep the reference layout in the site's visual system. */
-.essay-tool-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
-.essay-panel{background:#fff;border:1px solid var(--primary-border);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.essay-tool-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.essay-panel{background:#fff;border:1px solid var(--primary-border);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);height:100%;box-sizing:border-box}
 .essay-panel-heading{display:flex;align-items:center;gap:12px;min-height:42px}
 .essay-heading-icon{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary)}
 .essay-heading-icon svg{width:22px;height:22px}
@@ -165,7 +165,7 @@ section.block.alt{background:#fff}
         <div class="essay-heading-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.75h9l3 3V20.25H6z"/><path d="M15 3.75v3h3M9 11h6M9 14.5h6M9 18h3"/></svg>
         </div>
-        <div><h2>Your Essay</h2><p>Paste or type your essay below.</p></div>
+        <div><h2>Essay Text</h2><p>Paste or type your essay below.</p></div>
         <strong class="essay-live-count"><span id="words">0</span> words</strong>
       </div>
       <textarea id="txt" class="essay-textarea" placeholder="Paste your essay here..."></textarea>
