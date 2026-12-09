@@ -33,14 +33,13 @@ section.block.alt{background:#fff}
 
 /* Character Counter operation module — scoped to this page only. */
 .cc-wrap{padding-bottom:32px}
-.cc-workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(350px,.92fr);gap:18px;align-items:start}
+.cc-workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(350px,.92fr);gap:18px;align-items:stretch}
 .cc-panel,.cc-density{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
 .cc-panel{padding:24px}
-.cc-panel-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+.cc-panel-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .cc-head-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--primary-soft);color:var(--primary);flex:none}
 .cc-head-icon svg{width:19px;height:19px}
-.cc-panel-head h2{font-size:18px;line-height:1.25;letter-spacing:-.015em}
-.cc-kicker{display:inline-flex;align-items:center;min-height:21px;margin-bottom:5px;padding:3px 9px;border-radius:999px;background:var(--primary-soft);color:#4a44d6;font-size:11px;font-weight:700;line-height:1.35;vertical-align:top}
+.cc-panel-head h2{margin:0;font-size:18px;line-height:1.25;letter-spacing:-.015em}
 .cc-editor textarea{min-height:274px;border-radius:12px;background:#fcfcff;padding:16px;font-size:15px;line-height:1.65}
 .cc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .cc-actions .btn{padding:8px 13px;font-size:13px;background:#fff;border-color:var(--primary);color:var(--primary);box-shadow:none}
@@ -216,7 +215,7 @@ section.block.alt{background:#fff}
     <section class="cc-panel cc-editor" aria-labelledby="your-text-heading">
       <div class="cc-panel-head">
         <span class="cc-head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6 4 4M5 19l3.5-.8L18.5 8.2a2.1 2.1 0 0 0-3-3L5.5 15.2 5 19Z"/><path d="M13 7l4 4"/></svg></span>
-        <div><span class="cc-kicker">Character Counter</span><h2 id="your-text-heading">Your Text</h2></div>
+        <div><h2 id="your-text-heading">Text Input</h2></div>
       </div>
       <textarea id="input" placeholder="Type or paste your text here…" autofocus aria-label="Your text"></textarea>
       <div class="cc-actions">
