@@ -31,6 +31,14 @@ section.block.alt{background:#fff}
   .hero-badges{gap:8px;margin-top:16px}
   .hero-badges li{font-size:13px;padding:5px 13px}
 }
+/* Tool card action buttons (Copy / Clear): light by default, darken on hover/click. */
+.lc-actions{display:flex;justify-content:flex-end;gap:8px;margin-bottom:14px}
+.lc-action{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:10px;
+  background:#fff;border:1px solid #ccc6f2;color:#332eef;font-size:14px;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:.16s}
+.lc-action svg{width:17px;height:17px;flex:0 0 17px}
+.lc-action:hover,.lc-action:focus-visible{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
+.lc-action:active{background:#e2dffd;border-color:var(--primary-hover);color:var(--primary-hover)}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Line Counter","url":"https://eqseyu.com/tool/line-counter/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free line counter to count lines in text. See total lines, non-empty lines, blank lines and the longest line with this line count tool."}
@@ -113,11 +121,12 @@ section.block.alt{background:#fff}
 <div class="wrap" style="padding-bottom:24px">
   <div class="panel">
 
-    <textarea class="tool-textarea" id="in" placeholder="Paste text to count lines…">First line
-Second line
+    <div class="lc-actions">
+      <button class="lc-action" id="copy" type="button" title="Copy text to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="lc-action-label">Copy</span></button>
+      <button class="lc-action" id="clear" type="button" title="Clear text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7l1-3h4l1 3"/></svg><span class="lc-action-label">Clear</span></button>
+    </div>
 
-Fourth line</textarea>
-    <div class="btn-row"><button class="btn btn-primary" id="run">Count lines</button></div>
+    <textarea class="tool-textarea" id="in" placeholder="Paste or type your text here..." aria-label="Your text to count lines"></textarea>
     <div class="stat-grid" id="stats"></div>
 
   </div>
@@ -210,17 +219,12 @@ Fourth line</textarea>
 <script>
 
 function $(id){return document.getElementById(id)}
-function setOut(txt){$('out').textContent=txt}
-function copyOut(){
-  var b=$('copy');navigator.clipboard.writeText($('out').textContent)
-    .then(function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy result'},1500)});
-}
 function fmt(n){return n.toLocaleString()}
 
 
 (function(){
   function run(){
-    var t=$('in').value;var lines=t.split(/\r?\n/);
+    var t=$('in').value;var lines=t?t.split(/\r?\n/): [];
     var non=lines.filter(function(l){return l.trim()}).length;
     var blank=lines.length-non;
     var longest=lines.reduce(function(a,l){return l.length>a.length?l:a},'');
@@ -232,7 +236,14 @@ function fmt(n){return n.toLocaleString()}
       '<div class="stat-box"><b>'+fmt(words)+'</b><span>Words</span></div>'+
       '<div class="stat-box"><b>'+fmt(longest.length)+'</b><span>Longest line (chars)</span></div>';
   }
-  $('run').onclick=run;$('in').addEventListener('input',run);run();
+  $('in').addEventListener('input',run);run();
+  var copyBtn=$('copy'),clearBtn=$('clear');
+  copyBtn.onclick=function(){
+    var label=copyBtn.querySelector('.lc-action-label');
+    navigator.clipboard.writeText($('in').value)
+      .then(function(){label.textContent='Copied!';setTimeout(function(){label.textContent='Copy'},1500)});
+  };
+  clearBtn.onclick=function(){$('in').value='';run();};
 })();
 
 </script>
