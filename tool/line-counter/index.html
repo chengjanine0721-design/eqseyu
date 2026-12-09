@@ -74,11 +74,8 @@ section.block.alt{background:#fff}
 .lc-understand{width:min(1032px,calc(100vw - 48px));margin:34px 0 0 50%;transform:translateX(-50%);padding-top:4px}
 .lc-understand-head{text-align:center;margin:0 auto 26px}
 .lc-understand-head h2{margin:0;color:var(--ink);font-size:clamp(24px,3vw,30px);letter-spacing:-.025em;line-height:1.2}
-.lc-understand-subtitle{max-width:680px;margin:9px auto 0;color:var(--muted);font-size:15px;line-height:1.65}
 .lc-understand-section{margin-top:30px}
-.lc-understand-section>h3{display:flex;align-items:center;gap:10px;margin:0 0 11px;color:var(--ink);font-size:19px;letter-spacing:-.015em;line-height:1.3}
-.lc-understand-section>h3 .lc-badge{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border-radius:9px;background:var(--primary-soft);color:var(--primary)}
-.lc-understand-section>h3 .lc-badge svg{width:16px;height:16px}
+.lc-understand-section>h3{margin:0 0 11px;color:var(--ink);font-size:19px;letter-spacing:-.015em;line-height:1.3}
 .lc-understand-lead{max-width:760px;margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.6}
 .lc-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
 .lc-metric{min-width:0;padding:16px 14px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
@@ -86,7 +83,7 @@ section.block.alt{background:#fff}
 .lc-metric .lc-metric-icon svg{width:19px;height:19px}
 .lc-metric h4{margin:0 0 6px;color:var(--ink);font-size:15px;line-height:1.35;letter-spacing:-.01em}
 .lc-metric p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.55}
-.lc-behaviours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.lc-behaviours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
 .lc-behaviour{min-width:0;padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .lc-behaviour h4{margin:0 0 7px;color:var(--ink);font-size:15px;line-height:1.35;letter-spacing:-.01em}
 .lc-behaviour>p{margin:0 0 13px;color:var(--muted);font-size:12.5px;line-height:1.55}
@@ -250,81 +247,69 @@ Fourth line</textarea>
 <section class="lc-understand" aria-labelledby="lc-understand-heading">
   <div class="lc-understand-head">
     <h2 id="lc-understand-heading">Understanding Line Counts</h2>
-    <p class="lc-understand-subtitle">Learn what each result means and how the line counter handles common cases.</p>
   </div>
 
   <div class="lc-understand-section">
-    <h3><span class="lc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7 15 3-4 3 2 5-7"/></svg></span>Understanding the Five Metrics</h3>
+    <h3>Line Count Metrics</h3>
     <p class="lc-understand-lead">Here's what each result means in the Line Counter.</p>
     <div class="lc-metrics">
       <article class="lc-metric">
         <span class="lc-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg></span>
         <h4>Total Lines</h4>
-        <p>The total number of lines in your text, including blank lines.</p>
+        <p>All lines, including blank lines.</p>
       </article>
       <article class="lc-metric">
         <span class="lc-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4M3 7l2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg></span>
         <h4>Non-Empty Lines</h4>
-        <p>The number of lines containing text, excluding blank lines.</p>
+        <p>Lines containing text.</p>
       </article>
       <article class="lc-metric">
         <span class="lc-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></span>
         <h4>Blank Lines</h4>
-        <p>The number of empty lines with no text content.</p>
+        <p>Lines without text.</p>
       </article>
       <article class="lc-metric">
         <span class="lc-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg></span>
         <h4>Words</h4>
-        <p>The total number of words in your input text.</p>
+        <p>Total words in your text.</p>
       </article>
       <article class="lc-metric">
         <span class="lc-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 8 4 4-4 4M6 8l-4 4 4 4"/><line x1="2" x2="22" y1="12" y2="12"/></svg></span>
-        <h4>Longest Line (Chars)</h4>
-        <p>The character count of the longest line in your text.</p>
+        <h4>Longest Line</h4>
+        <p>Characters in the longest line.</p>
       </article>
     </div>
   </div>
 
   <div class="lc-understand-section">
-    <h3><span class="lc-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>How Lines Are Counted</h3>
-    <p class="lc-understand-lead">Learn how the Line Counter handles common cases, so you can get the expected results.</p>
+    <h3>How Lines Are Counted</h3>
+    <p class="lc-understand-lead">See how the Line Counter handles common cases.</p>
     <div class="lc-behaviours">
       <article class="lc-behaviour">
         <h4>Actual Line Breaks</h4>
-        <p>Only real line breaks count. Long lines that wrap on screen still count as one line.</p>
+        <p>Pressing Enter starts a new line.</p>
         <div class="lc-behaviour-example">
-          <pre>This is a very long line that
-simply wraps around on screen
-but is still one single line</pre>
-          <div class="lc-behaviour-result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-9"/></svg>Total lines: 1</div>
+          <pre>First line
+Second line</pre>
+          <div class="lc-behaviour-result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-9"/></svg>2 lines</div>
+        </div>
+      </article>
+      <article class="lc-behaviour">
+        <h4>Automatic Wrapping</h4>
+        <p>Visual wrapping does not add a new line.</p>
+        <div class="lc-behaviour-example">
+          <pre>This is a long sentence that wraps in the input box.</pre>
+          <div class="lc-behaviour-result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-9"/></svg>1 line</div>
         </div>
       </article>
       <article class="lc-behaviour">
         <h4>Blank Lines</h4>
-        <p>Empty lines are counted separately, so you always know how many blank lines your text has.</p>
+        <p>Empty lines are included in the total.</p>
         <div class="lc-behaviour-example">
           <pre>First line
 
-Second line</pre>
-          <div class="lc-behaviour-result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-9"/></svg>Total lines: 3</div>
-        </div>
-      </article>
-      <article class="lc-behaviour">
-        <h4>Automatic Text Wrapping</h4>
-        <p>Wrapped text is one line regardless of how many visual rows it occupies.</p>
-        <div class="lc-behaviour-example">
-          <pre>A single paragraph with wrapped
-text still counts as one line</pre>
-          <div class="lc-behaviour-result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-9"/></svg>Total lines: 1</div>
-        </div>
-      </article>
-      <article class="lc-behaviour">
-        <h4>Trailing Newlines</h4>
-        <p>A final line break is not counted as an extra line, so your total stays accurate.</p>
-        <div class="lc-behaviour-example">
-          <pre>First line
-Second line</pre>
-          <div class="lc-behaviour-result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-9"/></svg>Total lines: 2</div>
+Third line</pre>
+          <div class="lc-behaviour-result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-9"/></svg>3 lines</div>
         </div>
       </article>
     </div>
