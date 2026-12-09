@@ -15,6 +15,9 @@
 <link rel="stylesheet" href="/assets/tool.css?v=20261130">
 <style>
 /* Screenshot-inspired sentence counter workspace. */
+.sc-howto{width:min(1032px,calc(100vw - 48px));margin:48px 0 0 50%;transform:translateX(-50%)}
+.sc-howto-head{text-align:center;margin-bottom:28px}.sc-howto-head h2{margin:0;font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em}.sc-howto-flow{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr) 36px minmax(0,1fr);align-items:stretch}.sc-howto-card{min-width:0;padding:22px;border:1px solid var(--border);border-radius:var(--radius-lg);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column}.sc-howto-card-head{text-align:center}.sc-howto-number{display:inline-flex;align-items:center;justify-content:center;width:51px;height:51px;border-radius:50%;background:var(--primary);color:#fff;font-size:17px;font-weight:800}.sc-howto-card h3{text-align:center;margin:13px 0 7px;font-size:19px;line-height:1.25}.sc-howto-card>p{min-height:46px;margin:0 0 17px;text-align:center;color:var(--muted);font-size:14px;line-height:1.55}.sc-howto-preview{margin-top:auto;padding:12px;border:1px solid #e5e2f6;border-radius:12px;background:#fbfaff}.sc-howto-toolbar{display:flex;gap:10px;align-items:center;margin-bottom:10px;color:var(--primary);font-size:11px;font-weight:700}.sc-howto-toolbar span{display:inline-flex;align-items:center;gap:4px}.sc-howto-toolbar svg{width:14px;height:14px}.sc-howto-textarea{width:100%;min-height:92px;resize:none;border:1px solid #ddd9f1;border-radius:8px;background:#fff;color:#625e7d;padding:9px;font:12px/1.45 Galano,inherit}.sc-howto-counts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sc-howto-count{padding:13px 5px;border-radius:11px;background:#f4f2ff;text-align:center}.sc-howto-count strong{display:block;color:var(--ink);font-size:22px;line-height:1.1}.sc-howto-count span{display:block;margin-top:5px;color:#4f5870;font-size:11px;line-height:1.2}.sc-howto-list{background:#f4f2ff;border-radius:10px;padding:10px}.sc-howto-list-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--ink);font-size:12px;font-weight:700}.sc-howto-list-row{display:flex;align-items:center;gap:9px;background:#fff;border-radius:8px;padding:8px;font-size:11px;line-height:1.3}.sc-howto-list-row b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--primary-soft);color:var(--primary)}.sc-howto-arrow{display:flex;align-items:center;justify-content:center;color:#fff}.sc-howto-arrow svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--primary)}
+@media(max-width:900px){.sc-howto{width:calc(100vw - 48px)}.sc-howto-flow{grid-template-columns:1fr;gap:12px}.sc-howto-arrow{height:24px;transform:rotate(90deg)}}
 .sc-workspace{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:24px}
 .sc-actions{display:flex;justify-content:flex-end;gap:8px;margin-bottom:14px}
 .sc-action{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--primary);font:600 14px Galano,inherit;cursor:pointer}
@@ -160,14 +163,28 @@ section.block.alt{background:#fff}
 
 <section class="block alt">
   <div class="wrap prose">
-<h2>What is a sentence counter?</h2>
-    <p>A <strong>sentence counter</strong> tells you how many sentences are in a piece of writing. This <strong>online sentence counter</strong> splits your text on sentence-ending punctuation and shows a numbered sentence list alongside word count and average sentence length.</p>
-
-    <h2>How many sentences are in my text?</h2>
-    <p>Wondering <strong>how many sentences</strong> you have written? Paste your paragraph and the <strong>sentences counter</strong> answers instantly. It is useful for checking assignment length, balancing paragraph structure and editing for readability.</p>
-
-    <h2>Count sentences for better writing</h2>
-    <p>The <strong>sentence count</strong> and words-per-sentence figure help you spot run-ons and choppy writing. A good target for clear prose is roughly 15 to 20 words per sentence, and this tool makes it easy to <strong>count sentences</strong> as you revise.</p>
+    <section class="sc-howto" aria-labelledby="howto-heading">
+      <div class="sc-howto-head"><h2 id="howto-heading">How to Use the Sentence Counter</h2></div>
+      <div class="sc-howto-flow">
+        <article class="sc-howto-card">
+          <div class="sc-howto-card-head"><span class="sc-howto-number">01</span><h3>Enter Your Text</h3></div>
+          <p>Type or paste text into the input box.</p>
+          <div class="sc-howto-preview"><div class="sc-howto-toolbar"><span>▣ Copy</span><span>♜ Clear</span><span>▤ Load example</span></div><textarea class="sc-howto-textarea" readonly>EQSEYU offers free online text tools.</textarea></div>
+        </article>
+        <div class="sc-howto-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+        <article class="sc-howto-card">
+          <div class="sc-howto-card-head"><span class="sc-howto-number">02</span><h3>Check the Statistics</h3></div>
+          <p>View sentence, word, average length, and longest sentence counts.</p>
+          <div class="sc-howto-preview"><div class="sc-howto-counts"><div class="sc-howto-count"><strong>1</strong><span>Sentences</span></div><div class="sc-howto-count"><strong>6</strong><span>Words</span></div><div class="sc-howto-count"><strong>6.0</strong><span>Avg. Sentence Length</span></div><div class="sc-howto-count"><strong>6</strong><span>Longest Sentence</span></div></div></div>
+        </article>
+        <div class="sc-howto-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+        <article class="sc-howto-card">
+          <div class="sc-howto-card-head"><span class="sc-howto-number">03</span><h3>Review or Copy</h3></div>
+          <p>Review the sentence list, then copy results or clear the text.</p>
+          <div class="sc-howto-preview"><div class="sc-howto-list"><div class="sc-howto-list-head"><span>Sentence List</span><span>▣ Copy</span></div><div class="sc-howto-list-row"><b>1</b><span>EQSEYU offers free online text tools.</span></div></div></div>
+        </article>
+      </div>
+    </section>
 
     <h2>Frequently asked questions</h2>
 <details class="faq"><summary>How does a sentence counter detect sentences?</summary><div class="faq-body">It splits text at periods, exclamation marks and question marks followed by a space and a capital letter, then lists each sentence with its number.</div></details>
