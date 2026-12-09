@@ -36,11 +36,12 @@ section.block.alt{background:#fff}
 .cc-workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(350px,.92fr);gap:18px;align-items:stretch}
 .cc-panel,.cc-density{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
 .cc-panel{padding:24px}
+.cc-editor{display:flex;flex-direction:column}
 .cc-panel-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .cc-head-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--primary-soft);color:var(--primary);flex:none}
 .cc-head-icon svg{width:19px;height:19px}
 .cc-panel-head h2{margin:0;font-size:18px;line-height:1.25;letter-spacing:-.015em}
-.cc-editor textarea{min-height:274px;border-radius:12px;background:#fcfcff;padding:16px;font-size:15px;line-height:1.65}
+.cc-editor textarea{flex:1 1 auto;min-height:274px;border-radius:12px;background:#fcfcff;padding:16px;font-size:15px;line-height:1.65}
 .cc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .cc-actions .btn{padding:8px 13px;font-size:13px;background:#fff;border-color:var(--primary);color:var(--primary);box-shadow:none}
 .cc-actions .btn:hover,.cc-actions .btn:focus-visible{background:var(--primary-hover);border-color:var(--primary-hover);color:#fff;box-shadow:0 3px 8px rgba(70,70,190,.34)}
@@ -103,7 +104,7 @@ section.block.alt{background:#fff}
 .platform-limits-table .limit-pill{display:inline-flex;align-items:center;min-height:28px;padding:5px 11px;border-radius:999px;background:#eeedff;color:#5149cf;font-size:12px;font-weight:700;line-height:1.4;white-space:nowrap}
 .platform-limits-table .notes{color:var(--muted);font-size:13px}
 .platform-limits-table .notes-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:7px;border-radius:50%;background:#eeedff;color:#9b95e8;font-size:11px;font-weight:800;vertical-align:-3px}
-@media(max-width:900px){.cc-workspace{grid-template-columns:1fr}.cc-editor textarea{min-height:270px}}
+@media(max-width:900px){.cc-workspace{grid-template-columns:1fr}.cc-editor{display:block}.cc-editor textarea{min-height:270px}}
 @media(max-width:520px){
   .platform-limits{margin-top:36px}
   .platform-limits-head{margin-bottom:16px}
