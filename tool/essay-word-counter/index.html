@@ -14,6 +14,54 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/tool.css?v=20261130">
 <style>
+/* Essay tool workspace: keep the reference layout in the site's visual system. */
+.essay-tool-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+.essay-panel{background:#fff;border:1px solid var(--primary-border);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.essay-panel-heading{display:flex;align-items:center;gap:12px;min-height:42px}
+.essay-heading-icon{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary)}
+.essay-heading-icon svg{width:22px;height:22px}
+.essay-panel-heading h2{margin:0;font-size:16px;line-height:1.25;letter-spacing:-.01em}
+.essay-panel-heading p{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.35}
+.essay-live-count{margin-left:auto;color:var(--primary);font-size:13px;white-space:nowrap}
+.essay-textarea{display:block;width:100%;height:249px;margin-top:16px;border:1px solid var(--border);border-radius:10px;padding:14px;font:14px/1.6 inherit;color:var(--ink);resize:vertical;outline:none;background:#fff}
+.essay-textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.essay-actions{padding-bottom:20px;border-bottom:1px solid var(--border)}
+.essay-actions .btn{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;white-space:nowrap}
+.essay-actions svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.essay-options{padding-top:19px}
+.essay-options h3,.essay-statistics h3{display:flex;align-items:center;gap:10px;margin:0 0 17px;font-size:16px;line-height:1.25}
+.essay-section-icon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;color:var(--primary)}
+.essay-section-icon svg{width:19px;height:19px;fill:currentColor}
+.essay-info{width:14px;height:14px;border:1px solid var(--primary-border);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);font-size:10px;font-weight:700}
+.essay-checkboxes{display:flex;flex-wrap:wrap;gap:16px 18px}
+.essay-checkboxes label{display:flex;align-items:center;gap:7px;font-size:12px;color:#353b4b;white-space:nowrap;cursor:pointer}
+.essay-checkboxes input{appearance:none;width:19px;height:19px;margin:0;border:1px solid var(--border);border-radius:5px;background:#fff;cursor:pointer}
+.essay-checkboxes input:checked{border-color:var(--primary);background:var(--primary);box-shadow:inset 0 0 0 4px #fff}
+.essay-tabs{display:grid;grid-template-columns:1fr 1fr;margin-top:15px;background:#f5f5fb;border-radius:10px;overflow:hidden}
+.essay-tabs button{border:0;padding:9px 12px;background:transparent;color:var(--ink);font:600 13px inherit;cursor:pointer}
+.essay-tabs button.active{background:var(--primary);color:#fff;border-radius:10px}
+.essay-target-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.essay-target-row label{font-size:13px;font-weight:600;color:#303646}
+.essay-number-wrap{display:flex;align-items:center;gap:9px;color:#303646;font-size:13px}
+.essay-number-wrap input{width:134px;border:1px solid var(--border);border-radius:9px;padding:8px 11px;color:var(--ink);font:600 14px inherit;outline:none}
+.essay-number-wrap input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.essay-targets{justify-content:space-between;gap:6px;margin-top:11px;flex-wrap:nowrap}
+.essay-targets .chip{padding:7px 12px;font-size:12px;min-width:48px}
+.essay-progress-summary{display:flex;justify-content:space-between;align-items:center;margin-top:25px;color:var(--ink);font-size:14px}
+.essay-progress-summary strong:last-child{font-size:15px}
+.essay-progress{height:9px;margin-top:9px;background:#e9eaf3}
+.essay-progress>i{background:var(--primary)}
+.essay-statistics{margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+.essay-statistics h3{margin-bottom:14px}
+.essay-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.essay-stat-grid .stat-box{position:relative;min-height:65px;padding:11px 7px 9px 47px;text-align:left;border-radius:11px}
+.essay-stat-grid .stat-box b{font-size:18px;line-height:1.2}
+.essay-stat-grid .stat-box>span:last-child{display:block;margin-top:3px;font-size:11px;white-space:nowrap}
+.essay-stat-icon{position:absolute;left:10px;top:14px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary);font-size:13px;font-weight:700}
+.essay-stat-icon.list-icon,.essay-stat-icon.layers-icon,.essay-stat-icon.doc-icon,.essay-stat-icon.clock-icon,.essay-stat-icon.book-icon{font-size:19px;font-weight:400}
+@media(max-width:960px){.essay-checkboxes{gap:12px}.essay-targets .chip{padding-left:9px;padding-right:9px}}
+@media(max-width:860px){.essay-tool-layout{grid-template-columns:1fr}.essay-textarea{height:220px}}
+@media(max-width:520px){.essay-panel{padding:16px}.essay-target-row{align-items:flex-start;flex-direction:column}.essay-number-wrap{width:100%}.essay-number-wrap input{flex:1}.essay-targets{overflow-x:auto;justify-content:flex-start;padding-bottom:3px}.essay-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.essay-checkboxes{display:grid;grid-template-columns:1fr;gap:10px}.essay-actions .btn{font-size:12px;padding-left:10px;padding-right:10px}}
 /* Keep the hero's top gap equal to one H1 line after removing the breadcrumb. */
 .page-hero{padding-top:clamp(26px,4vw,38px)}
 .page-hero p.hero-description{max-width:100%}
@@ -111,57 +159,71 @@ section.block.alt{background:#fff}
 </section>
 
 <div class="wrap" style="padding-bottom:36px">
-  <div class="tool-layout">
-    <div class="panel">
-      <h2>Your essay <small>paste or start typing</small></h2>
-      <textarea id="txt" class="tool-textarea" style="min-height:280px" placeholder="Paste your essay here…"></textarea>
-      <div class="btn-row">
-        <button class="btn btn-ghost btn-sm" id="clear">Clear</button>
-        <button class="btn btn-ghost btn-sm" id="copy">Copy text</button>
-        <button class="btn btn-ghost btn-sm" id="paste">Paste from clipboard</button>
+  <div class="essay-tool-layout">
+    <section class="essay-panel essay-input-panel">
+      <div class="essay-panel-heading">
+        <div class="essay-heading-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.75h9l3 3V20.25H6z"/><path d="M15 3.75v3h3M9 11h6M9 14.5h6M9 18h3"/></svg>
+        </div>
+        <div><h2>Your Essay</h2><p>Paste or type your essay below.</p></div>
+        <strong class="essay-live-count"><span id="words">0</span> words</strong>
       </div>
-    </div>
+      <textarea id="txt" class="essay-textarea" placeholder="Paste your essay here..."></textarea>
+      <div class="btn-row essay-actions">
+        <button class="btn btn-ghost btn-sm" id="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 4h4l1 3H9zM8 10v8M12 10v8M16 10v8M6 7l1 14h10l1-14"/></svg>Clear</button>
+        <button class="btn btn-ghost btn-sm" id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v11A1.5 1.5 0 0 0 5.5 18H8"/></svg>Copy Text</button>
+        <button class="btn btn-ghost btn-sm" id="paste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h6M9 4h6v3H9zM6 6H4v15h16V6h-2M8 11h8M8 15h6"/></svg>Paste from Clipboard</button>
+      </div>
+      <div class="essay-options">
+        <h3><span class="essay-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7zM19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z"/></svg></span>Counting Options <span class="essay-info" title="Choose which parts of your essay to exclude from the count">i</span></h3>
+        <div class="essay-checkboxes">
+          <label><input type="checkbox" id="excludeTitle"><span>Exclude Title</span></label>
+          <label><input type="checkbox" id="excludeCitations"><span>Exclude In-text Citations</span></label>
+          <label><input type="checkbox" id="excludeReferences"><span>Exclude References</span></label>
+        </div>
+      </div>
+    </section>
 
-    <div>
-      <div class="panel">
-        <h2>Word count</h2>
-        <div class="result" style="border:none;background:none;padding:0;text-align:left">
-          <div class="num" id="words" style="font-size:52px">0</div>
-          <div class="unit">words</div>
+    <section class="essay-panel essay-goal-panel">
+      <div class="essay-panel-heading">
+        <div class="essay-heading-icon goal-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6M15 6h3v3"/></svg>
         </div>
-        <div class="progress-wrap">
-          <div class="progress-head"><span id="progressLabel">Target: 1,000 words</span><span id="progressPct">0%</span></div>
-          <div class="progress" id="bar"><i id="barFill"></i></div>
-        </div>
-        <div class="warn-box" id="over">You're over your target by <b id="overBy">0</b> words.</div>
-        <div class="ok-box" id="done">Target reached, <b id="doneExtra">0</b> words to spare.</div>
-        <div style="margin-top:16px">
-          <label style="font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:8px">Set a target</label>
-          <div class="chip-row" id="targets">
-            <button class="chip" data-t="250">250</button>
-            <button class="chip" data-t="500">500</button>
-            <button class="chip" data-t="650">650</button>
-            <button class="chip" data-t="750">750</button>
-            <button class="chip active" data-t="1000">1,000</button>
-            <button class="chip" data-t="1500">1,500</button>
-            <button class="chip" data-t="2000">2,000</button>
-            <button class="chip" data-t="3000">3,000</button>
-          </div>
+        <div><h2>Word Goal</h2><p>Set a target or word limit for your essay.</p></div>
+      </div>
+      <div class="essay-tabs" role="tablist" aria-label="Word goal mode">
+        <button class="active" id="targetMode" role="tab" aria-selected="true">Target</button>
+        <button id="limitMode" role="tab" aria-selected="false">Word Limit</button>
+      </div>
+      <div class="essay-target-row">
+        <label for="targetInput" id="targetLabel">Target word count</label>
+        <div class="essay-number-wrap"><input id="targetInput" type="number" min="1" max="100000" value="1000"><span>words</span></div>
+      </div>
+      <div class="chip-row essay-targets" id="targets">
+        <button class="chip" data-t="250">250</button>
+        <button class="chip" data-t="500">500</button>
+        <button class="chip" data-t="650">650</button>
+        <button class="chip" data-t="750">750</button>
+        <button class="chip active" data-t="1000">1,000</button>
+        <button class="chip" data-t="1500">1,500</button>
+        <button class="chip" data-t="2000">2,000</button>
+      </div>
+      <div class="essay-progress-summary"><strong><span id="progressWords">0</span> / <span id="progressTarget">1,000</span> words</strong><strong id="progressPct">0%</strong></div>
+      <div class="progress essay-progress" id="bar"><i id="barFill"></i></div>
+      <div class="warn-box" id="over">You're over your target by <b id="overBy">0</b> words.</div>
+      <div class="ok-box" id="done">Target reached, <b id="doneExtra">0</b> words to spare.</div>
+      <div class="essay-statistics">
+        <h3><span class="essay-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V9M10 19V5M15 19v-8M20 19V3"/></svg></span>Detailed Statistics</h3>
+        <div class="stat-grid essay-stat-grid">
+          <div class="stat-box"><span class="essay-stat-icon">Aa</span><b id="chars">0</b><span>Characters</span></div>
+          <div class="stat-box"><span class="essay-stat-icon list-icon">☷</span><b id="sent">0</b><span>Sentences</span></div>
+          <div class="stat-box"><span class="essay-stat-icon layers-icon">≋</span><b id="para">0</b><span>Paragraphs</span></div>
+          <div class="stat-box"><span class="essay-stat-icon doc-icon">▤</span><b id="avgSent">0.0</b><span>Avg. sentence length</span></div>
+          <div class="stat-box"><span class="essay-stat-icon clock-icon">◷</span><b id="read">&lt; 1 min</b><span>Reading time</span></div>
+          <div class="stat-box"><span class="essay-stat-icon book-icon">▣</span><b id="pages">0.0</b><span>Double-spaced pages</span></div>
         </div>
       </div>
-
-      <div class="panel" style="margin-top:18px">
-        <h2>Detailed statistics</h2>
-        <div class="stat-grid">
-          <div class="stat-box"><b id="chars">0</b><span>Characters</span></div>
-          <div class="stat-box"><b id="sent">0</b><span>Sentences</span></div>
-          <div class="stat-box"><b id="para">0</b><span>Paragraphs</span></div>
-          <div class="stat-box"><b id="avgSent">0</b><span>Words / sentence</span></div>
-          <div class="stat-box"><b id="read">0s</b><span>Reading time</span></div>
-          <div class="stat-box"><b id="pages">0</b><span>Pages (dbl spaced)</span></div>
-        </div>
-      </div>
-    </div>
+    </section>
   </div>
 </div>
 
@@ -295,49 +357,72 @@ section.block.alt{background:#fff}
 (function(){
   var $=function(id){return document.getElementById(id)};
   var target=1000;
+  var mode='target';
+  function cleanText(t){
+    if($('excludeTitle').checked){t=t.replace(/^\s*[^\n]+\n/,'');}
+    if($('excludeCitations').checked){t=t.replace(/\s*\([^()\n]{1,80}\d{4}[a-z]?[^()\n]*\)/g,'').replace(/\s*\[[0-9,\- ]+\]/g,'');}
+    if($('excludeReferences').checked){t=t.replace(/\n\s*(references|bibliography)\s*\n[\s\S]*$/i,'');}
+    return t;
+  }
   function stats(){
-    var t=$('txt').value;
+    var raw=$('txt').value;
+    var t=cleanText(raw);
     var chars=t.length;
     var words=t.trim()?t.trim().split(/\s+/).length:0;
     var sents=(t.match(/[^.!?…]+[.!?…]+(\s|$)|[^.!?…]+$/g)||[]).filter(function(s){return s.trim()}).length;
     var paras=t.trim()?t.trim().split(/\n\s*\n+/).filter(function(p){return p.trim()}).length:0;
     $('words').textContent=words.toLocaleString();
+    $('progressWords').textContent=words.toLocaleString();
+    $('progressTarget').textContent=target.toLocaleString();
     $('chars').textContent=chars.toLocaleString();
     $('sent').textContent=sents.toLocaleString();
     $('para').textContent=paras.toLocaleString();
-    $('avgSent').textContent=sents?Math.round(words/sents):0;
+    $('avgSent').textContent=sents?(words/sents).toFixed(1):'0.0';
     $('read').textContent=fmtTime(words/238);
     $('pages').textContent=(words/500).toFixed(1);
     var pct=Math.min(100,Math.round(words/target*100));
     var bar=$('bar');
     $('barFill').style.width=pct+'%';
     $('progressPct').textContent=pct+'%';
-    $('progressLabel').textContent='Target: '+target.toLocaleString()+' words · '+words.toLocaleString()+' written';
-    bar.className='progress'+(words>target?' over':(pct>=90?' near':''));
+    bar.className='progress essay-progress'+(words>target?' over':(pct>=90?' near':''));
     if(words>target){
       $('over').classList.add('show');$('overBy').textContent=(words-target).toLocaleString();$('done').classList.remove('show');
-    }else if(words>=target*0.98){
+    }else if(words>=target*0.98 && words>0){
       $('done').classList.add('show');$('doneExtra').textContent=(target-words).toLocaleString();$('over').classList.remove('show');
     }else{
       $('over').classList.remove('show');$('done').classList.remove('show');
     }
   }
   function fmtTime(min){
-    if(min<=0)return'0s';
+    if(min<=0)return'< 1 min';
     var s=Math.round(min*60);
-    if(s<60)return s+'s';
+    if(s<60)return'< 1 min';
     var m=Math.floor(s/60);s=s%60;
-    return m+'m'+(s?' '+s+'s':'');
+    return m+' min'+(s?' '+s+' sec':'');
+  }
+  function setMode(next){
+    mode=next;
+    $('targetMode').classList.toggle('active',mode==='target');
+    $('limitMode').classList.toggle('active',mode==='limit');
+    $('targetMode').setAttribute('aria-selected',mode==='target');
+    $('limitMode').setAttribute('aria-selected',mode==='limit');
+    $('targetLabel').textContent=mode==='target'?'Target word count':'Word limit';
+    stats();
   }
   $('txt').addEventListener('input',stats);
+  ['excludeTitle','excludeCitations','excludeReferences'].forEach(function(id){$(id).addEventListener('change',stats)});
   $('clear').onclick=function(){$('txt').value='';stats();$('txt').focus()};
-  $('copy').onclick=function(){navigator.clipboard.writeText($('txt').value);var b=this;b.textContent='Copied!';setTimeout(function(){b.textContent='Copy text'},1500)};
-  $('paste').onclick=function(){var self=this;navigator.clipboard.readText().then(function(t){$('txt').value=t;stats()}).catch(function(){self.textContent='Use Ctrl+V instead';setTimeout(function(){self.textContent='Paste from clipboard'},2000)})};
+  $('copy').onclick=function(){navigator.clipboard.writeText($('txt').value);var b=this;b.lastChild.nodeValue='Copied!';setTimeout(function(){b.lastChild.nodeValue='Copy Text'},1500)};
+  $('paste').onclick=function(){var self=this;navigator.clipboard.readText().then(function(t){$('txt').value=t;stats()}).catch(function(){self.lastChild.nodeValue='Use Ctrl+V instead';setTimeout(function(){self.lastChild.nodeValue='Paste from Clipboard'},2000)})};
+  $('targetInput').addEventListener('input',function(){var value=parseInt(this.value,10);if(value>0){target=value;document.querySelectorAll('#targets .chip').forEach(function(x){x.classList.toggle('active',parseInt(x.dataset.t,10)===target)});stats()}});
+  $('targetMode').onclick=function(){setMode('target')};
+  $('limitMode').onclick=function(){setMode('limit')};
   document.querySelectorAll('#targets .chip').forEach(function(b){
     b.onclick=function(){
       document.querySelectorAll('#targets .chip').forEach(function(x){x.classList.remove('active')});
       b.classList.add('active');
       target=parseInt(b.dataset.t,10);
+      $('targetInput').value=target;
       stats();
     };
   });
