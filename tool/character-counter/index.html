@@ -32,7 +32,10 @@ section.block.alt{background:#fff}
 }
 
 /* Character Counter operation module — scoped to this page only. */
-.cc-wrap{padding-bottom:32px}
+.cc-wrap{padding-bottom:0}
+.cc-platform-section{padding-top:0}
+.cc-platform-section > .wrap.prose{padding-top:17px}
+.cc-platform-section .platform-limits{margin-top:0}
 .cc-workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(350px,.92fr);gap:18px;align-items:stretch}
 .cc-panel,.cc-density{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
 .cc-panel{padding:24px}
@@ -266,7 +269,7 @@ section.block.alt{background:#fff}
   </section>
 </div>
 
-<section class="block alt">
+<section class="block alt cc-platform-section">
   <div class="wrap prose">
     <section class="platform-limits" aria-labelledby="platform-limits-heading">
       <div class="platform-limits-head">
