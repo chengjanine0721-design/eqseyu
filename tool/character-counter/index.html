@@ -38,12 +38,14 @@
 .cc-head-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--primary-soft);color:var(--primary);flex:none}
 .cc-head-icon svg{width:19px;height:19px}
 .cc-panel-head h2{font-size:18px;line-height:1.25;letter-spacing:-.015em}
-.cc-kicker{display:inline-flex;margin-bottom:5px;padding:3px 9px;border-radius:999px;background:var(--primary-soft);color:#4a44d6;font-size:11px;font-weight:700;line-height:1.35}
-.cc-live-pill{display:inline-flex;align-items:center;gap:6px;margin-top:5px;padding:4px 9px;border-radius:999px;background:#ecfdf3;color:#16804a;font-size:11px;font-weight:600;line-height:1.35}
-.cc-live-pill:before{content:"";width:6px;height:6px;border-radius:50%;background:#22c55e}
+.cc-kicker{display:inline-flex;align-items:center;min-height:21px;margin-bottom:5px;padding:3px 9px;border-radius:999px;background:var(--primary-soft);color:#4a44d6;font-size:11px;font-weight:700;line-height:1.35;vertical-align:top}
 .cc-editor textarea{min-height:352px;border-radius:12px;background:#fcfcff;padding:16px;font-size:15px;line-height:1.65}
 .cc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.cc-actions .btn{padding:8px 13px;font-size:13px}
+.cc-actions .btn{padding:8px 13px;font-size:13px;background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(96,96,251,.28)}
+.cc-actions .btn:hover,.cc-actions .btn:focus-visible{background:var(--primary-hover);border-color:var(--primary-hover);color:#fff;box-shadow:0 3px 8px rgba(70,70,190,.34)}
+.cc-actions .btn:active{background:#3f3fb8;border-color:#3f3fb8;transform:translateY(1px);box-shadow:0 1px 3px rgba(45,45,150,.35)}
+.cc-actions .btn svg{width:15px;height:15px;flex:none}
+.cc-actions .cc-btn-label{line-height:1}
 .cc-primary-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
 .cc-primary-stat{padding:14px 12px;border:1px solid var(--primary-border);border-radius:12px;background:linear-gradient(180deg,#f4f3ff,#fff);min-width:0}
 .cc-primary-stat b{display:block;color:var(--primary);font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
@@ -186,17 +188,17 @@
       </div>
       <textarea id="input" placeholder="Type or paste your text here…" autofocus aria-label="Your text"></textarea>
       <div class="cc-actions">
-        <button class="btn btn-ghost" id="copy">Copy text</button>
-        <button class="btn btn-ghost" id="clear">Clear</button>
-        <button class="btn btn-primary" id="upper">UPPERCASE</button>
-        <button class="btn btn-primary" id="lower">lowercase</button>
+        <button class="btn btn-ghost" id="copy" title="Copy text to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="cc-btn-label">Copy text</span></button>
+        <button class="btn btn-ghost" id="clear" title="Clear text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7l1-3h4l1 3"/></svg><span class="cc-btn-label">Clear</span></button>
+        <button class="btn btn-primary" id="upper" title="Convert text to uppercase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 18 4-12 4 12M6.3 14h5.4M15 6h4M17 6v12M15 18h4"/></svg><span class="cc-btn-label">UPPERCASE</span></button>
+        <button class="btn btn-primary" id="lower" title="Convert text to lowercase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="3"/><path d="M11 15V9M11 12a3 3 0 1 1 0 6M16 12v6M16 15a3 3 0 1 1 3 3"/></svg><span class="cc-btn-label">lowercase</span></button>
       </div>
     </section>
 
     <section class="cc-panel cc-results" aria-labelledby="live-counts-heading">
       <div class="cc-panel-head">
         <span class="cc-head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7 15 3-4 3 2 5-7"/><circle cx="7" cy="15" r="1"/><circle cx="10" cy="11" r="1"/><circle cx="13" cy="13" r="1"/><circle cx="18" cy="6" r="1"/></svg></span>
-        <div><h2 id="live-counts-heading">Live Counts</h2><span class="cc-live-pill">Updates in real time</span></div>
+        <div><span class="cc-kicker">Live metrics</span><h2 id="live-counts-heading">Live Counts</h2></div>
       </div>
       <div class="cc-primary-stats">
         <div class="cc-primary-stat"><b id="s-chars">0</b><span>Characters</span></div>
@@ -374,8 +376,8 @@
   input.addEventListener('input',count);
   $('clear').onclick=function(){input.value="";input.focus();count();};
   $('copy').onclick=function(){
-    var b=this;
-    navigator.clipboard.writeText(input.value).then(function(){b.textContent="Copied!";setTimeout(function(){b.textContent="Copy text"},1500)});
+    var b=this, label=b.querySelector('.cc-btn-label');
+    navigator.clipboard.writeText(input.value).then(function(){label.textContent="Copied!";setTimeout(function(){label.textContent="Copy text"},1500)});
   };
   $('upper').onclick=function(){var p=input.selectionStart;input.value=input.value.toUpperCase();input.focus();input.setSelectionRange(p,p);count();};
   $('lower').onclick=function(){var p=input.selectionStart;input.value=input.value.toLowerCase();input.focus();input.setSelectionRange(p,p);count();};
