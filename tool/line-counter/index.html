@@ -39,6 +39,9 @@ section.block.alt{background:#fff}
 .lc-action svg{width:17px;height:17px;flex:0 0 17px}
 .lc-action:hover,.lc-action:focus-visible{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
 .lc-action:active{background:#e2dffd;border-color:var(--primary-hover);color:var(--primary-hover)}
+/* Stat box icon (map-pin) between the number and the label. */
+.stat-box .stat-icon{display:flex;justify-content:center;margin:6px 0 3px;color:var(--ink)}
+.stat-box .stat-icon svg{width:20px;height:20px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Line Counter","url":"https://eqseyu.com/tool/line-counter/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free line counter to count lines in text. See total lines, non-empty lines, blank lines and the longest line with this line count tool."}
@@ -229,12 +232,13 @@ function fmt(n){return n.toLocaleString()}
     var blank=lines.length-non;
     var longest=lines.reduce(function(a,l){return l.length>a.length?l:a},'');
     var words=(t.match(/\b\w+\b/g)||[]).length;
+    var icon='<span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>';
     $('stats').innerHTML=
-      '<div class="stat-box"><b>'+fmt(lines.length)+'</b><span>Total lines</span></div>'+
-      '<div class="stat-box"><b>'+fmt(non)+'</b><span>Non-empty lines</span></div>'+
-      '<div class="stat-box"><b>'+fmt(blank)+'</b><span>Blank lines</span></div>'+
-      '<div class="stat-box"><b>'+fmt(words)+'</b><span>Words</span></div>'+
-      '<div class="stat-box"><b>'+fmt(longest.length)+'</b><span>Longest line (chars)</span></div>';
+      '<div class="stat-box"><b>'+fmt(lines.length)+'</b>'+icon+'<span>Total lines</span></div>'+
+      '<div class="stat-box"><b>'+fmt(non)+'</b>'+icon+'<span>Non-empty lines</span></div>'+
+      '<div class="stat-box"><b>'+fmt(blank)+'</b>'+icon+'<span>Blank lines</span></div>'+
+      '<div class="stat-box"><b>'+fmt(words)+'</b>'+icon+'<span>Words</span></div>'+
+      '<div class="stat-box"><b>'+fmt(longest.length)+'</b>'+icon+'<span>Longest line (chars)</span></div>';
   }
   $('in').addEventListener('input',run);run();
   var copyBtn=$('copy'),clearBtn=$('clear');
