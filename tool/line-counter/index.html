@@ -43,7 +43,7 @@ section.block.alt{background:#fff}
 .stat-box .stat-icon{display:flex;justify-content:center;margin:6px 0 3px;color:var(--primary)}
 .stat-box .stat-icon svg{width:20px;height:20px}
 /* How to use the line counter — three-step guide (breaks out of the 760px prose). */
-.lc-howto{width:min(1032px,calc(100vw - 48px));margin:0 0 0 50%;transform:translateX(-50%);padding-top:8px}
+.lc-howto{width:min(1032px,calc(100vw - 48px));margin:0 0 0 50%;transform:translateX(-50%);padding-top:0}
 .lc-howto-head{text-align:center;margin:0 auto 26px}
 .lc-howto-head h2{margin:0;color:var(--ink);font-size:clamp(24px,3vw,30px);letter-spacing:-.025em;line-height:1.2}
 .lc-howto-subtitle{max-width:680px;margin:9px auto 0;color:var(--muted);font-size:15px;line-height:1.65}
@@ -71,7 +71,7 @@ section.block.alt{background:#fff}
   .lc-howto{width:calc(100vw - 48px)}
 }
 /* Understanding Line Counts — metric glossary + counting behaviour (breaks out of prose). */
-.lc-understand{width:min(1032px,calc(100vw - 48px));margin:34px 0 0 50%;transform:translateX(-50%);padding-top:4px}
+.lc-understand{width:min(1032px,calc(100vw - 48px));margin:48px 0 0 50%;transform:translateX(-50%);padding-top:0}
 .lc-understand-head{text-align:center;margin:0 auto 26px}
 .lc-understand-head h2{margin:0;color:var(--ink);font-size:clamp(24px,3vw,30px);letter-spacing:-.025em;line-height:1.2}
 .lc-understand-section{margin-top:30px}
@@ -103,6 +103,14 @@ section.block.alt{background:#fff}
   .lc-behaviours{grid-template-columns:1fr}
 }
 /* FAQ full width like other sections; larger, better-balanced type (matches upper-case-generator). */
+/* Uniform vertical rhythm: equal 48px spacing between body modules (howto/understand/FAQ/related). */
+section.block.alt .wrap.prose{padding-top:0;padding-bottom:0}
+section.block.alt{padding:0}
+section.block.alt + section.block, section.block.alt + section.block + section.block{padding:0}
+.lc-howto{margin-top:48px}
+.lc-understand{margin-top:48px}
+.faq-summary-wrap{margin-top:48px}
+.sec-head.rt-head{margin-top:48px}
 .faq-summary-wrap>h2{margin:0 0 28px}
 .faq-summary-wrap details.faq summary{font-size:17px;padding:16px 20px}
 .faq-summary-wrap details.faq .faq-body{font-size:15px;padding:0 20px 18px}
@@ -227,7 +235,7 @@ details.faq summary h3{display:inline;margin:0;font-size:17px;font-weight:700;co
   </div>
 </section>
 
-<div class="wrap" style="padding-bottom:24px">
+<div class="wrap" style="padding-bottom:0">
   <div class="panel">
 
     <div class="lc-actions">
