@@ -167,6 +167,19 @@ section.block.alt{background:#fff}
   .cc-density-head{display:block}
   .cc-density-note{display:block;margin-top:3px}
 }
+
+/* FAQ module — matched to the Google Meta Counter reference, scoped to this page. */
+.cc-faq-head{max-width:880px;margin:0 auto 16px;text-align:center}
+.cc-faq-head h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.22}
+.cc-faq{max-width:880px;margin:0 auto}
+.cc-faq details.faq{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:0;margin-bottom:10px;overflow:hidden}
+.cc-faq details.faq summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:17px;list-style:none;position:relative;padding-right:44px}
+.cc-faq details.faq summary::-webkit-details-marker{display:none}
+.cc-faq details.faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--primary);font-size:20px;font-weight:400}
+.cc-faq details.faq[open] summary::after{content:"–"}
+.cc-faq details.faq .faq-body{padding:0 18px 16px;color:var(--muted);font-size:15px}
+.cc-faq details.faq:last-child{margin-bottom:0}
+.cc-faq details.faq summary h3{display:inline;margin:0;font:inherit;color:inherit;letter-spacing:inherit}
 </style>
 <script type="application/ld+json">
 {
@@ -375,11 +388,16 @@ section.block.alt{background:#fff}
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><h2>Common questions</h2><p>Short answers to what this page is used for.</p></div>
-    <div class="grid grid-3">
-      <div class="card"><h3>How many characters is this text?</h3><p>Paste it above. The panel shows characters with spaces, characters without spaces, words, sentences and paragraphs at the same moment.</p></div>
-      <div class="card"><h3>Can I use it as a word count checker?</h3><p>Yes. The totals refresh on every keystroke, so you can trim a draft until it fits the limit you were given.</p></div>
-      <div class="card"><h3>Do spaces and line breaks count?</h3><p>Both figures are on screen. Most platforms count spaces, so the first character total includes them.</p></div>
+    <div class="cc-faq-head"><h2>Frequently Asked Questions</h2></div>
+    <div class="cc-faq">
+      <details class="faq"><summary><h3>Do spaces count as characters?</h3></summary><div class="faq-body">Yes. Spaces count toward the total character count. This tool also shows a separate count without spaces.</div></details>
+      <details class="faq"><summary><h3>Do line breaks count as characters?</h3></summary><div class="faq-body">Line breaks may affect character counts depending on how they are processed. Different tools and platforms may handle them differently.</div></details>
+      <details class="faq"><summary><h3>How are emojis and special characters counted?</h3></summary><div class="faq-body">Some emojis and special characters contain multiple Unicode code points. Different tools may count them differently, even when they appear as a single symbol.</div></details>
+      <details class="faq"><summary><h3>Why is my character count different from Microsoft Word or Google Docs?</h3></summary><div class="faq-body">Different tools may handle spaces, line breaks, and special characters differently. Hidden characters and formatting can also affect the results.</div></details>
+      <details class="faq"><summary><h3>Can I set a custom character limit?</h3></summary><div class="faq-body">Yes. Choose a preset limit or select Custom to enter your own. Compare your text length with the limit as you edit.</div></details>
+      <details class="faq"><summary><h3>Does this character counter also count words?</h3></summary><div class="faq-body">Yes. It also counts words, sentences, paragraphs, and lines, and estimates reading and speaking time.</div></details>
+      <details class="faq"><summary><h3>Does this character counter follow X's character-counting rules?</h3></summary><div class="faq-body">No. This tool uses general character counting, while X applies weighted rules. Try our Twitter Character Counter for accurate post counts.</div></details>
+      <details class="faq"><summary><h3>Is my text uploaded or stored?</h3></summary><div class="faq-body">No. Your text is processed directly in your browser and isn't uploaded to our servers.</div></details>
     </div>
   </div>
 </section>
