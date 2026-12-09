@@ -31,16 +31,27 @@
 
 /* Character Counter operation module — scoped to this page only. */
 .cc-wrap{padding-bottom:32px}
-.cc-workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(350px,.92fr);gap:18px;align-items:stretch}
+.cc-workspace{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:16px;align-items:start}
 .cc-panel,.cc-density{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
 .cc-panel{padding:24px}
+.cc-results{padding:20px}
+.cc-results .cc-panel-head{margin-bottom:12px}
+.cc-results .cc-primary-stats{gap:8px;margin-bottom:12px}
+.cc-results .cc-primary-stat{padding:10px 9px}
+.cc-results .cc-primary-stat b{font-size:26px}
+.cc-results .cc-primary-stat span{margin-top:3px;font-size:11px}
+.cc-results .cc-detail-stats{margin-bottom:12px}
+.cc-results .cc-detail{padding-top:6px;padding-bottom:6px}
+.cc-results .cc-limit-head{margin-bottom:7px}
+.cc-results .cc-limit-options{margin-bottom:7px}
+.cc-results .cc-limit-options button{padding:5px 8px}
+.cc-results .cc-limit-input{padding:7px 10px}
+.cc-results .cc-limit-status{min-height:14px;margin-top:3px}
 .cc-panel-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
 .cc-head-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--primary-soft);color:var(--primary);flex:none}
 .cc-head-icon svg{width:19px;height:19px}
 .cc-panel-head h2{font-size:18px;line-height:1.25;letter-spacing:-.015em}
 .cc-kicker{display:inline-flex;margin-bottom:5px;padding:3px 9px;border-radius:999px;background:var(--primary-soft);color:#4a44d6;font-size:11px;font-weight:700;line-height:1.35}
-.cc-live-pill{display:inline-flex;align-items:center;gap:6px;margin-top:5px;padding:4px 9px;border-radius:999px;background:#ecfdf3;color:#16804a;font-size:11px;font-weight:600;line-height:1.35}
-.cc-live-pill:before{content:"";width:6px;height:6px;border-radius:50%;background:#22c55e}
 .cc-editor textarea{min-height:352px;border-radius:12px;background:#fcfcff;padding:16px;font-size:15px;line-height:1.65}
 .cc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .cc-actions .btn{padding:8px 13px;font-size:13px}
@@ -64,8 +75,6 @@
 .cc-limit-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
 .cc-limit-status{min-height:18px;margin-top:5px;color:var(--muted);font-size:12px}
 .cc-limit-status.over{color:var(--danger);font-weight:600}
-.cc-privacy{display:flex;gap:8px;margin-top:12px;padding:10px 11px;border-radius:9px;background:#f8f9fa;color:var(--muted);font-size:11.5px;line-height:1.45}
-.cc-privacy svg{width:15px;height:15px;color:var(--primary);flex:none;margin-top:1px}
 .cc-density{margin-top:18px;padding:22px 24px;box-shadow:var(--shadow)}
 .cc-density-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .cc-density h2{font-size:17px;letter-spacing:-.015em}
@@ -184,7 +193,7 @@
         <span class="cc-head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6 4 4M5 19l3.5-.8L18.5 8.2a2.1 2.1 0 0 0-3-3L5.5 15.2 5 19Z"/><path d="M13 7l4 4"/></svg></span>
         <div><span class="cc-kicker">Character Counter</span><h2 id="your-text-heading">Your Text</h2></div>
       </div>
-      <textarea id="input" placeholder="Type or paste your text here…" autofocus aria-label="Your text"></textarea>
+      <textarea id="input" placeholder="Type or paste your text here…" autofocus aria-label="Your text">Character limits are everywhere. A post caps at 280 characters, an SMS at 160, a title tag at 60. Paste a draft here and both counts appear instantly, exactly.</textarea>
       <div class="cc-actions">
         <button class="btn btn-ghost" id="copy">Copy text</button>
         <button class="btn btn-ghost" id="clear">Clear</button>
@@ -196,7 +205,7 @@
     <section class="cc-panel cc-results" aria-labelledby="live-counts-heading">
       <div class="cc-panel-head">
         <span class="cc-head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7 15 3-4 3 2 5-7"/><circle cx="7" cy="15" r="1"/><circle cx="10" cy="11" r="1"/><circle cx="13" cy="13" r="1"/><circle cx="18" cy="6" r="1"/></svg></span>
-        <div><h2 id="live-counts-heading">Live Counts</h2><span class="cc-live-pill">Updates in real time</span></div>
+        <div><h2 id="live-counts-heading">Live Counts</h2></div>
       </div>
       <div class="cc-primary-stats">
         <div class="cc-primary-stat"><b id="s-chars">0</b><span>Characters</span></div>
@@ -218,7 +227,6 @@
         <input class="cc-limit-input" id="character-limit" type="number" min="1" inputmode="numeric" placeholder="Enter a custom limit">
         <div class="cc-limit-status" id="limit-status"></div>
       </div>
-      <div class="cc-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Your text stays private — everything runs in your browser.</span></div>
     </section>
   </div>
 
@@ -393,6 +401,7 @@
   limitInput.addEventListener('input',function(){document.querySelectorAll('.cc-limit-options button').forEach(function(b){b.classList.toggle('active',b.dataset.limit===limitInput.value&&b.dataset.limit!=="")});updateLimit();});
   document.querySelectorAll('.cc-limit-options button').forEach(function(button){button.onclick=function(){limitInput.value=button.dataset.limit;document.querySelectorAll('.cc-limit-options button').forEach(function(b){b.classList.toggle('active',b===button)});limitInput.focus();updateLimit();};});
   updateLimit();
+  count();
 })();
 </script>
 </body>
