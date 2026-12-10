@@ -238,7 +238,10 @@ h2.cc-section-title{font-size:clamp(24px,3vw,30px);font-weight:700}
 }
 /* Accepted lower-module rhythm and H2 treatment; scoped to this page only. */
 body h2{font-family:Galano,sans-serif!important;font-size:clamp(24px,3vw,30px)!important;font-weight:700!important;line-height:1.2!important;letter-spacing:-.025em!important}
-.cc-density{margin-top:var(--cc-module-gap)}
+/* Restore the original operation and keyword-density typography/rhythm only. */
+.cc-panel-head h2{font-size:18px!important;font-weight:700!important;line-height:1.25!important;letter-spacing:-.015em!important}
+.cc-density h2{font-size:17px!important;font-weight:700!important;line-height:inherit!important;letter-spacing:-.015em!important}
+.cc-density{margin-top:10px}
 .cc-faq-section{padding-bottom:0}
 .cc-faq-section + section.block{padding-top:var(--cc-module-gap);padding-bottom:0}
 section.block:last-of-type{padding-bottom:0}
