@@ -158,6 +158,18 @@ section.block.alt{background:#fff}
 .academic-copy li{display:flex;align-items:flex-start;gap:9px;color:#625b91;font-size:14px;line-height:1.4;margin:10px 0}
 .academic-copy li:before{content:'✓';display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;flex:0 0 21px;border-radius:50%;background:#7558ee;color:#fff;font-size:13px;font-weight:800}
 @media(max-width:760px){.academic-section{padding:44px 0 52px}.academic-head h2{font-size:24px}.academic-grid{grid-template-columns:1fr}.academic-card{grid-template-columns:38% 62%;padding:16px}.academic-visual{height:150px;margin-right:14px}.academic-visual svg{width:115px;height:125px}.academic-copy h3{font-size:18px}.academic-copy li{font-size:13px;gap:6px}.academic-copy li:before{width:18px;height:18px;flex-basis:18px;font-size:11px}}
+.cc-faq-section{padding:60px 0 68px}
+.cc-faq-head{max-width:880px;margin:0 auto 16px;text-align:center}
+.cc-faq-head h2{font-size:28px;letter-spacing:-.02em;line-height:1.22;color:#11143f;margin:0}
+.cc-faq{max-width:880px;margin:0 auto}
+.cc-faq details.faq{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:0;margin-bottom:10px;overflow:hidden}
+.cc-faq details.faq summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:17px;list-style:none;position:relative;padding-right:44px;color:var(--ink)}
+.cc-faq details.faq summary::-webkit-details-marker{display:none}
+.cc-faq details.faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--primary);font-size:20px;font-weight:400}
+.cc-faq details.faq[open] summary::after{content:"–"}
+.cc-faq details.faq .faq-body{padding:0 18px 16px;color:var(--muted);font-size:15px;line-height:1.55}
+.cc-faq details.faq:last-child{margin-bottom:0}
+@media(max-width:760px){.cc-faq-section{padding:44px 0 52px}.cc-faq-head h2{font-size:24px}.cc-faq details.faq summary{font-size:16px;padding:13px 16px;padding-right:40px}.cc-faq details.faq .faq-body{padding:0 16px 14px;font-size:14px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Words to Pages Calculator","url":"https://eqseyu.com/tool/words-to-page-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert word counts to page counts and back, based on font, size, line spacing and page format."}
@@ -433,12 +445,19 @@ section.block.alt{background:#fff}
         <article class="academic-card"><div class="academic-visual"><svg viewBox="0 0 145 145"><path d="M28 50l45-25 45 25-45 25z" class="soft"/><path d="M28 50v14l45 25 45-25V50M28 78v14l45 25 45-25V78"/><path d="M28 64l45 25 45-25"/></svg></div><div class="academic-copy"><h3>Manuscript Page Estimate</h3><ul><li>About 250 words per page</li><li>A common estimate for novels</li><li>Also used for book drafts</li></ul></div></article>
       </div>
     </section>
-    <h2>Frequently asked questions</h2>
-    <details class="faq"><summary>How many pages is 1,000 words?</summary><div class="faq-body">About 2 pages single spaced or 4 pages double spaced in 12 pt Times New Roman on A4 with 1 inch margins. In 11 pt Arial single spaced it's closer to 1.8 pages.</div></details>
-    <details class="faq"><summary>How many words are on one page?</summary><div class="faq-body">A standard double spaced page holds about 250 words. A single spaced page holds about 500. This is the convention publishers and universities use for quick estimates.</div></details>
-    <details class="faq"><summary>Does this calculator count spaces?</summary><div class="faq-body">It works in words, not characters. Spacing between words is already baked into the words per page constants. If you need character counts, use our <a href="/tool/character-counter/">character counter</a>.</div></details>
-    <details class="faq"><summary>Why is my Word document longer than the estimate?</summary><div class="faq-body">Word adds space before/after paragraphs by default, plus a title block, page numbers and headings. Set paragraph spacing to zero and the estimate will match more closely.</div></details>
-    <details class="faq"><summary>Is this tool free and private?</summary><div class="faq-body">Yes, no sign up, no upload, and all math runs in your browser.</div></details>
+    <section class="block cc-faq-section">
+      <div class="wrap">
+        <div class="cc-faq-head"><h2>Frequently Asked Questions</h2></div>
+        <div class="cc-faq">
+          <details class="faq"><summary>How Many Pages Is 1,000 Words?</summary><div class="faq-body">About 2 pages single-spaced, 3 pages with 1.5 spacing, or 4 pages double-spaced, using standard formatting.</div></details>
+          <details class="faq"><summary>How Many Words Fit on One Page?</summary><div class="faq-body">A page typically holds about 500 words single-spaced, 333 words with 1.5 spacing, or 250 words double-spaced.</div></details>
+          <details class="faq"><summary>How Many Words Are in a 5-Page Double-Spaced Paper?</summary><div class="faq-body">A 5-page double-spaced paper typically contains around 1,250–1,300 words, depending on the font, margins, and paper size.</div></details>
+          <details class="faq"><summary>Can I Convert Pages to Words?</summary><div class="faq-body">Yes. Select Pages to Words, enter the number of pages, and choose your document formatting to estimate the total word count.</div></details>
+          <details class="faq"><summary>Why Is My Word Document Page Count Different from the Estimate?</summary><div class="faq-body">Actual page counts may vary due to paragraph spacing, headings, blank lines, page breaks, and other document formatting elements.</div></details>
+          <details class="faq"><summary>Does the Calculator Include Headings, Images, and Blank Lines?</summary><div class="faq-body">No. The calculator estimates continuous body text and excludes headings, images, blank lines, title pages, and references.</div></details>
+        </div>
+      </div>
+    </section>
   </div>
 </section>
 
