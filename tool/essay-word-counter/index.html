@@ -94,9 +94,12 @@
 .essay-treatment.included{background:#6430e8;color:#fff}.essay-treatment.often{background:#8b6bea;color:#fff}.essay-treatment.depends{background:#d8cff8;color:#49328f}.essay-treatment.excluded{background:#e1dafa;color:#49328f}.essay-treatment.excluded-light{background:#eeeafd;color:#49328f}
 .essay-counts-important{display:flex;align-items:flex-start;gap:12px;margin-top:28px;padding:17px 20px;border-radius:14px;background:var(--primary-soft);color:#303344;font-size:13px;line-height:1.55}
 .essay-counts-important strong{color:#171b40}.essay-counts-info{width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 21px;border:2px solid var(--primary);border-radius:50%;color:var(--primary);font-size:13px;font-weight:700}
-.essay-faq-section .prose{max-width:1070px;margin:0 auto}
-.essay-faq-section .prose h2{margin:0 0 22px;text-align:center}
-.essay-faq-section .prose .faq{margin-bottom:10px}
+.essay-faq-section .faq-summary-wrap{max-width:948px;margin:0 auto;padding:0 24px}
+.essay-faq-section .faq-summary-wrap>h2{margin:0 0 28px;text-align:center;color:var(--ink);font-size:clamp(24px,3vw,30px);font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.essay-faq-section .faq-summary-wrap details.faq summary{font-size:17px;padding:16px 20px}
+.essay-faq-section .faq-summary-wrap details.faq summary h3{display:inline;margin:0;font-size:17px;font-weight:700;color:inherit;letter-spacing:inherit}
+.essay-faq-section .faq-summary-wrap details.faq .faq-body{font-size:15px;padding:0 20px 18px}
+.essay-faq-section .faq-summary-wrap .faq{margin-bottom:10px}
 @media(max-width:960px){.essay-counts-table th,.essay-counts-table td{padding-left:14px;padding-right:14px}}
 @media(max-width:720px){.essay-content-section,.essay-counts-section,.essay-sentence-section{padding:36px 0}.essay-content-section+.essay-content-section{padding-top:36px}.essay-counts-title{font-size:24px}.essay-counts-card{overflow-x:auto}.essay-counts-table{min-width:800px}.essay-counts-important{font-size:12px;padding:14px 16px}}
 
@@ -371,13 +374,15 @@ section.block.alt{background:#fff}
 </section>
 
 <section class="block essay-content-section essay-faq-section">
-  <div class="wrap prose">
-    <h2>Frequently asked questions</h2>
-    <details class="faq"><summary>How many words should a 1,000 word essay have in each section?</summary><div class="faq-body">A balanced split: introduction ~100 words, four body paragraphs of ~180 words each, and a conclusion ~120 words. That leaves a little headroom for closing sentences.</div></details>
-    <details class="faq"><summary>How many pages is a 1,000 word essay?</summary><div class="faq-body">About 4 pages double spaced in 12 pt Times New Roman, or 2 pages single spaced. Use our <a href="/tool/words-to-page-calculator/">words to pages calculator</a> for other fonts and spacing.</div></details>
-    <details class="faq"><summary>Does the counter include the title?</summary><div class="faq-body">Yes, every word you paste is counted. Leave the title out of the box if your rubric excludes it.</div></details>
-    <details class="faq"><summary>Is there a length limit?</summary><div class="faq-body">No. The counter handles essays from 50 to 20,000+ words instantly.</div></details>
-    <details class="faq"><summary>Is my essay uploaded anywhere?</summary><div class="faq-body">No. All counting happens locally in your browser, nothing is transmitted or stored.</div></details>
+  <div class="wrap faq-summary-wrap">
+    <h2>Frequently Asked Questions</h2>
+    <details class="faq"><summary><h3>How should I divide a 1,000-word essay?</h3></summary><div class="faq-body">A common structure is 10% for the introduction, 80% for the body, and 10% for the conclusion. For a 1,000-word essay, this equals approximately 100, 800, and 100 words.</div></details>
+    <details class="faq"><summary><h3>How many pages is a 1,000-word essay?</h3></summary><div class="faq-body">A 1,000-word essay typically takes 4 pages double-spaced or 2 pages single-spaced, using 12-point Times New Roman and standard margins.</div></details>
+    <details class="faq"><summary><h3>Do citations, quotations, and references count toward an essay word limit?</h3></summary><div class="faq-body">Direct quotations and in-text citations are often included, while reference lists are commonly excluded. Always check your assignment guidelines for specific rules.</div></details>
+    <details class="faq"><summary><h3>Do titles and headings count toward an essay word count?</h3></summary><div class="faq-body">It depends on your assignment. Some institutions include titles and headings, while others exclude them.</div></details>
+    <details class="faq"><summary><h3>How much can I go over an essay word limit?</h3></summary><div class="faq-body">There is no universal allowance. Some assignments permit a 10% margin, while others enforce a strict maximum.</div></details>
+    <details class="faq"><summary><h3>Why is my essay word count different from Microsoft Word or Google Docs?</h3></summary><div class="faq-body">Word counters may handle hyphenated words, numbers, symbols, and document elements differently. These differences can lead to slightly different results.</div></details>
+    <details class="faq"><summary><h3>Is my essay text uploaded or stored?</h3></summary><div class="faq-body">No. Eqseyu processes your text locally in your browser using JavaScript. Your essay is not uploaded to or stored on Eqseyu's servers.</div></details>
   </div>
 </section>
 
