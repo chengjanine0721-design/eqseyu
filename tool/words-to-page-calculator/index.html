@@ -99,6 +99,29 @@ section.block.alt{background:#fff}
   .reference-table th,.reference-table td{padding:0 12px}
   .reference-note{align-items:flex-start;padding:14px 16px}
 }
+.howto-section{padding:60px 0 68px}
+.howto-title{text-align:center;font-size:30px;color:#11143f;margin:0 0 30px;letter-spacing:-.02em}
+.howto-flow{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:center;gap:12px}
+.howto-card{min-height:250px;padding:22px 20px;border:1px solid #e7e3f4;border-radius:16px;background:#fff;box-shadow:0 8px 22px rgba(75,56,160,.08)}
+.howto-card-head{display:flex;align-items:center;gap:10px;color:#11143f;font-size:16px;font-weight:800}
+.howto-step{display:inline-flex;align-items:center;justify-content:center;width:34px;height:26px;border-radius:8px;background:#eeeaff;color:#5b42e8;font-size:14px;font-weight:800}
+.howto-card p{margin:12px 0 20px;color:#6b6880;font-size:14px;line-height:1.55}
+.howto-arrow{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#6844e8;color:#fff;font-size:20px;font-weight:700;box-shadow:0 4px 10px rgba(104,68,232,.25)}
+.howto-demo{padding:12px;border:1px solid #eeeaf7;border-radius:12px;background:#fbfaff}
+.howto-toggle{display:flex;gap:3px;padding:4px;background:#f0eef7;border-radius:10px}
+.howto-toggle span{flex:1;text-align:center;padding:8px 4px;border-radius:8px;color:#6b6880;font-size:12px;font-weight:600;white-space:nowrap}
+.howto-toggle span.active{background:#fff;color:#543be3;box-shadow:0 1px 4px rgba(5,10,39,.12)}
+.howto-input-label{font-size:12px;font-weight:700;color:#282541;margin-bottom:6px}
+.howto-input{height:38px;padding:9px 12px;border:1px solid #ddd9eb;border-radius:9px;background:#fff;color:#282541;font-size:13px}
+.howto-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.howto-presets span{padding:6px 3px;border:1px solid #e4e0ef;border-radius:8px;text-align:center;color:#77738a;font-size:11px}
+.howto-presets span.active{border-color:#6844e8;color:#543be3;background:#f2efff;font-weight:700}
+.howto-result{display:flex;align-items:center;justify-content:space-between;padding:18px 16px;border-radius:12px;background:#f2efff}
+.howto-result strong{display:block;color:#5538e5;font-size:23px;line-height:1.15}
+.howto-result small{display:block;margin-top:6px;color:#77738a;font-size:11px}
+.howto-result-stat{text-align:center;border-left:1px solid #ddd6fb;padding-left:18px}
+.howto-result-stat b{font-size:22px;color:#4c4667}
+@media(max-width:900px){.howto-flow{grid-template-columns:1fr;gap:14px}.howto-arrow{margin:auto;transform:rotate(90deg)}.howto-card{min-height:0}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Words to Pages Calculator","url":"https://eqseyu.com/tool/words-to-page-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert word counts to page counts and back, based on font, size, line spacing and page format."}
@@ -327,27 +350,33 @@ section.block.alt{background:#fff}
   </div>
 </section>
 
+<section class="block howto-section">
+  <div class="wrap">
+    <h2 class="howto-title">How to Use the Words to Pages Calculator</h2>
+    <div class="howto-flow">
+      <article class="howto-card">
+        <div class="howto-card-head"><span class="howto-step">01</span><span>Choose a Conversion Mode</span></div>
+        <p>Select Words to Pages to estimate page count, or Pages to Words to convert.</p>
+        <div class="howto-demo"><div class="howto-toggle"><span class="active">Words → Pages</span><span>Pages → Words</span></div></div>
+      </article>
+      <div class="howto-arrow">→</div>
+      <article class="howto-card">
+        <div class="howto-card-head"><span class="howto-step">02</span><span>Enter Your Number</span></div>
+        <p>Type the word count or page count, or choose a quick preset.</p>
+        <div class="howto-demo"><div class="howto-input-label">Number of words</div><div class="howto-input">1,000</div><div class="howto-presets"><span>250</span><span>500</span><span>750</span><span class="active">1,000</span></div></div>
+      </article>
+      <div class="howto-arrow">→</div>
+      <article class="howto-card">
+        <div class="howto-card-head"><span class="howto-step">03</span><span>Set Formatting and View Results</span></div>
+        <p>Choose your font, size, line spacing, paper size, and margins, then check the results.</p>
+        <div class="howto-result"><div><small>ESTIMATED PAGE COUNT</small><strong>4 pages</strong></div><div class="howto-result-stat"><b>258</b><small>Words per page</small></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="block">
   <div class="wrap prose">
-    <h2>How to use the words to pages calculator</h2>
-    <ol>
-      <li><strong>Choose the direction.</strong> Pick <em>Words → Pages</em> if you know your word count and need the page count. Pick <em>Pages → Words</em> if you have a page limit and need to know how much you can write.</li>
-      <li><strong>Enter the number.</strong> Type your word count (or page count) in the box, the result updates instantly.</li>
-      <li><strong>Match your document settings.</strong> Font, size, line spacing, paper size and margins each change how many words fit on a page. Set them to match your assignment or template.</li>
-      <li><strong>Read the result.</strong> The big number is your estimated page count. Below it you'll see the words per page figure the estimate is based on.</li>
-    </ol>
-
-    <h2>Why the font and spacing matter so much</h2>
-    <p>A page holds its words in a fixed area, so anything that changes line height or character width changes the count:</p>
-    <table>
-      <tr><th>Setting</th><th>Effect on words per page</th></tr>
-      <tr><td>Double spacing</td><td>Halves the words per page compared with single spacing</td></tr>
-      <tr><td>1.5 line spacing</td><td>About two thirds of the single spaced count</td></tr>
-      <tr><td>Larger font (14 pt vs 12 pt)</td><td>Roughly 25 to 30% fewer words per page</td></tr>
-      <tr><td>Wider margins (1.25 in vs 1 in)</td><td>About 10% fewer words per page</td></tr>
-      <tr><td>Narrower margins (0.5 in)</td><td>About 20% more words per page</td></tr>
-    </table>
-
     <h2>Common academic requirements</h2>
     <ul>
       <li><strong>Double spaced, 12 pt Times New Roman</strong> is the MLA standard, plan on <strong>250 words per page</strong>.</li>
