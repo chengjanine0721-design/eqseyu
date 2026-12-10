@@ -172,6 +172,11 @@ section.block.alt{background:#fff}
             <option value="arial">Arial</option>
             <option value="calibri">Calibri</option>
             <option value="garamond">Garamond</option>
+            <option value="georgia">Georgia</option>
+            <option value="helvetica">Helvetica</option>
+            <option value="verdana">Verdana</option>
+            <option value="courier">Courier New</option>
+            <option value="tahoma">Tahoma</option>
           </select>
         </div>
         <div class="field">
@@ -181,6 +186,11 @@ section.block.alt{background:#fff}
             <option value="11">11 pt</option>
             <option value="10">10 pt</option>
             <option value="14">14 pt</option>
+            <option value="8">8 pt</option>
+            <option value="9">9 pt</option>
+            <option value="13">13 pt</option>
+            <option value="16">16 pt</option>
+            <option value="18">18 pt</option>
           </select>
         </div>
       </div>
@@ -192,6 +202,9 @@ section.block.alt{background:#fff}
             <option value="single">Single (1.0)</option>
             <option value="onehalf">1.5 lines (1.5)</option>
             <option value="double" selected>Double (2.0)</option>
+            <option value="1.15">Multiple (1.15)</option>
+            <option value="1.2">Multiple (1.2)</option>
+            <option value="1.25">Multiple (1.25)</option>
           </select>
         </div>
         <div class="field">
@@ -199,6 +212,9 @@ section.block.alt{background:#fff}
           <select id="paper">
             <option value="letter">US Letter (8.5 × 11 in)</option>
             <option value="a4" selected>A4 (210 × 297 mm)</option>
+            <option value="legal">US Legal (8.5 × 14 in)</option>
+            <option value="tabloid">Tabloid (11 × 17 in)</option>
+            <option value="executive">Executive (7.25 × 10.5 in)</option>
           </select>
         </div>
       </div>
@@ -210,6 +226,8 @@ section.block.alt{background:#fff}
           <option value="0.75">0.75 inch (1.91 cm)</option>
           <option value="0.5">0.5 inch (1.27 cm)</option>
           <option value="1.25">1.25 inch (3.18 cm)</option>
+          <option value="1.5">1.5 inch (3.81 cm)</option>
+          <option value="2">2 inches (5.08 cm)</option>
         </select>
       </div>
 
@@ -395,11 +413,11 @@ section.block.alt{background:#fff}
 
 <script>
 (function(){
-  var fontF={times:1,arial:1.08,calibri:1.14,garamond:.86};
-  var sizeF={'10':1.22,'11':1.11,'12':1,'14':.86};
-  var spaceF={single:1,onehalf:1/1.5,double:.5};
-  var paperF={letter:1,a4:1.03};
-  var marginF={'1':1,'0.75':1.11,'0.5':1.22,'1.25':.9};
+  var fontF={times:1,arial:1.08,calibri:1.14,garamond:.86,georgia:.98,helvetica:1.08,verdana:1.12,courier:.72,tahoma:1.08};
+  var sizeF={'8':1.5,'9':1.35,'10':1.22,'11':1.11,'12':1,'13':.92,'14':.86,'16':.76,'18':.68};
+  var spaceF={single:1,onehalf:1/1.5,double:.5,'1.15':1/1.15,'1.2':1/1.2,'1.25':1/1.25};
+  var paperF={letter:1,a4:1.03,legal:1.27,tabloid:1.72,executive:.88};
+  var marginF={'1':1,'0.75':1.11,'0.5':1.22,'1.25':.9,'1.5':.82,'2':.67};
   var mode='w2p';
   var $=function(id){return document.getElementById(id)};
   var BASE=500; // words on one single-spaced 12pt Times Letter page
@@ -447,7 +465,7 @@ section.block.alt{background:#fff}
   }
   function labelSpacing(){
     var s=$('spacing').value;
-    return s==='double'?'double-spaced':s==='onehalf'?'1.5-spaced':'single-spaced';
+    return s==='double'?'double-spaced':s==='onehalf'?'1.5-spaced':s==='single'?'single-spaced':s+' line spacing';
   }
   function setMode(nextMode, clearValue){
     mode=nextMode;
