@@ -31,9 +31,11 @@ input::placeholder{color:#b9b6c7;opacity:1}
 .settings-summary{border-top:1px solid #e8e6ef;margin-top:16px;padding-top:14px;display:flex;flex-direction:column;gap:6px;color:#5c596b;font-size:13px}
 .settings-summary strong{font-size:15px;color:#25233a}
 .tool-layout>.panel+div>.panel{margin-top:18px}
-.tool-layout>.panel+div>.panel h2{font-size:16px}
-.tool-layout>.panel+div>.panel h2 small{font-size:12px}
+.tool-layout>.panel+div>.panel h2{font-family:inherit;font-size:16px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.tool-layout>.panel+div>.panel h2 small{font-family:inherit;font-size:12px;font-weight:500;line-height:1.35;letter-spacing:0}
 .tool-layout>.panel+div>.panel .chip-row{grid-template-columns:repeat(4,1fr)}
+.tool-layout>.panel+div>.panel .preset-mode button,.tool-layout>.panel+div>.panel .chip{font-family:inherit;font-size:13px;line-height:1.35}
+.tool-layout>.panel+div>.panel .preset-title{font-size:16px!important;line-height:1.25!important}
 @media(max-width:760px){.tool-layout{grid-template-columns:1fr}.result .split{grid-template-columns:repeat(3,1fr)}.tool-layout>.panel+div>.panel .chip-row{grid-template-columns:repeat(2,1fr)}}
 .tool-layout>.panel{padding:22px}
 .tool-layout>.panel .segmented{margin-bottom:22px}
@@ -378,7 +380,7 @@ section.block:last-of-type{padding-bottom:0}
         <div class="settings-summary"><strong>▧ &nbsp;Current Settings</strong><span id="settingsText">Times New Roman · 12 pt · Double (2.0) · A4 · 1 inch margins</span></div>
       </div>
       <div class="panel" style="margin-top:18px">
-        <h2>Quick presets <small id="presetHint">Choose a common word count to calculate instantly.</small></h2>
+        <h2 class="preset-title">Quick presets <small id="presetHint">Choose a common word count to calculate instantly.</small></h2>
         <div class="segmented preset-mode" id="presetMode">
           <button class="active" data-preset="words">Word Counts</button>
           <button data-preset="pages">Page Counts</button>
