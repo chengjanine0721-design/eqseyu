@@ -75,8 +75,32 @@
 .essay-limits-note{display:flex;gap:14px;align-items:flex-start;margin-top:28px;padding:17px 22px;border-radius:14px;background:var(--primary-soft);color:#303344;font-size:13px;line-height:1.55}
 .essay-limits-note .essay-limit-icon{background:#fff;border:1px solid var(--primary-border);border-radius:50%}
 .essay-limits-note strong{color:#171b40}
-@media(max-width:960px){.essay-checkboxes{gap:12px}.essay-targets .chip{padding-left:9px;padding-right:9px}.essay-limits-table th,.essay-limits-table td{padding-left:14px;padding-right:14px}}
-@media(max-width:720px){.essay-limits-section{padding:40px 0}.essay-limits-title{font-size:24px}.essay-limits-card{overflow-x:auto}.essay-limits-table{min-width:760px}.essay-limits-note{font-size:12px;padding:14px 16px}}
+.essay-sentence-section{padding:56px 0}
+.essay-sentence-title{text-align:center;margin:0;color:#10153b;font-size:30px;line-height:1.2;letter-spacing:-.03em}
+.essay-sentence-intro{max-width:760px;margin:14px auto 28px;text-align:center;color:var(--muted);font-size:15px;line-height:1.55}
+.essay-sentence-card{border:1px solid var(--border);border-radius:16px;background:#fff;box-shadow:var(--shadow);padding:20px}
+.essay-sentence-card h3{margin:0 0 16px;color:#171b40;font-size:20px}
+.essay-sentence-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:stretch}
+.essay-formula-panel{padding:16px;border-radius:13px;background:var(--primary-soft)}
+.essay-formula-heading{display:flex;align-items:center;gap:12px;color:#171b40;font-weight:700}
+.essay-formula-heading .essay-limit-icon{background:#fff}
+.essay-formula{display:grid;grid-template-columns:1fr 28px 1fr 28px 1.2fr;gap:8px;align-items:center;margin-top:18px}
+.essay-formula-value{padding:13px 8px;border:1px solid rgba(96,96,251,.12);border-radius:10px;background:#fff;text-align:center;color:#171b40}
+.essay-formula-value strong{display:block;font-size:21px;line-height:1.1}.essay-formula-value span{display:block;margin-top:5px;color:var(--muted);font-size:11px}
+.essay-formula-symbol{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--primary);font-weight:700}
+.essay-sentence-points{display:grid;gap:12px}
+.essay-sentence-point{display:flex;gap:12px;align-items:flex-start}
+.essay-sentence-point .essay-limit-icon{flex:0 0 34px;width:34px;height:34px}
+.essay-sentence-point strong{display:block;color:#4230d4;font-size:14px;line-height:1.35}.essay-sentence-point p{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
+.essay-example{margin-top:20px;padding-top:17px;border-top:1px solid var(--border)}
+.essay-example h3{font-size:16px;margin-bottom:13px}
+.essay-example-grid{display:grid;grid-template-columns:1fr 34px 1fr;gap:10px;align-items:stretch}
+.essay-example-box{padding:14px;border-radius:11px;font-size:13px;line-height:1.5;color:#303344}
+.essay-example-box.before{background:#fff4f2}.essay-example-box.after{background:#f2fff4}
+.essay-example-label{display:inline-block;margin-bottom:8px;padding:4px 9px;border-radius:999px;font-weight:700;font-size:12px}.before .essay-example-label{background:#ffe1dc;color:#d9363e}.after .essay-example-label{background:#d9f7df;color:#16803c}
+.essay-example-arrow{width:34px;height:34px;align-self:center;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:22px}
+@media(max-width:960px){.essay-checkboxes{gap:12px}.essay-targets .chip{padding-left:9px;padding-right:9px}.essay-limits-table th,.essay-limits-table td{padding-left:14px;padding-right:14px}.essay-sentence-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.essay-limits-section{padding:40px 0}.essay-limits-title{font-size:24px}.essay-limits-card{overflow-x:auto}.essay-limits-table{min-width:760px}.essay-limits-note{font-size:12px;padding:14px 16px}.essay-sentence-section{padding:40px 0}.essay-sentence-title{font-size:24px}.essay-sentence-card{padding:15px}.essay-formula{grid-template-columns:1fr 24px 1fr 24px 1.2fr;gap:4px}.essay-formula-value{padding:10px 4px}.essay-formula-value strong{font-size:18px}.essay-example-grid{grid-template-columns:1fr}.essay-example-arrow{transform:rotate(90deg);margin:auto}}
 
 @media(max-width:860px){.essay-tool-layout{grid-template-columns:1fr}.essay-textarea{height:220px}}
 @media(max-width:520px){.essay-panel{padding:16px}.essay-target-row{align-items:flex-start;flex-direction:column}.essay-number-wrap{width:100%}.essay-number-wrap input{flex:1}.essay-targets{overflow-x:auto;justify-content:flex-start;padding-bottom:3px}.essay-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.essay-checkboxes{display:grid;grid-template-columns:1fr;gap:10px}.essay-actions .btn{font-size:12px;padding-left:10px;padding-right:10px}}
@@ -290,7 +314,42 @@ section.block.alt{background:#fff}
     </table>
 
     <div class="note"><strong>Heads up:</strong> this counter counts everything you paste, including headings and citations. If your rubric excludes them, cut them out before measuring, or aim for the lower end of the range.</div>
+  </div>
+</section>
 
+<section class="block alt essay-sentence-section">
+  <div class="wrap">
+    <h2 class="essay-sentence-title">How Long Should a Sentence Be?</h2>
+    <p class="essay-sentence-intro">There is no fixed length for every sentence. However, average sentence length can help evaluate readability and identify sentences that may be difficult to follow.</p>
+    <div class="essay-sentence-card">
+      <h3>Understanding Average Sentence Length</h3>
+      <div class="essay-sentence-grid">
+        <div class="essay-formula-panel">
+          <div class="essay-formula-heading"><span class="essay-limit-icon"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h8"/></svg></span><div>Average Sentence Length<br><span style="font-weight:400;color:var(--muted);font-size:13px">Total Words ÷ Total Sentences</span></div></div>
+          <div class="essay-formula">
+            <div class="essay-formula-value"><strong>100</strong><span>Total Words</span></div><span class="essay-formula-symbol">÷</span><div class="essay-formula-value"><strong>5</strong><span>Sentences</span></div><span class="essay-formula-symbol">=</span><div class="essay-formula-value"><strong style="color:var(--primary)">20</strong><span>Words per Sentence</span></div>
+          </div>
+        </div>
+        <div class="essay-sentence-points">
+          <div class="essay-sentence-point"><span class="essay-limit-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 12l5-5M15 7h2v2"/></svg></span><div><strong>A Useful Reference: 15–20 Words</strong><p>A common average for clear, easy-to-read writing.</p></div></div>
+          <div class="essay-sentence-point"><span class="essay-limit-icon"><svg viewBox="0 0 24 24"><path d="m13 2-8 11h6l-1 9 8-11h-6z"/></svg></span><div><strong>Shorter Sentences</strong><p>Highlight key points and keep the message direct.</p></div></div>
+          <div class="essay-sentence-point"><span class="essay-limit-icon"><svg viewBox="0 0 24 24"><path d="m12 3 8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4"/></svg></span><div><strong>Longer Sentences</strong><p>Work well for complex ideas, but keep the structure clear.</p></div></div>
+        </div>
+      </div>
+      <div class="essay-example">
+        <h3>Example: Make a Long Sentence Clearer</h3>
+        <div class="essay-example-grid">
+          <div class="essay-example-box before"><span class="essay-example-label">Before · 28 Words</span><div>The research team reviewed the survey responses, compared the results with earlier findings, and prepared a summary that explained the main differences and highlighted areas for further study.</div></div>
+          <div class="essay-example-arrow">→</div>
+          <div class="essay-example-box after"><span class="essay-example-label">After · 2 Sentences</span><div>The research team reviewed the survey responses and compared them with earlier findings.<br><br>The summary explained the main differences and highlighted areas for further study.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap prose">
     <h2>Frequently asked questions</h2>
     <details class="faq"><summary>How many words should a 1,000 word essay have in each section?</summary><div class="faq-body">A balanced split: introduction ~100 words, four body paragraphs of ~180 words each, and a conclusion ~120 words. That leaves a little headroom for closing sentences.</div></details>
     <details class="faq"><summary>How many pages is a 1,000 word essay?</summary><div class="faq-body">About 4 pages double spaced in 12 pt Times New Roman, or 2 pages single spaced. Use our <a href="/tool/words-to-page-calculator/">words to pages calculator</a> for other fonts and spacing.</div></details>
