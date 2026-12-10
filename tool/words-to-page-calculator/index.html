@@ -113,6 +113,9 @@ section.block.alt{background:#fff}
 .howto-toggle{display:flex;gap:3px;padding:4px;background:#f0eef7;border-radius:10px}
 .howto-toggle span{flex:1;text-align:center;padding:8px 4px;border-radius:8px;color:#6b6880;font-size:12px;font-weight:600;white-space:nowrap}
 .howto-toggle span.active{background:#fff;color:#543be3;box-shadow:0 1px 4px rgba(5,10,39,.12)}
+.howto-mode-caption{display:flex;align-items:center;gap:7px;margin-top:10px;padding:8px 10px;border-radius:8px;background:#f2efff;color:#5b42e8;font-size:11px;font-weight:700}
+.howto-mode-caption .caption-dot{width:7px;height:7px;border-radius:50%;background:#6844e8;flex:0 0 7px}
+.howto-mode-caption small{margin-left:auto;color:#77738a;font-size:10px;font-weight:500}
 .howto-input-label{font-size:12px;font-weight:700;color:#282541;margin-bottom:6px}
 .howto-input{height:38px;padding:9px 12px;border:1px solid #ddd9eb;border-radius:9px;background:#fff;color:#282541;font-size:13px}
 .howto-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
@@ -359,7 +362,7 @@ section.block.alt{background:#fff}
       <article class="howto-card">
         <div class="howto-card-head"><span class="howto-step">01</span><span>Choose a Conversion Mode</span></div>
         <p>Select Words to Pages to estimate page count, or Pages to Words to convert.</p>
-        <div class="howto-demo"><div class="howto-toggle"><span class="active">Words → Pages</span><span>Pages → Words</span></div></div>
+        <div class="howto-demo"><div class="howto-toggle"><span class="active">Words → Pages</span><span>Pages → Words</span></div><div class="howto-mode-caption"><span class="caption-dot"></span><span>Convert word count to pages</span><small>Active mode</small></div></div>
       </article>
       <div class="howto-arrow">→</div>
       <article class="howto-card">
