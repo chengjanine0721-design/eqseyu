@@ -15,19 +15,20 @@
 <link rel="stylesheet" href="/assets/tool.css?v=20261130">
 <style>
 /* Calculator workspace: match the reference card layout above the fold. */
-.tool-layout{align-items:start;grid-template-columns:1.05fr 1fr;gap:18px}
+.tool-layout{align-items:stretch;grid-template-columns:1.05fr 1fr;gap:18px}
+/* Both columns share one height: the presets card absorbs any spare space on the right. */
+.tool-layout>.panel+div{display:flex;flex-direction:column}
+.tool-layout>.panel+div>.panel{flex:1}
 .form-section-title{font-size:15px;font-weight:700;margin:27px 0 16px;padding-bottom:10px;border-bottom:1px solid #e8e6ef}
 .assumptions{margin-top:22px;background:#f4f2ff;border-color:#eeeaff;padding:17px 18px;line-height:1.55}
 .result-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.copy-result{border:1px solid #e4e1eb;background:#fff;border-radius:9px;padding:10px 13px;color:#25233a;font-weight:600;white-space:nowrap;cursor:pointer}
 .result .num{font-size:40px;line-height:1.08}
 input::placeholder{color:#b9b6c7;opacity:1}
 .result .unit{display:inline-block;margin-top:7px;background:#f1edff;color:#5748d5;border-radius:999px;padding:3px 10px;font-weight:600}
 .result .split{grid-template-columns:repeat(3,1fr);margin-top:24px}
 .fill-track{height:14px;background:#ebeaf5;border-radius:999px;overflow:hidden;margin-top:22px}
 .fill-track span{display:block;height:100%;width:88%;background:#6844e8;border-radius:inherit}
-.fill-caption{font-size:13px;color:var(--muted);margin-top:10px}
-.settings-summary{border-top:1px solid #e8e6ef;margin-top:18px;padding-top:16px;display:flex;flex-direction:column;gap:6px;color:#5c596b;font-size:13px}
+.settings-summary{border-top:1px solid #e8e6ef;margin-top:16px;padding-top:14px;display:flex;flex-direction:column;gap:6px;color:#5c596b;font-size:13px}
 .settings-summary strong{font-size:15px;color:#25233a}
 .tool-layout>.panel+div>.panel{margin-top:18px}
 .tool-layout>.panel+div>.panel h2{font-size:16px}
@@ -37,7 +38,7 @@ input::placeholder{color:#b9b6c7;opacity:1}
 .tool-layout>.panel{padding:22px}
 .tool-layout>.panel .segmented{margin-bottom:22px}
 .tool-layout>.panel .note{margin-top:18px}
-.result{padding:26px 28px 24px}
+.result{padding:20px 28px 18px}
 .result .num{font-size:42px;color:#4638c8}
 .result .unit{margin-top:4px}
 .result-kicker{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--muted);margin-bottom:3px}
@@ -217,14 +218,13 @@ section.block.alt{background:#fff}
 
     <div>
       <div class="result">
-        <div class="result-top"><div><div class="result-kicker" id="resultKicker">ESTIMATED PAGE COUNT</div><div class="num" id="resultNum">4.0 pages</div><div class="unit" id="resultUnit">Double spaced</div></div><button class="copy-result" type="button" id="copyResult">▣ Copy Result</button></div>
+        <div class="result-top"><div><div class="result-kicker" id="resultKicker">ESTIMATED PAGE COUNT</div><div class="num" id="resultNum">4.0 pages</div><div class="unit" id="resultUnit">Double spaced</div></div></div>
         <div class="split">
           <div><b id="s-wpp">250</b><span>Words per page</span></div>
           <div><b id="s-ppw">4</b><span id="s-ppw-label">Whole pages needed</span></div>
           <div><b id="lastPage">88%</b><span>Last page filled</span></div>
         </div>
         <div class="fill-track"><span id="fillBar"></span></div>
-        <div class="fill-caption">Estimated space used on the final page.</div>
         <div class="settings-summary"><strong>▧ &nbsp;Current Settings</strong><span id="settingsText">Times New Roman · 12 pt · Double (2.0) · A4 · 1 inch margins</span></div>
       </div>
       <div class="panel" style="margin-top:18px">
@@ -479,10 +479,6 @@ section.block.alt{background:#fff}
       setMode(pages?'p2w':'w2p',true);
     };
   });
-  $('copyResult').onclick=function(){
-    var text=$('resultNum').textContent+' · '+$('resultUnit').textContent;
-    if(navigator.clipboard){navigator.clipboard.writeText(text)}else{var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
-  };
   ['amount','font','size','spacing','paper','margins'].forEach(function(id){
     $(id).addEventListener('input',calc);
     $(id).addEventListener('change',calc);
