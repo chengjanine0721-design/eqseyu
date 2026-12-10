@@ -70,6 +70,32 @@ section.block.alt{background:#fff}
   .hero-badges{gap:8px;margin-top:16px}
   .hero-badges li{font-size:13px;padding:5px 13px}
 }
+.reference-section{padding:56px 0}
+.reference-head{text-align:center;margin-bottom:24px}
+.reference-head h2{font-size:28px;margin:0;color:#11143f;letter-spacing:-.02em}
+.reference-table-wrap{background:#fff;border:1px solid #e7e3f4;border-radius:14px;padding:0 12px 12px;box-shadow:0 8px 22px rgba(75,56,160,.08);overflow-x:auto}
+.reference-table{width:100%;border-collapse:separate;border-spacing:0;min-width:720px;color:#11143f}
+.reference-table th{height:52px;padding:0 16px;background:#f0edff;color:#14124a;font-size:15px;font-weight:700;text-align:left;white-space:nowrap}
+.reference-table th:first-child{border-radius:10px 0 0 10px}
+.reference-table th:last-child{border-radius:0 10px 10px 0}
+.reference-table th:not(:first-child),.reference-table td:not(:first-child){text-align:center}
+.reference-table td{height:49px;padding:0 16px;font-size:16px;border-bottom:1px solid #f0eef7}
+.reference-table tr:nth-child(even) td{background:#f8f6ff}
+.reference-table tr:last-child td{border-bottom:0}
+.reference-table td:first-child{font-weight:700}
+.reference-table .table-icon{display:inline-block;width:24px;margin-right:8px;color:#6246e8;font-size:22px;vertical-align:-2px}
+.reference-note{display:flex;align-items:center;gap:16px;margin-top:22px;padding:16px 22px;border-radius:14px;background:#f7f5ff;box-shadow:0 6px 18px rgba(75,56,160,.06);color:#17143d}
+.reference-note .info-icon{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:0 0 28px;border:2px solid #6844e8;border-radius:50%;color:#6844e8;font-size:18px;font-weight:700}
+.reference-note .note-copy{border-left:1px solid #ddd8f3;padding-left:16px;line-height:1.45}
+.reference-note strong{display:block;font-size:15px}
+.reference-note span{display:block;color:#625b91;font-size:13px;margin-top:2px}
+@media(max-width:760px){
+  .reference-section{padding:42px 0}
+  .reference-head h2{font-size:23px}
+  .reference-table-wrap{padding:0 8px 8px}
+  .reference-table th,.reference-table td{padding:0 12px}
+  .reference-note{align-items:flex-start;padding:14px 16px}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Words to Pages Calculator","url":"https://eqseyu.com/tool/words-to-page-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert word counts to page counts and back, based on font, size, line spacing and page format."}
@@ -276,23 +302,25 @@ section.block.alt{background:#fff}
   </div>
 </div>
 
-<section class="block alt" style="padding:56px 0">
+<section class="block alt reference-section">
   <div class="wrap">
-    <div class="sec-head" style="margin-bottom:26px"><h2 style="font-size:24px">Words per page, quick reference</h2></div>
-    <table class="data-table">
-      <thead><tr><th>Word count</th><th class="num">Single spaced (12 pt Times)</th><th class="num">1.5 spaced</th><th class="num">Double spaced</th></tr></thead>
-      <tbody>
-        <tr><td>250 words</td><td class="num">≈ 0.5 page</td><td class="num">≈ 0.8 page</td><td class="num">1 page</td></tr>
-        <tr><td>500 words</td><td class="num">1 page</td><td class="num">≈ 1.5 pages</td><td class="num">2 pages</td></tr>
-        <tr><td>750 words</td><td class="num">1.5 pages</td><td class="num">≈ 2.3 pages</td><td class="num">3 pages</td></tr>
-        <tr><td>1,000 words</td><td class="num">2 pages</td><td class="num">3 pages</td><td class="num">4 pages</td></tr>
-        <tr><td>1,500 words</td><td class="num">3 pages</td><td class="num">≈ 4.5 pages</td><td class="num">6 pages</td></tr>
-        <tr><td>2,000 words</td><td class="num">4 pages</td><td class="num">6 pages</td><td class="num">8 pages</td></tr>
-        <tr><td>3,000 words</td><td class="num">6 pages</td><td class="num">9 pages</td><td class="num">12 pages</td></tr>
-        <tr><td>5,000 words</td><td class="num">10 pages</td><td class="num">15 pages</td><td class="num">20 pages</td></tr>
-      </tbody>
-    </table>
-    <p style="color:var(--muted);font-size:13px;margin-top:12px">Based on A4 paper, 1 inch margins, standard body text. Your word processor's exact render will vary slightly.</p>
+    <div class="reference-head"><h2>Words per Page: Quick Reference</h2></div>
+    <div class="reference-table-wrap">
+      <table class="reference-table">
+        <thead><tr><th><span class="table-icon">▧</span>Word Count</th><th><span class="table-icon">☷</span>Single-Spaced (1.0)</th><th><span class="table-icon">☷</span>1.5-Spaced</th><th><span class="table-icon">☷</span>Double-Spaced (2.0)</th></tr></thead>
+        <tbody>
+          <tr><td>250 words</td><td>≈ 0.5 page</td><td>≈ 0.8 page</td><td>1 page</td></tr>
+          <tr><td>500 words</td><td>1 page</td><td>≈ 1.5 pages</td><td>2 pages</td></tr>
+          <tr><td>750 words</td><td>1.5 pages</td><td>≈ 2.3 pages</td><td>3 pages</td></tr>
+          <tr><td>1,000 words</td><td>2 pages</td><td>3 pages</td><td>4 pages</td></tr>
+          <tr><td>1,500 words</td><td>3 pages</td><td>≈ 4.5 pages</td><td>6 pages</td></tr>
+          <tr><td>2,000 words</td><td>4 pages</td><td>6 pages</td><td>8 pages</td></tr>
+          <tr><td>3,000 words</td><td>6 pages</td><td>9 pages</td><td>12 pages</td></tr>
+          <tr><td>5,000 words</td><td>10 pages</td><td>15 pages</td><td>20 pages</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="reference-note"><div class="info-icon">i</div><div class="note-copy"><strong>Based on 12 pt Times New Roman, A4 paper, and 1-inch margins.</strong><span>These are approximate planning estimates for continuous body text. Actual page counts vary with formatting and paragraph structure.</span></div></div>
   </div>
 </section>
 
