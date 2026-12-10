@@ -143,6 +143,21 @@ section.block.alt{background:#fff}
 .impact-visual .fill{fill:#eeeaff;stroke:none}
 .impact-visual .soft{fill:#f7f5ff;stroke:#ddd6fb}
 @media(max-width:760px){.impact-section{padding:44px 0 52px}.impact-head h2{font-size:24px}.impact-grid{grid-template-columns:1fr}.impact-card:nth-child(n){grid-column:auto}.impact-card{min-height:0}.impact-visual{height:90px}}
+.academic-section{padding:60px 0 68px}
+.academic-head{text-align:center;margin-bottom:30px}
+.academic-head h2{font-size:30px;color:#11143f;margin:0 0 10px;letter-spacing:-.02em}
+.academic-head p{color:#625b91;margin:0;font-size:16px}
+.academic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.academic-card{min-height:230px;display:grid;grid-template-columns:42% 58%;align-items:center;padding:22px;border:1px solid #e7e3f4;border-radius:16px;background:#fff;box-shadow:0 8px 22px rgba(75,56,160,.08)}
+.academic-visual{height:170px;display:flex;align-items:center;justify-content:center;border-right:1px solid #eeeaf7;margin-right:20px;color:#6844e8}
+.academic-visual svg{width:145px;height:145px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.academic-visual .fill{fill:#eeeaff;stroke:none}
+.academic-visual .soft{fill:#f7f5ff;stroke:#ddd6fb}
+.academic-copy h3{font-size:20px;color:#11143f;margin:0 0 16px;line-height:1.2}
+.academic-copy ul{padding:0;margin:0;list-style:none}
+.academic-copy li{display:flex;align-items:flex-start;gap:9px;color:#625b91;font-size:14px;line-height:1.4;margin:10px 0}
+.academic-copy li:before{content:'✓';display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;flex:0 0 21px;border-radius:50%;background:#7558ee;color:#fff;font-size:13px;font-weight:800}
+@media(max-width:760px){.academic-section{padding:44px 0 52px}.academic-head h2{font-size:24px}.academic-grid{grid-template-columns:1fr}.academic-card{grid-template-columns:38% 62%;padding:16px}.academic-visual{height:150px;margin-right:14px}.academic-visual svg{width:115px;height:125px}.academic-copy h3{font-size:18px}.academic-copy li{font-size:13px;gap:6px}.academic-copy li:before{width:18px;height:18px;flex-basis:18px;font-size:11px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Words to Pages Calculator","url":"https://eqseyu.com/tool/words-to-page-calculator/","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert word counts to page counts and back, based on font, size, line spacing and page format."}
@@ -409,23 +424,21 @@ section.block.alt{background:#fff}
 
     <div class="note"><strong>Heads up:</strong> the estimate assumes continuous paragraphs. Short paragraphs, headings, bullet lists, tables and images all reduce text density and add pages, a document full of one line paragraphs can run 30 to 40% longer than this calculator suggests.</div>
 
+    <section class="academic-section">
+      <div class="academic-head"><h2>Common Academic Formatting Settings</h2><p>Refer to these commonly used formatting rules and page estimates for academic writing.</p></div>
+      <div class="academic-grid">
+        <article class="academic-card"><div class="academic-visual"><svg viewBox="0 0 145 145"><rect x="22" y="16" width="72" height="102" rx="6" class="soft"/><rect x="38" y="35" width="40" height="23" rx="6" class="fill"/><text x="47" y="52" fill="currentColor" stroke="none" font-size="14" font-weight="800">MLA</text><path d="M38 72h40M38 84h40M38 96h32"/><path d="M93 98l12 12-13 10-15-7z" class="fill"/></svg></div><div class="academic-copy"><h3>MLA Format</h3><ul><li>12 pt readable font</li><li>Double spacing</li><li>1-inch margins</li></ul></div></article>
+        <article class="academic-card"><div class="academic-visual"><svg viewBox="0 0 145 145"><rect x="22" y="16" width="72" height="102" rx="6" class="soft"/><rect x="35" y="35" width="48" height="23" rx="6" class="fill"/><text x="40" y="52" fill="currentColor" stroke="none" font-size="13" font-weight="800">APA 7</text><path d="M38 72h40M38 84h40M38 96h32"/><path d="M82 105l24 0M82 112l24 0M82 119l24 0"/></svg></div><div class="academic-copy"><h3>APA 7 Format</h3><ul><li>Times New Roman, Arial, or Calibri (11–12 pt)</li><li>Double spacing</li><li>1-inch margins</li></ul></div></article>
+        <article class="academic-card"><div class="academic-visual"><svg viewBox="0 0 145 145"><path d="M25 48q24-18 48 0v62q-24-18-48 0zM73 48q24-18 48 0v62q-24-18-48 0z" class="soft"/><path d="M35 62h25M35 73h25M83 62h25M83 73h25"/></svg></div><div class="academic-copy"><h3>College Essay Length</h3><ul><li>Typically 250–1,000 words</li><li>About 1–4 pages</li><li>Often double spaced</li></ul></div></article>
+        <article class="academic-card"><div class="academic-visual"><svg viewBox="0 0 145 145"><path d="M28 50l45-25 45 25-45 25z" class="soft"/><path d="M28 50v14l45 25 45-25V50M28 78v14l45 25 45-25V78"/><path d="M28 64l45 25 45-25"/></svg></div><div class="academic-copy"><h3>Manuscript Page Estimate</h3><ul><li>About 250 words per page</li><li>A common estimate for novels</li><li>Also used for book drafts</li></ul></div></article>
+      </div>
+    </section>
     <h2>Frequently asked questions</h2>
     <details class="faq"><summary>How many pages is 1,000 words?</summary><div class="faq-body">About 2 pages single spaced or 4 pages double spaced in 12 pt Times New Roman on A4 with 1 inch margins. In 11 pt Arial single spaced it's closer to 1.8 pages.</div></details>
     <details class="faq"><summary>How many words are on one page?</summary><div class="faq-body">A standard double spaced page holds about 250 words. A single spaced page holds about 500. This is the convention publishers and universities use for quick estimates.</div></details>
     <details class="faq"><summary>Does this calculator count spaces?</summary><div class="faq-body">It works in words, not characters. Spacing between words is already baked into the words per page constants. If you need character counts, use our <a href="/tool/character-counter/">character counter</a>.</div></details>
     <details class="faq"><summary>Why is my Word document longer than the estimate?</summary><div class="faq-body">Word adds space before/after paragraphs by default, plus a title block, page numbers and headings. Set paragraph spacing to zero and the estimate will match more closely.</div></details>
     <details class="faq"><summary>Is this tool free and private?</summary><div class="faq-body">Yes, no sign up, no upload, and all math runs in your browser.</div></details>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <div class="sec-head"><h2>Page length questions</h2><p>The numbers students and authors ask for most.</p></div>
-    <div class="grid grid-3">
-      <div class="card"><h3>How many words is one page?</h3><p>About 250 words on a double spaced page in 12 pt Times New Roman with 1 inch margins. A single spaced page holds about 500 words.</p></div>
-      <div class="card"><h3>How many pages is 1,000 words?</h3><p>Roughly 2 pages single spaced, or 4 pages double spaced, using the same settings.</p></div>
-      <div class="card"><h3>Is this a word count calculator too?</h3><p>Yes. Switch to Pages to Words and the same page works as a word count calculator when you only know your page limit.</p></div>
-    </div>
   </div>
 </section>
 
