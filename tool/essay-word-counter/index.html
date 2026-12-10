@@ -75,6 +75,24 @@
 .essay-limits-note{display:flex;gap:14px;align-items:flex-start;margin-top:28px;padding:17px 22px;border-radius:14px;background:var(--primary-soft);color:#303344;font-size:13px;line-height:1.55}
 .essay-limits-note .essay-limit-icon{background:#fff;border:1px solid var(--primary-border);border-radius:50%}
 .essay-limits-note strong{color:#171b40}
+.essay-counts-section{padding:56px 0}
+.essay-counts-title{text-align:center;margin:0 0 28px;font-size:30px;line-height:1.2;letter-spacing:-.03em;color:#10153b}
+.essay-counts-card{overflow:hidden;border:1px solid var(--border);border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+.essay-counts-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.essay-counts-table th{padding:14px 22px;background:var(--primary-soft);color:#171b40;text-align:left;font-size:13px;font-weight:700}
+.essay-counts-table th:nth-child(1){width:31%}.essay-counts-table th:nth-child(2){width:20%}.essay-counts-table th:nth-child(3){width:49%}
+.essay-counts-table td{padding:10px 22px;border-top:1px solid #eeeef5;color:#303344;vertical-align:middle;line-height:1.45}
+.essay-counts-element{display:flex;align-items:center;gap:12px;color:#171b40;font-weight:600}
+.essay-counts-icon{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;color:var(--primary);font-size:19px;font-weight:700;line-height:1}
+.essay-counts-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.essay-counts-icon.quotes{font-size:29px}.essay-counts-icon.title-icon{font-family:Georgia,serif;font-size:22px;font-weight:400}
+.essay-treatment{display:inline-flex;justify-content:center;min-width:138px;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap}
+.essay-treatment.included{background:#6430e8;color:#fff}.essay-treatment.often{background:#8b6bea;color:#fff}.essay-treatment.depends{background:#d8cff8;color:#49328f}.essay-treatment.excluded{background:#e1dafa;color:#49328f}.essay-treatment.excluded-light{background:#eeeafd;color:#49328f}
+.essay-counts-important{display:flex;align-items:flex-start;gap:12px;margin-top:28px;padding:17px 20px;border-radius:14px;background:var(--primary-soft);color:#303344;font-size:13px;line-height:1.55}
+.essay-counts-important strong{color:#171b40}.essay-counts-info{width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 21px;border:2px solid var(--primary);border-radius:50%;color:var(--primary);font-size:13px;font-weight:700}
+@media(max-width:960px){.essay-counts-table th,.essay-counts-table td{padding-left:14px;padding-right:14px}}
+@media(max-width:720px){.essay-counts-section{padding:40px 0}.essay-counts-title{font-size:24px}.essay-counts-card{overflow-x:auto}.essay-counts-table{min-width:800px}.essay-counts-important{font-size:12px;padding:14px 16px}}
+
 .essay-sentence-section{padding:56px 0}
 .essay-sentence-title{text-align:center;margin:0;color:#10153b;font-size:30px;line-height:1.2;letter-spacing:-.03em}
 .essay-sentence-intro{max-width:760px;margin:14px auto 28px;text-align:center;color:var(--muted);font-size:15px;line-height:1.55}
@@ -291,29 +309,26 @@ section.block.alt{background:#fff}
   </div>
 </section>
 
-<section class="block">
-  <div class="wrap prose">
-    <h2>How to hit your word count (without padding)</h2>
-    <ul>
-      <li><strong>Under the target?</strong> Add a concrete example to each body paragraph, then explicitly explain what the example proves. Evidence plus analysis is the fastest legitimate way to add 100 to 150 words.</li>
-      <li><strong>Add a counter argument.</strong> One paragraph acknowledging an opposing view and rebutting it typically adds 120 to 200 words and usually improves the grade.</li>
-      <li><strong>Expand your conclusion.</strong> Don't just restate, connect your argument to a wider implication, limitation or next question.</li>
-      <li><strong>Over the target?</strong> Cut filler openers ("It is important to note that…"), redundant adverbs, and any example that doesn't support your thesis.</li>
-      <li><strong>Never pad with repetition.</strong> Graders can tell, and it costs marks.</li>
-    </ul>
-
-    <h2>What counts toward the word limit?</h2>
-    <table>
-      <tr><th>Element</th><th>Usually counted?</th></tr>
-      <tr><td>Body text</td><td>Yes</td></tr>
-      <tr><td>Title and headings</td><td>Sometimes, check your rubric</td></tr>
-      <tr><td>In text citations (Smith, 2020)</td><td>Sometimes, APA counts them, MLA generally excludes them from the page limit</td></tr>
-      <tr><td>Reference list / bibliography</td><td>Almost never</td></tr>
-      <tr><td>Footnotes</td><td>Usually excluded</td></tr>
-      <tr><td>Appendices, tables, figures</td><td>Almost never</td></tr>
-    </table>
-
-    <div class="note"><strong>Heads up:</strong> this counter counts everything you paste, including headings and citations. If your rubric excludes them, cut them out before measuring, or aim for the lower end of the range.</div>
+<section class="block alt essay-counts-section">
+  <div class="wrap">
+    <h2 class="essay-counts-title">What Counts Toward an Essay Word Count?</h2>
+    <div class="essay-counts-card">
+      <table class="essay-counts-table">
+        <thead><tr><th>Essay Element</th><th>Common Treatment</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td><div class="essay-counts-element"><span class="essay-counts-icon"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l3 3v14H6zM15 3.5v3h3M9 11h6M9 14.5h6M9 18h3"/></svg></span>Introduction, Body, and Conclusion</div></td><td><span class="essay-treatment included">Usually Included</span></td><td>The main text of your essay counts toward the word limit.</td></tr>
+          <tr><td><div class="essay-counts-element"><span class="essay-counts-icon quotes">“</span>Direct Quotations</div></td><td><span class="essay-treatment included">Usually Included</span></td><td>Quoted passages are generally included in the total word count.</td></tr>
+          <tr><td><div class="essay-counts-element"><span class="essay-counts-icon">( )</span>In-text Citations</div></td><td><span class="essay-treatment often">Often Included</span></td><td>Citations such as (Smith, 2024) may count, depending on the academic guidelines.</td></tr>
+          <tr><td><div class="essay-counts-element"><span class="essay-counts-icon"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></span>Headings and Subheadings</div></td><td><span class="essay-treatment often">Often Included</span></td><td>Section titles and subheadings may be included in the total.</td></tr>
+          <tr><td><div class="essay-counts-element"><span class="essay-counts-icon title-icon">T</span>Essay Title</div></td><td><span class="essay-treatment depends">Depends</span></td><td>Some assignments include the title, while others exclude it.</td></tr>
+          <tr><td><div class="essay-counts-element"><span class="essay-counts-icon"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4"/></svg></span>Footnotes and Endnotes</div></td><td><span class="essay-treatment depends">Depends</span></td><td>Explanatory notes may count, while citation-only notes may be excluded.</td></tr>
+          <tr><td><div class="essay-counts-element"><span class="essay-counts-icon"><svg viewBox="0 0 24 24"><path d="M5 19V9M10 19V5M15 19v-8M20 19V3"/></svg></span>Tables, Figures, and Captions</div></td><td><span class="essay-treatment depends">Depends</span></td><td>Text within tables, charts, and figure captions may be treated differently.</td></tr>
+          <tr><td><div class="essay-counts-element"><span class="essay-counts-icon"><svg viewBox="0 0 24 24"><path d="M4 7 12 3l8 4-8 4zM4 12l8 4 8-4M4 17l8 4 8-4"/></svg></span>Reference List / Bibliography</div></td><td><span class="essay-treatment excluded">Usually Excluded</span></td><td>Sources listed at the end are commonly excluded from the essay word count.</td></tr>
+          <tr><td><div class="essay-counts-element"><span class="essay-counts-icon"><svg viewBox="0 0 24 24"><path d="M20 11.5 11.5 20a4 4 0 0 1-5.7-5.7l8.5-8.5a3 3 0 0 1 4.2 4.2L10 18.5a2 2 0 0 1-2.8-2.8l7.8-7.8"/></svg></span>Appendices</div></td><td><span class="essay-treatment excluded-light">Often Excluded</span></td><td>Supporting materials are often counted separately from the main essay.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="essay-counts-important"><span class="essay-counts-info">i</span><div><strong>Important:</strong> These are common practices, not universal rules. Always check your assignment brief or institutional guidelines to confirm what counts toward your word limit.</div></div>
   </div>
 </section>
 
