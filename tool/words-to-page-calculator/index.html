@@ -410,8 +410,8 @@ section.block.alt{background:#fff}
   function calc(){
     var per=wpp();
     var raw=$('amount').value.trim();
-    var hasValue=raw!=='';
-    var v=hasValue?parseFloat(raw):0;
+    var hasValue=raw!=='' && isFinite(Number(raw)) && Number(raw)>=0;
+    var v=hasValue?Number(raw):0;
     if(!hasValue){
       $('resultNum').textContent='—';
       $('resultUnit').textContent=mode==='w2p'?'Enter a word count':'Enter a page count';
@@ -446,23 +446,26 @@ section.block.alt{background:#fff}
     var s=$('spacing').value;
     return s==='double'?'double-spaced':s==='onehalf'?'1.5-spaced':'single-spaced';
   }
+  function setMode(nextMode, clearValue){
+    mode=nextMode;
+    document.querySelectorAll('#mode button').forEach(function(x){x.classList.toggle('active',x.dataset.mode===mode)});
+    document.querySelectorAll('#presetMode button').forEach(function(x){x.classList.toggle('active',x.dataset.preset===(mode==='w2p'?'words':'pages'))});
+    $('amountLabel').textContent=mode==='w2p'?'Number of words':'Number of pages';
+    $('amount').placeholder=mode==='w2p'?'Enter a word count':'Enter a page count';
+    if(clearValue)$('amount').value='';
+    $('presetHint').textContent=mode==='w2p'?'Choose a common word count to calculate instantly.':'Choose a page count to estimate the words you can write.';
+    $('wordPresets').hidden=mode!=='w2p';
+    $('pagePresets').hidden=mode==='w2p';
+    calc();
+  }
   document.querySelectorAll('#mode button').forEach(function(b){
-    b.onclick=function(){
-      document.querySelectorAll('#mode button').forEach(function(x){x.classList.remove('active')});
-      b.classList.add('active');
-      mode=b.dataset.mode;
-      $('amountLabel').textContent=mode==='w2p'?'Number of words':'Number of pages';
-      $('amount').value='';
-      $('amount').placeholder=mode==='w2p'?'Enter a word count':'Enter a page count';
-      $('presetHint').textContent=mode==='w2p'?'Choose a common word count to calculate instantly.':'Choose a page count to estimate the words you can write.';
-      document.querySelectorAll('#presetMode button').forEach(function(x){x.classList.toggle('active',x.dataset.preset===(mode==='w2p'?'words':'pages'))});
-      $('wordPresets').hidden=mode!=='w2p';
-      $('pagePresets').hidden=mode==='w2p';
-      calc();
-    };
+    b.onclick=function(){setMode(b.dataset.mode,true)};
   });
-  document.querySelectorAll('.chip').forEach(function(b){
-    b.onclick=function(){ $('amount').value=b.dataset.w; calc(); };
+  document.querySelectorAll('#wordPresets .chip').forEach(function(b){
+    b.onclick=function(){setMode('w2p',false);$('amount').value=b.dataset.w;calc();$('amount').focus();};
+  });
+  document.querySelectorAll('#pagePresets .chip').forEach(function(b){
+    b.onclick=function(){setMode('p2w',false);$('amount').value=b.dataset.w;calc();$('amount').focus();};
   });
   document.querySelectorAll('#presetMode button').forEach(function(b){
     b.onclick=function(){
@@ -470,18 +473,13 @@ section.block.alt{background:#fff}
       document.querySelectorAll('#presetMode button').forEach(function(x){x.classList.toggle('active',x===b)});
       $('wordPresets').hidden=pages;
       $('pagePresets').hidden=!pages;
-      if(mode!==(pages?'p2w':'w2p')){
-        mode=pages?'p2w':'w2p';
-        $('amount').value='';
-        $('amount').placeholder=pages?'Enter a page count':'Enter a word count';
-        document.querySelectorAll('#mode button').forEach(function(x){x.classList.toggle('active',x.dataset.mode===mode)});
-        $('amountLabel').textContent=pages?'Number of pages':'Number of words';
-      }
-      $('presetHint').textContent=pages?'Choose a page count to estimate the words you can write.':'Choose a common word count to calculate instantly.';
-      calc();
+      setMode(pages?'p2w':'w2p',true);
     };
   });
-  $('copyResult').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText($('resultNum').textContent+' · '+$('resultUnit').textContent)};
+  $('copyResult').onclick=function(){
+    var text=$('resultNum').textContent+' · '+$('resultUnit').textContent;
+    if(navigator.clipboard){navigator.clipboard.writeText(text)}else{var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
+  };
   ['amount','font','size','spacing','paper','margins'].forEach(function(id){
     $(id).addEventListener('input',calc);
     $(id).addEventListener('change',calc);
