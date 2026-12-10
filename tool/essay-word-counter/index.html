@@ -126,6 +126,21 @@
 .essay-faq-section .faq-summary-wrap details.faq summary h3{display:inline;margin:0;font-size:17px;font-weight:700;color:inherit;letter-spacing:inherit}
 .essay-faq-section .faq-summary-wrap details.faq .faq-body{font-size:15px;padding:0 20px 18px}
 .essay-faq-section .faq-summary-wrap .faq{margin-bottom:10px}
+/* Related tools: reuse the shared rt-card visual language from the reference tool pages. */
+.rt-head{margin-bottom:34px}.rt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.essay-related-section .sec-head h2{font-size:clamp(24px,3vw,30px);font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.essay-related-section{padding-top:48px;padding-bottom:48px}
+.essay-related-section .wrap{max-width:1070px;margin:0 auto}
+.footer-inner .footer-col-title{color:#fff;font-size:14px;font-weight:600;margin-bottom:14px}
+.rt{display:flex;flex-direction:column;padding:16px 16px 18px;border:1px solid var(--border);border-radius:18px;background:#fff;color:inherit;text-align:left;text-decoration:none;box-shadow:0 1px 2px rgba(5,10,39,.04);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.rt-art{position:relative;display:flex;align-items:center;justify-content:center;height:150px;margin-bottom:16px;border-radius:13px;overflow:hidden;background:radial-gradient(120% 130% at 20% 8%,#f6f3ff 0%,#ede8ff 58%,#e6dfff 100%)}
+.rt-win{position:relative;display:block;width:76%;padding:11px 12px 13px;background:#fff;border-radius:11px;box-shadow:0 8px 20px rgba(76,60,180,.13)}
+.rt-dots{display:flex;gap:4px;margin-bottom:10px}.rt-dots i{display:block;width:6px;height:6px;border-radius:50%}.rt-dots i:nth-child(1){background:#ff6a5e}.rt-dots i:nth-child(2){background:#ffbd2e}.rt-dots i:nth-child(3){background:#2ec860}
+.rt-line{display:block;height:5px;border-radius:3px;background:#eeecf7}.rt-line+.rt-line{margin-top:6px}.rt-line.m{width:76%}.rt-line.s{width:54%}
+.rt-stage{display:flex;align-items:center;gap:6px;margin-bottom:9px}.rt-stage em{font-style:normal;line-height:1}.rt-val{font-weight:800;font-size:15px;color:#8f8bb3;font-variant-numeric:tabular-nums}.rt-unit{font-size:11.5px;font-weight:600;color:#a8a4c4}.rt-pill{position:absolute;top:-10px;right:-7px;padding:3px 8px;border-radius:9px;background:#fff;border:1px solid #e9e5ff;color:var(--primary);font-size:11px;font-weight:800;line-height:1.35;box-shadow:0 5px 12px rgba(76,60,180,.14);white-space:nowrap}
+.rt h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35;color:var(--ink)}.rt p{margin:6px 0 16px;font-size:13.5px;line-height:1.55;color:#5b6070}.rt-btn{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;margin-top:auto;border-radius:10px;background:var(--primary-soft);color:var(--primary);font-size:13.5px;font-weight:700;transition:background .2s ease,color .2s ease,box-shadow .2s ease}.rt-btn .arw{display:inline-block;transition:transform .2s ease}.rt:hover{transform:translateY(-3px);border-color:#c9c2ff;box-shadow:0 16px 34px rgba(76,60,180,.16)}.rt:hover .rt-btn{background:var(--primary);color:#fff;box-shadow:0 6px 14px rgba(96,96,251,.28)}.rt:hover .rt-btn .arw{transform:translateX(3px)}.rt:active{transform:translateY(-1px);box-shadow:0 8px 18px rgba(76,60,180,.14)}.rt:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+@media(max-width:900px){.rt-grid{grid-template-columns:1fr;gap:14px}}
+
 @media(max-width:960px){.essay-counts-table th,.essay-counts-table td{padding-left:14px;padding-right:14px}}
 @media(max-width:720px){.essay-content-section,.essay-counts-section,.essay-sentence-section{padding:36px 0}.essay-content-section+.essay-content-section{padding-top:36px}.essay-counts-title{font-size:24px}.essay-counts-card{overflow-x:auto}.essay-counts-table{min-width:800px}.essay-counts-important{font-size:12px;padding:14px 16px}}
 
@@ -435,13 +450,28 @@ section.block.alt{background:#fff}
   </div>
 </section>
 
-<section class="block alt">
+<section class="block essay-content-section essay-related-section">
   <div class="wrap">
-    <div class="sec-head"><h2 style="font-size:24px">Related tools</h2></div>
-    <div class="grid grid-3">
-      <div class="card"><div class="ico">📄</div><h3><a href="/tool/words-to-page-calculator/" style="color:inherit">Words to Pages</a></h3><p>Convert any word count to pages for your exact font and spacing.</p></div>
-      <div class="card"><div class="ico">🔤</div><h3><a href="/tool/character-to-words-calculator/" style="color:inherit">Characters to Words</a></h3><p>Estimate word counts from character limits.</p></div>
-      <div class="card"><div class="ico">✍️</div><h3><a href="/tool/character-counter/" style="color:inherit">Character Counter</a></h3><p>Full text statistics plus keyword density.</p></div>
+    <div class="sec-head rt-head"><h2>Explore More Essay Tools</h2></div>
+    <div class="rt-grid">
+      <a class="rt" href="/tool/words-to-page-calculator/">
+        <span class="rt-art">
+          <span class="rt-win"><span class="rt-dots"><i></i><i></i><i></i></span><span class="rt-stage"><em class="rt-val">400</em><em class="rt-unit">words</em></span><span class="rt-line m"></span><span class="rt-line s"></span><span class="rt-pill">≈ 2 Pages</span></span>
+        </span>
+        <h3>Words to Pages</h3><p>Estimate essay page counts based on word count, font, and spacing.</p><span class="rt-btn">Explore Tool <span class="arw" aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="rt" href="/tool/sentence-counter/">
+        <span class="rt-art">
+          <span class="rt-win"><span class="rt-dots"><i></i><i></i><i></i></span><span class="rt-stage"><em class="rt-val">12</em><em class="rt-unit">sentences</em></span><span class="rt-line m"></span><span class="rt-line s"></span><span class="rt-pill">Avg. 18 words</span></span>
+        </span>
+        <h3>Sentence Counter</h3><p>Count sentences and review average sentence length.</p><span class="rt-btn">Explore Tool <span class="arw" aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="rt" href="/tool/paragraph-counter/">
+        <span class="rt-art">
+          <span class="rt-win"><span class="rt-dots"><i></i><i></i><i></i></span><span class="rt-stage"><em class="rt-val">5</em><em class="rt-unit">paragraphs</em></span><span class="rt-line m"></span><span class="rt-line s"></span><span class="rt-pill">Word totals</span></span>
+        </span>
+        <h3>Paragraph Counter</h3><p>Count paragraphs and check the word count of each one.</p><span class="rt-btn">Explore Tool <span class="arw" aria-hidden="true">&rarr;</span></span>
+      </a>
     </div>
   </div>
 </section>
@@ -453,7 +483,7 @@ section.block.alt{background:#fff}
         <div class="footer-brand">eqseyu<span>.com</span></div>
         <p class="footer-desc">Free tools that respect your privacy and run entirely in your browser. No signup, no uploads, no tracking.</p>
       </div>
-      <div><h4>Tools</h4>
+      <div><div class="footer-col-title">Tools</div>
         <ul class="footer-tools">
             <li><a href="/tool/character-counter/">Character Counter</a></li>
             <li><a href="/tool/words-to-page-calculator/">Words to Pages</a></li>
@@ -462,7 +492,7 @@ section.block.alt{background:#fff}
             <li><a href="/tool/twitter-character-generator/">Twitter Word Count</a></li>
             <li><a href="/tool/upper-case-generator/">Uppercase Generator</a></li>
         </ul></div>
-      <div><h4 style="visibility:hidden">Tools</h4>
+      <div><div class="footer-col-title" style="visibility:hidden">Tools</div>
         <ul class="footer-tools">
             <li><a href="/tool/lower-case-generator/">Lowercase Generator</a></li>
             <li><a href="/tool/backwards-text-generator/">Backwards Text</a></li>
@@ -472,7 +502,7 @@ section.block.alt{background:#fff}
             <li><a href="/tool/text-repeater/">Text Repeater</a></li>
         </ul></div>
       <div>
-        <h4>Blog</h4>
+        <div class="footer-col-title">Blog</div>
         <ul>
                     <li><a href="/blog/twitter-character-limit-guide/">Twitter Character Limit</a></li>
           <li><a href="/blog/count-syllables/">How to Count Syllables</a></li>
@@ -485,7 +515,7 @@ section.block.alt{background:#fff}
           <li><a href="/blog/how-many-sentences-are-in-a-paragraph/">Sentences in a Paragraph</a></li>
         </ul>
       </div>
-      <div><h4>Legal</h4><ul>
+      <div><div class="footer-col-title">Legal</div><ul>
         <li><a href="/privacy/">Privacy Policy</a></li>
         <li><a href="/terms/">Terms of Service</a></li>
         <li><a href="/about/">About Us</a></li>
