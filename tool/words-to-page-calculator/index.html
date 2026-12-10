@@ -14,6 +14,26 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/tool.css?v=20261130">
 <style>
+/* Calculator workspace: keep the controls and result card balanced above the fold. */
+.tool-layout{align-items:start}
+.tool-layout>.panel{padding:22px}
+.tool-layout>.panel .segmented{margin-bottom:22px}
+.tool-layout>.panel .note{margin-top:18px}
+.result{padding:26px 28px 24px}
+.result .num{font-size:42px;color:#4638c8}
+.result .unit{margin-top:4px}
+.result-kicker{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--muted);margin-bottom:3px}
+.preset-mode{margin:14px 0 12px}
+.preset-mode button{font-size:13px}
+[hidden]{display:none!important}
+.result .split{margin-top:22px}
+.tool-layout>.panel+div>.panel{padding:22px}
+.tool-layout>.panel+div>.panel h2{display:flex;align-items:baseline;justify-content:space-between}
+.tool-layout>.panel+div>.panel h2 small{font-size:12px;font-weight:500;color:var(--muted)}
+@media(max-width:760px){
+  .tool-layout>.panel,.tool-layout>.panel+div>.panel{padding:18px}
+  .result{padding:22px 20px}
+}
 /* Keep the hero's top gap equal to one H1 line after removing the breadcrumb. */
 .page-hero{padding-top:clamp(26px,4vw,38px)}
 .page-hero p.hero-description{max-width:100%}
@@ -177,16 +197,21 @@ section.block.alt{background:#fff}
 
     <div>
       <div class="result">
+        <div class="result-kicker">ESTIMATED PAGE COUNT</div>
         <div class="num" id="resultNum">4.0</div>
         <div class="unit" id="resultUnit">pages (double spaced)</div>
         <div class="split">
           <div><b id="s-wpp">250</b><span>words per page</span></div>
-          <div><b id="s-ppw">250</b><span id="s-ppw-label">words per page</span></div>
+          <div><b id="s-ppw">4</b><span id="s-ppw-label">whole pages needed</span></div>
         </div>
       </div>
       <div class="panel" style="margin-top:18px">
-        <h2>Quick presets <small>convert immediately</small></h2>
-        <div class="chip-row">
+        <h2>Quick presets <small id="presetHint">Choose a common word count to calculate instantly.</small></h2>
+        <div class="segmented preset-mode" id="presetMode">
+          <button class="active" data-preset="words">Word Counts</button>
+          <button data-preset="pages">Page Counts</button>
+        </div>
+        <div class="chip-row" id="wordPresets">
           <button class="chip" data-w="250">250 words</button>
           <button class="chip" data-w="500">500 words</button>
           <button class="chip" data-w="750">750 words</button>
@@ -195,6 +220,16 @@ section.block.alt{background:#fff}
           <button class="chip" data-w="2000">2,000 words</button>
           <button class="chip" data-w="3000">3,000 words</button>
           <button class="chip" data-w="5000">5,000 words</button>
+        </div>
+        <div class="chip-row" id="pagePresets" hidden>
+          <button class="chip" data-w="1">1 page</button>
+          <button class="chip" data-w="2">2 pages</button>
+          <button class="chip" data-w="3">3 pages</button>
+          <button class="chip" data-w="4">4 pages</button>
+          <button class="chip" data-w="5">5 pages</button>
+          <button class="chip" data-w="6">6 pages</button>
+          <button class="chip" data-w="8">8 pages</button>
+          <button class="chip" data-w="10">10 pages</button>
         </div>
       </div>
     </div>
@@ -360,7 +395,7 @@ section.block.alt{background:#fff}
       $('s-wpp').textContent=per.toLocaleString();
       $('s-ppw-label').textContent='words per page';
       $('s-ppw').textContent=(pages?Math.ceil(pages):0).toLocaleString();
-      $('s-ppw-label').textContent='pages when rounded up';
+      $('s-ppw-label').textContent='whole pages needed';
     }else{
       var words=Math.round(v*per);
       $('resultNum').textContent=words.toLocaleString();
@@ -381,11 +416,30 @@ section.block.alt{background:#fff}
       mode=b.dataset.mode;
       $('amountLabel').textContent=mode==='w2p'?'Number of words':'Number of pages';
       $('amount').value=mode==='w2p'?1000:4;
+      $('presetHint').textContent=mode==='w2p'?'Choose a common word count to calculate instantly.':'Choose a page count to estimate the words you can write.';
+      document.querySelectorAll('#presetMode button').forEach(function(x){x.classList.toggle('active',x.dataset.preset===(mode==='w2p'?'words':'pages'))});
+      $('wordPresets').hidden=mode!=='w2p';
+      $('pagePresets').hidden=mode==='w2p';
       calc();
     };
   });
   document.querySelectorAll('.chip').forEach(function(b){
     b.onclick=function(){ $('amount').value=b.dataset.w; calc(); };
+  });
+  document.querySelectorAll('#presetMode button').forEach(function(b){
+    b.onclick=function(){
+      var pages=b.dataset.preset==='pages';
+      document.querySelectorAll('#presetMode button').forEach(function(x){x.classList.toggle('active',x===b)});
+      $('wordPresets').hidden=pages;
+      $('pagePresets').hidden=!pages;
+      if(mode!==(pages?'p2w':'w2p')){
+        mode=pages?'p2w':'w2p';
+        document.querySelectorAll('#mode button').forEach(function(x){x.classList.toggle('active',x.dataset.mode===mode)});
+        $('amountLabel').textContent=pages?'Number of pages':'Number of words';
+      }
+      $('presetHint').textContent=pages?'Choose a page count to estimate the words you can write.':'Choose a common word count to calculate instantly.';
+      calc();
+    };
   });
   ['amount','font','size','spacing','paper','margins'].forEach(function(id){
     $(id).addEventListener('input',calc);
