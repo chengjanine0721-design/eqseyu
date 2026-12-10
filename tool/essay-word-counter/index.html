@@ -16,7 +16,6 @@
 <style>
 /* Essay tool workspace: keep the reference layout in the site's visual system. */
 .essay-tool-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
-.essay-limits-image{display:block;width:100%;height:auto;border:1px solid var(--primary-border);border-radius:16px;box-shadow:var(--shadow)}
 .essay-panel{background:#fff;border:1px solid var(--primary-border);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);height:100%;box-sizing:border-box}
 .essay-panel-heading{display:flex;align-items:center;gap:12px;min-height:42px}
 .essay-heading-icon{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary)}
@@ -60,7 +59,25 @@
 .essay-stat-grid .stat-box>span:last-child{display:block;margin-top:3px;font-size:11px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
 .essay-stat-icon{position:absolute;left:10px;top:14px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary);font-size:13px;font-weight:700}
 .essay-stat-icon.list-icon,.essay-stat-icon.layers-icon,.essay-stat-icon.doc-icon,.essay-stat-icon.clock-icon,.essay-stat-icon.book-icon{font-size:19px;font-weight:400}
-@media(max-width:960px){.essay-checkboxes{gap:12px}.essay-targets .chip{padding-left:9px;padding-right:9px}}
+.essay-limits-section{padding:56px 0}
+.essay-limits-title{text-align:center;margin:0 0 28px;font-size:30px;line-height:1.2;letter-spacing:-.03em;color:#10153b}
+.essay-limits-card{overflow:hidden;border:1px solid var(--border);border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+.essay-limits-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.essay-limits-table th{padding:14px 22px;background:var(--primary-soft);color:#171b40;text-align:left;font-size:13px;font-weight:700}
+.essay-limits-table th:nth-child(1){width:35%}.essay-limits-table th:nth-child(2){width:18%}.essay-limits-table th:nth-child(3){width:27%}.essay-limits-table th:nth-child(4){width:20%}
+.essay-limits-table td{padding:12px 22px;border-top:1px solid #eeeef5;color:#161a3b;vertical-align:middle}
+.essay-limits-table tbody tr:first-child td{border-top:0}
+.essay-limit-type{display:flex;align-items:center;gap:12px;font-weight:650}
+.essay-limit-icon{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;border-radius:9px;background:var(--primary-soft);color:var(--primary)}
+.essay-limit-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.essay-requirement{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:#f2f2f7;color:#303344;font-size:12px;font-weight:600;white-space:nowrap}
+.essay-requirement.official{background:var(--primary-soft);color:#5936dd}
+.essay-limits-note{display:flex;gap:14px;align-items:flex-start;margin-top:28px;padding:17px 22px;border-radius:14px;background:var(--primary-soft);color:#303344;font-size:13px;line-height:1.55}
+.essay-limits-note .essay-limit-icon{background:#fff;border:1px solid var(--primary-border);border-radius:50%}
+.essay-limits-note strong{color:#171b40}
+@media(max-width:960px){.essay-checkboxes{gap:12px}.essay-targets .chip{padding-left:9px;padding-right:9px}.essay-limits-table th,.essay-limits-table td{padding-left:14px;padding-right:14px}}
+@media(max-width:720px){.essay-limits-section{padding:40px 0}.essay-limits-title{font-size:24px}.essay-limits-card{overflow-x:auto}.essay-limits-table{min-width:760px}.essay-limits-note{font-size:12px;padding:14px 16px}}
+
 @media(max-width:860px){.essay-tool-layout{grid-template-columns:1fr}.essay-textarea{height:220px}}
 @media(max-width:520px){.essay-panel{padding:16px}.essay-target-row{align-items:flex-start;flex-direction:column}.essay-number-wrap{width:100%}.essay-number-wrap input{flex:1}.essay-targets{overflow-x:auto;justify-content:flex-start;padding-bottom:3px}.essay-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.essay-checkboxes{display:grid;grid-template-columns:1fr;gap:10px}.essay-actions .btn{font-size:12px;padding-left:10px;padding-right:10px}}
 /* Keep the hero's top gap equal to one H1 line after removing the breadcrumb. */
@@ -228,9 +245,25 @@ section.block.alt{background:#fff}
   </div>
 </div>
 
-<section class="block alt essay-limits-section" style="padding:56px 0">
+<section class="block alt essay-limits-section">
   <div class="wrap">
-    <img class="essay-limits-image" src="/assets/img/essay-word-counter/common-essay-word-limits.jpg" alt="Common essay word limits table showing word count, approximate double-spaced pages and requirement type for eight essay types, from short answers to the IB Extended Essay" width="1536" height="1024" loading="lazy">
+    <h2 class="essay-limits-title">Common Essay Word Limits</h2>
+    <div class="essay-limits-card">
+      <table class="essay-limits-table">
+        <thead><tr><th>Essay Type</th><th>Word Count</th><th>Approx. Pages (Double-Spaced)</th><th>Requirement Type</th></tr></thead>
+        <tbody>
+          <tr><td><div class="essay-limit-type"><span class="essay-limit-icon"><svg viewBox="0 0 24 24"><path d="M6 7.5h9.5a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H11l-3.5 2v-2H6a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg></span>Short Answer / Exam Response</div></td><td>150 – 300</td><td>0.5 – 1.2</td><td><span class="essay-requirement">Typical Range</span></td></tr>
+          <tr><td><div class="essay-limit-type"><span class="essay-limit-icon"><svg viewBox="0 0 24 24"><path d="M4 9.5 12 5l8 4.5-8 4.5zM7 12v4.5c2.9 2 7.1 2 10 0V12M20 10v5"/></svg></span>High School Essay</div></td><td>300 – 1,000</td><td>1 – 4</td><td><span class="essay-requirement">Typical Range</span></td></tr>
+          <tr><td><div class="essay-limit-type"><span class="essay-limit-icon"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l3 3v14H6zM15 3.5v3h3M9 11h6M9 14.5h6M9 18h3"/></svg></span>Common App Personal Essay</div></td><td>250 – 650</td><td>1 – 2.6</td><td><span class="essay-requirement official">Official Range</span></td></tr>
+          <tr><td><div class="essay-limit-type"><span class="essay-limit-icon"><svg viewBox="0 0 24 24"><path d="M4 10h16M6 10l2-5h8l2 5M7 10v9M17 10v9M4 19h16M9 14h6"/></svg></span>UC Personal Insight Question</div></td><td>Up to 350</td><td>Up to 1.4</td><td><span class="essay-requirement official">Official Maximum</span></td></tr>
+          <tr><td><div class="essay-limit-type"><span class="essay-limit-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.5-1.3 5.5-1.3 8 0v14c-2.5-1.3-5.5-1.3-8 0zM20 5.5c-2.5-1.3-5.5-1.3-8 0v14c2.5-1.3 5.5-1.3 8 0zM12 5.5v14"/></svg></span>IELTS Writing Task 2</div></td><td>250+</td><td>1+</td><td><span class="essay-requirement official">Official Minimum</span></td></tr>
+          <tr><td><div class="essay-limit-type"><span class="essay-limit-icon"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14M7 4h10v16H7z"/></svg></span>Undergraduate Term Paper</div></td><td>1,500 – 3,000</td><td>6 – 12</td><td><span class="essay-requirement">Typical Range</span></td></tr>
+          <tr><td><div class="essay-limit-type"><span class="essay-limit-icon"><svg viewBox="0 0 24 24"><path d="M4 9.5 12 5l8 4.5-8 4.5zM7 12v4.5c2.9 2 7.1 2 10 0V12M20 10v5"/></svg></span>Graduate Seminar Paper</div></td><td>3,000 – 6,000</td><td>12 – 24</td><td><span class="essay-requirement">Typical Range</span></td></tr>
+          <tr><td><div class="essay-limit-type"><span class="essay-limit-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.5-1.3 5.5-1.3 8 0v14c-2.5-1.3-5.5-1.3-8 0zM20 5.5c-2.5-1.3-5.5-1.3-8 0v14c2.5-1.3 5.5-1.3 8 0zM12 5.5v14"/></svg></span>IB Extended Essay</div></td><td>Up to 4,000</td><td>Up to 16</td><td><span class="essay-requirement official">Official Maximum</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="essay-limits-note"><span class="essay-limit-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 10.5v5M12 7.5h.01"/></svg></span><div><strong>Note:</strong> Page estimates assume approximately 250 words per double-spaced page with standard formatting. Typical ranges are general references, not universal academic requirements. Always follow the specific instructions for your assignment.</div></div>
   </div>
 </section>
 
