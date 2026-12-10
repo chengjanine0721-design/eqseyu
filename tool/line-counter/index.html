@@ -111,7 +111,8 @@ section.block.alt + section.block, section.block.alt + section.block + section.b
 .lc-understand{margin-top:48px}
 .faq-summary-wrap{margin-top:48px}
 .sec-head.rt-head{margin-top:48px}
-.faq-summary-wrap>h2{margin:0 0 28px}
+.faq-summary-wrap>h2{margin:0 0 28px;color:var(--ink);font-size:clamp(24px,3vw,30px);font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.sec-head.rt-head h2{font-size:clamp(24px,3vw,30px);font-weight:700;letter-spacing:-.025em;line-height:1.2}
 .faq-summary-wrap details.faq summary{font-size:17px;padding:16px 20px}
 .faq-summary-wrap details.faq .faq-body{font-size:15px;padding:0 20px 18px}
 details.faq summary h3{display:inline;margin:0;font-size:17px;font-weight:700;color:inherit;letter-spacing:inherit}
@@ -377,7 +378,7 @@ Third line</pre>
 
 <section class="block">
   <div class="wrap faq-summary-wrap" style="max-width:948px;padding:0 24px">
-    <h2 style="text-align:center;font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em">Frequently Asked Questions</h2>
+    <h2 style="text-align:center">Frequently Asked Questions</h2>
     <details class="faq"><summary><h3>Does a Final Line Break Add an Extra Line?</h3></summary><div class="faq-body">This depends on how the line counter handles trailing newlines. EQSEYU counts lines according to its defined line-break rules.</div></details>
     <details class="faq"><summary><h3>Do Lines Containing Only Spaces or Tabs Count as Blank?</h3></summary><div class="faq-body">The result depends on how whitespace-only lines are classified. Check whether spaces and tabs are treated as blank or non-empty lines.</div></details>
     <details class="faq"><summary><h3>Why Does My Line Count Differ from wc -l?</h3></summary><div class="faq-body">The wc -l command counts newline characters rather than all text lines. A file without a final newline can produce a different result.</div></details>
