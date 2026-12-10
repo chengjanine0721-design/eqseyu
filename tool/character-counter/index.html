@@ -116,7 +116,7 @@ section.cc-platform-section{padding-top:0;padding-bottom:0}
 /* How-to section — scoped to this character-counter page and kept aligned with the table above. */
 .cc-howto{width:min(1032px,calc(100vw - 48px));margin:0;padding-top:var(--cc-module-gap);margin-left:50%;transform:translateX(-50%)}
 .cc-howto-head{text-align:center;margin:0 auto 24px}
-.cc-howto-head h2{margin:0;color:var(--ink);font-size:clamp(24px,3vw,30px);letter-spacing:-.025em;line-height:1.2}
+.cc-howto-head h2{margin:0;color:var(--ink);letter-spacing:-.025em;line-height:1.2}
 .cc-howto-subtitle{max-width:680px;margin:9px auto 0;color:var(--muted);font-size:15px;line-height:1.65}
 .cc-howto-flow{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr) 36px minmax(0,1fr);align-items:stretch;gap:0}
 .cc-howto-card{min-width:0;padding:22px;border:1px solid var(--border);border-radius:var(--radius-lg);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column}
@@ -174,7 +174,7 @@ section.cc-platform-section{padding-top:0;padding-bottom:0}
 /* FAQ module — matched to the Google Meta Counter reference, scoped to this page. */
 section.cc-faq-section{padding:var(--cc-module-gap) 0 48px}
 .cc-faq-head{max-width:880px;margin:0 auto 16px;text-align:center}
-.cc-faq-head h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.22}
+.cc-faq-head h2{letter-spacing:-.02em;line-height:1.22}
 .cc-faq{max-width:880px;margin:0 auto}
 .cc-faq details.faq{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:0;margin-bottom:10px;overflow:hidden}
 .cc-faq details.faq summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:17px;list-style:none;position:relative;padding-right:44px}
@@ -232,6 +232,7 @@ section.cc-faq-section{padding:var(--cc-module-gap) 0 48px}
 .rt:hover .rt-btn .arw{transform:translateX(3px)}
 .rt:active{transform:translateY(-1px);box-shadow:0 8px 18px rgba(76,60,180,.14)}
 .rt:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.cc-section-title{font-size:clamp(24px,3vw,30px);font-weight:800}
 @media(max-width:900px){
 .rt-grid{grid-template-columns:1fr;gap:14px}
 }
@@ -403,7 +404,7 @@ section.cc-faq-section{padding:var(--cc-module-gap) 0 48px}
 
     <section class="cc-howto" aria-labelledby="cc-howto-heading">
       <div class="cc-howto-head">
-        <h2 id="cc-howto-heading">How to Use the Character Counter</h2>
+        <h2 class="cc-section-title" id="cc-howto-heading">How to Use the Character Counter</h2>
         <p class="cc-howto-subtitle">Count characters, check text length, and copy your content in three simple steps.</p>
       </div>
       <div class="cc-howto-flow">
@@ -443,7 +444,7 @@ section.cc-faq-section{padding:var(--cc-module-gap) 0 48px}
 
 <section class="block cc-faq-section">
   <div class="wrap">
-    <div class="cc-faq-head"><h2>Frequently Asked Questions</h2></div>
+    <div class="cc-faq-head"><h2 class="cc-section-title">Frequently Asked Questions</h2></div>
     <div class="cc-faq">
       <details class="faq"><summary><h3>Do spaces count as characters?</h3></summary><div class="faq-body">Yes. Spaces count toward the total character count. This tool also shows a separate count without spaces.</div></details>
       <details class="faq"><summary><h3>Do line breaks count as characters?</h3></summary><div class="faq-body">Line breaks may affect character counts depending on how they are processed. Different tools and platforms may handle them differently.</div></details>
@@ -459,7 +460,7 @@ section.cc-faq-section{padding:var(--cc-module-gap) 0 48px}
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-head rt-head"><h2>Explore More Character Tools</h2></div>
+    <div class="sec-head rt-head"><h2 class="cc-section-title">Explore More Character Tools</h2></div>
     <div class="rt-grid">
       <a class="rt" href="https://eqseyu.com/tool/character-to-words-calculator/">
         <span class="rt-art">
