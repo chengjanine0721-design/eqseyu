@@ -14,8 +14,25 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/tool.css?v=20261130">
 <style>
-/* Calculator workspace: keep the controls and result card balanced above the fold. */
-.tool-layout{align-items:start}
+/* Calculator workspace: match the reference card layout above the fold. */
+.tool-layout{align-items:start;grid-template-columns:1.05fr 1fr;gap:18px}
+.form-section-title{font-size:15px;font-weight:700;margin:27px 0 16px;padding-bottom:10px;border-bottom:1px solid #e8e6ef}
+.assumptions{margin-top:22px;background:#f4f2ff;border-color:#eeeaff;padding:17px 18px;line-height:1.55}
+.result-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.copy-result{border:1px solid #e4e1eb;background:#fff;border-radius:9px;padding:10px 13px;color:#25233a;font-weight:600;white-space:nowrap;cursor:pointer}
+.result .num{font-size:40px;line-height:1.08}
+.result .unit{display:inline-block;margin-top:7px;background:#f1edff;color:#5748d5;border-radius:999px;padding:3px 10px;font-weight:600}
+.result .split{grid-template-columns:repeat(3,1fr);margin-top:24px}
+.fill-track{height:14px;background:#ebeaf5;border-radius:999px;overflow:hidden;margin-top:22px}
+.fill-track span{display:block;height:100%;width:88%;background:#6844e8;border-radius:inherit}
+.fill-caption{font-size:13px;color:var(--muted);margin-top:10px}
+.settings-summary{border-top:1px solid #e8e6ef;margin-top:18px;padding-top:16px;display:flex;flex-direction:column;gap:6px;color:#5c596b;font-size:13px}
+.settings-summary strong{font-size:15px;color:#25233a}
+.tool-layout>.panel+div>.panel{margin-top:18px}
+.tool-layout>.panel+div>.panel h2{font-size:16px}
+.tool-layout>.panel+div>.panel h2 small{font-size:12px}
+.tool-layout>.panel+div>.panel .chip-row{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.tool-layout{grid-template-columns:1fr}.result .split{grid-template-columns:repeat(3,1fr)}.tool-layout>.panel+div>.panel .chip-row{grid-template-columns:repeat(2,1fr)}}
 .tool-layout>.panel{padding:22px}
 .tool-layout>.panel .segmented{margin-bottom:22px}
 .tool-layout>.panel .note{margin-top:18px}
@@ -121,7 +138,7 @@ section.block.alt{background:#fff}
 <section class="page-hero">
   <div class="wrap">
 <h1>Words to Pages Calculator</h1>
-    <p class="hero-description">Estimate how many pages your draft will fill in the font and spacing you plan to use.<br>If you're working from a page limit, find a word count to aim for.</p>
+    <p class="hero-description">Estimate page count or word count based on your document formatting.</p>
     <ul class="hero-badges">
       <li>&#10003; 100% free</li>
       <li>&#10003; No sign-up</li>
@@ -142,6 +159,8 @@ section.block.alt{background:#fff}
         <label for="amount" id="amountLabel">Number of words</label>
         <input type="number" id="amount" value="1000" min="0" step="1">
       </div>
+
+      <div class="form-section-title">Document Formatting</div>
 
       <div class="field-row">
         <div class="field">
@@ -168,9 +187,9 @@ section.block.alt{background:#fff}
         <div class="field">
           <label for="spacing">Line spacing</label>
           <select id="spacing">
-            <option value="single">Single</option>
-            <option value="onehalf">1.5 lines</option>
-            <option value="double" selected>Double</option>
+            <option value="single">Single (1.0)</option>
+            <option value="onehalf">1.5 lines (1.5)</option>
+            <option value="double" selected>Double (2.0)</option>
           </select>
         </div>
         <div class="field">
@@ -185,25 +204,27 @@ section.block.alt{background:#fff}
       <div class="field">
         <label for="margins">Margins</label>
         <select id="margins">
-          <option value="1" selected>1 inch (normal)</option>
-          <option value="0.75">0.75 inch</option>
-          <option value="0.5">0.5 inch</option>
-          <option value="1.25">1.25 inch</option>
+          <option value="1" selected>1 inch (2.54 cm)</option>
+          <option value="0.75">0.75 inch (1.91 cm)</option>
+          <option value="0.5">0.5 inch (1.27 cm)</option>
+          <option value="1.25">1.25 inch (3.18 cm)</option>
         </select>
       </div>
 
-      <div class="note"><strong>Assumes</strong> continuous body text with no images, headings or blank lines. A title page, references and figures add pages on top of this estimate.</div>
+      <div class="note assumptions"><strong>Assumptions</strong><br>Estimates assume continuous body text. Images, headings, blank lines, title pages, and references are not included.</div>
     </div>
 
     <div>
       <div class="result">
-        <div class="result-kicker">ESTIMATED PAGE COUNT</div>
-        <div class="num" id="resultNum">4.0</div>
-        <div class="unit" id="resultUnit">pages (double spaced)</div>
+        <div class="result-top"><div><div class="result-kicker">ESTIMATED PAGE COUNT</div><div class="num" id="resultNum">4.0 pages</div><div class="unit" id="resultUnit">Double spaced</div></div><button class="copy-result" type="button" id="copyResult">▣ Copy Result</button></div>
         <div class="split">
-          <div><b id="s-wpp">250</b><span>words per page</span></div>
-          <div><b id="s-ppw">4</b><span id="s-ppw-label">whole pages needed</span></div>
+          <div><b id="s-wpp">250</b><span>Words per page</span></div>
+          <div><b id="s-ppw">4</b><span id="s-ppw-label">Whole pages needed</span></div>
+          <div><b id="lastPage">88%</b><span>Last page filled</span></div>
         </div>
+        <div class="fill-track"><span id="fillBar"></span></div>
+        <div class="fill-caption">Estimated space used on the final page.</div>
+        <div class="settings-summary"><strong>▧ &nbsp;Current Settings</strong><span id="settingsText">Times New Roman · 12 pt · Double (2.0) · A4 · 1 inch margins</span></div>
       </div>
       <div class="panel" style="margin-top:18px">
         <h2>Quick presets <small id="presetHint">Choose a common word count to calculate instantly.</small></h2>
@@ -390,20 +411,25 @@ section.block.alt{background:#fff}
     var v=parseFloat($('amount').value)||0;
     if(mode==='w2p'){
       var pages=v/per;
-      $('resultNum').textContent=pages.toFixed(pages<10?1:0);
-      $('resultUnit').textContent='page'+(pages.toFixed(1)==='1.0'?'':'s')+' ('+labelSpacing()+')';
+      $('resultNum').textContent=pages.toFixed(pages<10?1:0)+' page'+(pages.toFixed(1)==='1.0'?'':'s');
+      $('resultUnit').textContent=labelSpacing().replace('-spaced',' spaced');
       $('s-wpp').textContent=per.toLocaleString();
       $('s-ppw-label').textContent='words per page';
       $('s-ppw').textContent=(pages?Math.ceil(pages):0).toLocaleString();
-      $('s-ppw-label').textContent='whole pages needed';
+      $('s-ppw-label').textContent='Whole pages needed';
+      $('lastPage').textContent=(pages?Math.round((pages-Math.floor(pages))*100:0))+'%';
+      $('fillBar').style.width=(pages?Math.round((pages-Math.floor(pages))*100):0)+'%';
     }else{
       var words=Math.round(v*per);
       $('resultNum').textContent=words.toLocaleString();
       $('resultUnit').textContent='words ('+labelSpacing()+')';
       $('s-wpp').textContent=per.toLocaleString();
       $('s-ppw').textContent=v.toFixed(v<10?1:0);
-      $('s-ppw-label').textContent='pages entered';
+      $('s-ppw-label').textContent='Pages entered';
+      $('lastPage').textContent='100%';
+      $('fillBar').style.width='100%';
     }
+    $('settingsText').textContent=$('font').options[$('font').selectedIndex].text+' · '+$('size').options[$('size').selectedIndex].text+' · '+$('spacing').options[$('spacing').selectedIndex].text+' · '+$('paper').options[$('paper').selectedIndex].text+' · '+$('margins').options[$('margins').selectedIndex].text;
   }
   function labelSpacing(){
     var s=$('spacing').value;
@@ -441,6 +467,7 @@ section.block.alt{background:#fff}
       calc();
     };
   });
+  $('copyResult').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText($('resultNum').textContent+' · '+$('resultUnit').textContent)};
   ['amount','font','size','spacing','paper','margins'].forEach(function(id){
     $(id).addEventListener('input',calc);
     $(id).addEventListener('change',calc);
