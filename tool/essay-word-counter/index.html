@@ -16,6 +16,7 @@
 <style>
 /* Essay tool workspace: keep the reference layout in the site's visual system. */
 .essay-tool-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.essay-limits-image{display:block;width:100%;height:auto;border:1px solid var(--primary-border);border-radius:16px;box-shadow:var(--shadow)}
 .essay-panel{background:#fff;border:1px solid var(--primary-border);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);height:100%;box-sizing:border-box}
 .essay-panel-heading{display:flex;align-items:center;gap:12px;min-height:42px}
 .essay-heading-icon{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary)}
@@ -227,9 +228,9 @@ section.block.alt{background:#fff}
   </div>
 </div>
 
-<section class="block alt" style="padding:56px 0">
+<section class="block alt essay-limits-section" style="padding:56px 0">
   <div class="wrap">
-    <img src="/assets/img/essay-word-counter/common-essay-word-limits.jpg" alt="Common essay word limits table showing word count, approximate double-spaced pages and requirement type for eight essay types, from short answers to the IB Extended Essay" width="1536" height="1024" loading="lazy" style="display:block;width:100%;height:auto">
+    <img class="essay-limits-image" src="/assets/img/essay-word-counter/common-essay-word-limits.jpg" alt="Common essay word limits table showing word count, approximate double-spaced pages and requirement type for eight essay types, from short answers to the IB Extended Essay" width="1536" height="1024" loading="lazy">
   </div>
 </section>
 
