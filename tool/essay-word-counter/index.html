@@ -75,7 +75,11 @@
 .essay-limits-note{display:flex;gap:14px;align-items:flex-start;margin-top:28px;padding:17px 22px;border-radius:14px;background:var(--primary-soft);color:#303344;font-size:13px;line-height:1.55}
 .essay-limits-note .essay-limit-icon{background:#fff;border:1px solid var(--primary-border);border-radius:50%}
 .essay-limits-note strong{color:#171b40}
-.essay-counts-section{padding:56px 0}
+.essay-content-section{padding:48px 0}
+.essay-content-section>.wrap{max-width:1070px;margin:0 auto}
+.essay-content-section h2{text-align:center}
+.essay-content-section+.essay-content-section{padding-top:48px}
+.essay-counts-section{padding:48px 0}
 .essay-counts-title{text-align:center;margin:0 0 28px;font-size:30px;line-height:1.2;letter-spacing:-.03em;color:#10153b}
 .essay-counts-card{overflow:hidden;border:1px solid var(--border);border-radius:16px;background:#fff;box-shadow:var(--shadow)}
 .essay-counts-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
@@ -90,8 +94,11 @@
 .essay-treatment.included{background:#6430e8;color:#fff}.essay-treatment.often{background:#8b6bea;color:#fff}.essay-treatment.depends{background:#d8cff8;color:#49328f}.essay-treatment.excluded{background:#e1dafa;color:#49328f}.essay-treatment.excluded-light{background:#eeeafd;color:#49328f}
 .essay-counts-important{display:flex;align-items:flex-start;gap:12px;margin-top:28px;padding:17px 20px;border-radius:14px;background:var(--primary-soft);color:#303344;font-size:13px;line-height:1.55}
 .essay-counts-important strong{color:#171b40}.essay-counts-info{width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 21px;border:2px solid var(--primary);border-radius:50%;color:var(--primary);font-size:13px;font-weight:700}
+.essay-faq-section .prose{max-width:1070px;margin:0 auto}
+.essay-faq-section .prose h2{margin:0 0 22px;text-align:center}
+.essay-faq-section .prose .faq{margin-bottom:10px}
 @media(max-width:960px){.essay-counts-table th,.essay-counts-table td{padding-left:14px;padding-right:14px}}
-@media(max-width:720px){.essay-counts-section{padding:40px 0}.essay-counts-title{font-size:24px}.essay-counts-card{overflow-x:auto}.essay-counts-table{min-width:800px}.essay-counts-important{font-size:12px;padding:14px 16px}}
+@media(max-width:720px){.essay-content-section,.essay-counts-section,.essay-sentence-section{padding:36px 0}.essay-content-section+.essay-content-section{padding-top:36px}.essay-counts-title{font-size:24px}.essay-counts-card{overflow-x:auto}.essay-counts-table{min-width:800px}.essay-counts-important{font-size:12px;padding:14px 16px}}
 
 .essay-sentence-section{padding:56px 0}
 .essay-sentence-title{text-align:center;margin:0;color:#10153b;font-size:30px;line-height:1.2;letter-spacing:-.03em}
@@ -287,7 +294,7 @@ section.block.alt{background:#fff}
   </div>
 </div>
 
-<section class="block alt essay-limits-section">
+<section class="block alt essay-content-section essay-limits-section">
   <div class="wrap">
     <h2 class="essay-limits-title">Common Essay Word Limits</h2>
     <div class="essay-limits-card">
@@ -309,7 +316,7 @@ section.block.alt{background:#fff}
   </div>
 </section>
 
-<section class="block alt essay-counts-section">
+<section class="block alt essay-content-section essay-counts-section">
   <div class="wrap">
     <h2 class="essay-counts-title">What Counts Toward an Essay Word Count?</h2>
     <div class="essay-counts-card">
@@ -332,7 +339,7 @@ section.block.alt{background:#fff}
   </div>
 </section>
 
-<section class="block alt essay-sentence-section">
+<section class="block alt essay-content-section essay-sentence-section">
   <div class="wrap">
     <h2 class="essay-sentence-title">How Long Should a Sentence Be?</h2>
     <p class="essay-sentence-intro">There is no fixed length for every sentence. However, average sentence length can help evaluate readability and identify sentences that may be difficult to follow.</p>
@@ -363,7 +370,7 @@ section.block.alt{background:#fff}
   </div>
 </section>
 
-<section class="block">
+<section class="block essay-content-section essay-faq-section">
   <div class="wrap prose">
     <h2>Frequently asked questions</h2>
     <details class="faq"><summary>How many words should a 1,000 word essay have in each section?</summary><div class="faq-body">A balanced split: introduction ~100 words, four body paragraphs of ~180 words each, and a conclusion ~120 words. That leaves a little headroom for closing sentences.</div></details>
@@ -371,17 +378,6 @@ section.block.alt{background:#fff}
     <details class="faq"><summary>Does the counter include the title?</summary><div class="faq-body">Yes, every word you paste is counted. Leave the title out of the box if your rubric excludes it.</div></details>
     <details class="faq"><summary>Is there a length limit?</summary><div class="faq-body">No. The counter handles essays from 50 to 20,000+ words instantly.</div></details>
     <details class="faq"><summary>Is my essay uploaded anywhere?</summary><div class="faq-body">No. All counting happens locally in your browser, nothing is transmitted or stored.</div></details>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <div class="sec-head"><h2>Essay questions</h2><p>Practical answers while you draft.</p></div>
-    <div class="grid grid-3">
-      <div class="card"><h3>How do I check my word count online?</h3><p>Paste the essay into the box. The word count, sentences and page estimate update live against the target you set.</p></div>
-      <div class="card"><h3>Does the count include the title and references?</h3><p>Only the text you paste is counted, so leave out anything your teacher says is excluded.</p></div>
-      <div class="card"><h3>What if I am over the limit?</h3><p>The progress bar turns red past the target. Cut repeated examples first, then tighten long sentences.</p></div>
-    </div>
   </div>
 </section>
 
