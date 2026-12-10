@@ -217,7 +217,7 @@ section.block.alt{background:#fff}
 
     <div>
       <div class="result">
-        <div class="result-top"><div><div class="result-kicker">ESTIMATED PAGE COUNT</div><div class="num" id="resultNum">4.0 pages</div><div class="unit" id="resultUnit">Double spaced</div></div><button class="copy-result" type="button" id="copyResult">▣ Copy Result</button></div>
+        <div class="result-top"><div><div class="result-kicker" id="resultKicker">ESTIMATED PAGE COUNT</div><div class="num" id="resultNum">4.0 pages</div><div class="unit" id="resultUnit">Double spaced</div></div><button class="copy-result" type="button" id="copyResult">▣ Copy Result</button></div>
         <div class="split">
           <div><b id="s-wpp">250</b><span>Words per page</span></div>
           <div><b id="s-ppw">4</b><span id="s-ppw-label">Whole pages needed</span></div>
@@ -412,6 +412,7 @@ section.block.alt{background:#fff}
     var raw=$('amount').value.trim();
     var hasValue=raw!=='' && isFinite(Number(raw)) && Number(raw)>=0;
     var v=hasValue?Number(raw):0;
+    $('resultKicker').textContent=mode==='w2p'?'ESTIMATED PAGE COUNT':'ESTIMATED WORD COUNT';
     if(!hasValue){
       $('resultNum').textContent='—';
       $('resultUnit').textContent=mode==='w2p'?'Enter a word count':'Enter a page count';
@@ -428,8 +429,10 @@ section.block.alt{background:#fff}
       $('s-ppw-label').textContent='words per page';
       $('s-ppw').textContent=(pages?Math.ceil(pages):0).toLocaleString();
       $('s-ppw-label').textContent='Whole pages needed';
-      $('lastPage').textContent=(pages?Math.round((pages-Math.floor(pages))*100:0))+'%';
-      $('fillBar').style.width=(pages?Math.round((pages-Math.floor(pages))*100):0)+'%';
+      var frac=pages-Math.floor(pages);
+      var fill=pages?(frac?Math.round(frac*100):100):0;
+      $('lastPage').textContent=fill+'%';
+      $('fillBar').style.width=fill+'%';
     }else{
       var words=Math.round(v*per);
       $('resultNum').textContent=words.toLocaleString();
